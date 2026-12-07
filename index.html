@@ -164,6 +164,11 @@ background:repeating-linear-gradient(0deg,#2f7a45 0 22px,#2b7040 22px 24px)}
 .modal.on{display:flex}
 .sheet{width:100%;max-width:420px;padding:18px 16px;max-height:92vh;overflow:auto;text-align:center}
 .link{border:0;background:none;color:var(--sky);padding:8px 0;min-height:40px}
+#gate .sheet{max-width:440px}
+#gate input{width:100%;font:inherit;font-size:24px;letter-spacing:.4em;text-align:center;border:3px solid var(--k);padding:10px;background:var(--k);color:var(--ink);margin:6px 0}
+.gpick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-height:52vh;overflow:auto;margin:10px 0}
+.gpick button{border:3px solid var(--k);background:var(--pan2);color:var(--ink);font:inherit;font-size:12px;line-height:1.3;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;overflow-wrap:anywhere}
+.gart{width:110px;height:110px;margin:0 auto}
 </style>
 </head>
 <body>
@@ -229,13 +234,10 @@ background:repeating-linear-gradient(0deg,#2f7a45 0 22px,#2b7040 22px 24px)}
 
 <nav class="tabs" aria-label="메뉴"><button data-v="mission">오늘 미션</button><button data-v="board">게시판</button><button data-v="me">내 정보</button></nav>
 
-<div class="modal" id="gate" role="dialog" aria-modal="true" aria-labelledby="gT"><div class="sheet" style="text-align:center">
-  <div id="gArt" style="width:140px;height:140px;margin:0 auto"></div>
-  <h2 id="gT" style="margin:6px 0 4px">보강기 파크</h2>
-  <p class="mut sm" style="margin:0 0 10px">EXS 4 RUN · 매일 미션으로 알을 공룡으로 키워요</p>
-  <p class="sm">처음 한 번만 구글 계정으로 로그인하면<br>다음부터는 바로 들어와져요.</p>
-  <button class="go" id="gBtn">구글로 로그인</button>
-  <p class="sm" id="gMsg" style="min-height:1.4em"></p>
+<div class="modal" id="gate" role="dialog" aria-modal="true" aria-labelledby="gT"><div class="sheet">
+  <h2 id="gT" style="margin:2px 0 2px">보강기 파크</h2>
+  <p class="mut sm" style="margin:0 0 6px">EXS 4 RUN · 매일 미션으로 알을 공룡으로 키워요</p>
+  <div id="gBody"></div>
 </div></div>
 <div class="modal" id="welcome" role="dialog" aria-modal="true" aria-labelledby="wT"><div class="sheet">
   <div id="wArt" style="width:160px;height:160px;margin:0 auto"></div>
@@ -247,26 +249,26 @@ background:repeating-linear-gradient(0deg,#2f7a45 0 22px,#2b7040 22px 24px)}
 
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js';
-import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,onAuthStateChanged,signOut} from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js';
-import {getFirestore,doc,getDoc,setDoc,updateDoc,onSnapshot,collection,runTransaction} from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js';
+import {getAuth,onAuthStateChanged,signOut,createUserWithEmailAndPassword,signInWithEmailAndPassword} from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js';
+import {getFirestore,doc,getDoc,getDocs,setDoc,updateDoc,onSnapshot,collection} from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js';
 const CFG=null;
 if(!CFG){window.FB={off:true};dispatchEvent(new Event('fb'))}else{
 const app=initializeApp(CFG),auth=getAuth(app),fs=getFirestore(app);
 const wrap=s=>({id:s.id,exists:s.exists(),data:()=>s.data()});
-const R=p=>doc(fs,p);
+const R=p=>doc(fs,p),em=k=>'s'+k+'@exs4run.app';
 const db={
   doc:p=>({get:async()=>wrap(await getDoc(R(p))),set:(d,o)=>setDoc(R(p),d,o||{}),update:d=>updateDoc(R(p),d),
     onSnapshot:(f,e)=>onSnapshot(R(p),s=>f(wrap(s)),e)}),
   collection:p=>({onSnapshot:(f,e)=>onSnapshot(collection(fs,p),{includeMetadataChanges:true},s=>f({docs:s.docs.map(wrap),metadata:s.metadata}),e)})
 };
-const prov=new GoogleAuthProvider();prov.setCustomParameters({prompt:'select_account'});
-getRedirectResult(auth).catch(()=>{});
 window.FB={db,
   onUser:f=>onAuthStateChanged(auth,f),
-  login:async()=>{try{await signInWithPopup(auth,prov)}catch(e){if(/popup/.test(e?.code||''))await signInWithRedirect(auth,prov);else throw e}},
+  slot:u=>(u?.email||'').split('@')[0],
+  roster:async()=>{const q=await getDocs(collection(fs,'roster'));const o={};q.forEach(d=>o[d.id]=d.data());return o},
+  signup:(k,p)=>createUserWithEmailAndPassword(auth,em(k),p),
+  login:(k,p)=>signInWithEmailAndPassword(auth,em(k),p),
   logout:()=>signOut(auth),
-  isAdmin:async()=>{try{await getDoc(R('admin/check'));return true}catch(e){return false}},
-  claim:async(i,uid)=>{try{return await runTransaction(fs,async t=>{const r=R('names/n'+i),g=await t.get(r);if(g.exists())return g.data().owner===uid;t.set(r,{owner:uid});return true})}catch(e){return false}}
+  isAdmin:async()=>{try{await getDoc(R('admin/check'));return true}catch(e){return false}}
 };
 dispatchEvent(new Event('fb'))}
 </script>
@@ -482,7 +484,7 @@ function renderMission(){
   document.querySelectorAll('#feel button').forEach(b=>{b.classList.toggle('on',+b.dataset.f===st.feel);b.onclick=()=>{st.feel=+b.dataset.f;st.dirty=true;renderMission()}});
   const btn=$('#saveBtn');btn.textContent=ok?(savedOk?'인증 고치기':'미션 성공 인증하기 · 밥 주기'):dn?`${dn}/${ids.length} 일부 완료로 기록하기`:'미션 인증하기';
   btn.classList.toggle('alt',!ok);btn.classList.toggle('win',ok&&!savedOk);btn.disabled=!db||!uid||!canWrite||!me.nick;
-  if(!db&&loaded)$('#saveMsg').textContent='저장하려면 구글로 로그인해 주세요.';
+  if(!db&&loaded)$('#saveMsg').textContent='저장하려면 먼저 알을 받거나 내 공룡으로 들어와 주세요.';
   else if(db&&!canWrite)$('#saveMsg').textContent='기록할 권한이 없어요. 운영자에게 알려 주세요.';
 }
 $('#memo').oninput=()=>{st.dirty=true};
@@ -562,7 +564,7 @@ async function claimDino(){
   const free=DINO.map((_,i)=>i).filter(i=>!taken.has(i)).sort(()=>Math.random()-.5);
   let idx=-1;
   for(const i of free.slice(0,8)){
-    if(await FB.claim(i,uid)){idx=i;break}}
+    idx=i;break}
   let nick;
   const adj=ADJ[Math.floor(Math.random()*ADJ.length)];
   if(idx<0){idx=Math.floor(Math.random()*40);nick=adj+' '+DINO[idx]+' '+(2+Object.values(docs).filter(d=>d.dino===idx).length)}else nick=adj+' '+DINO[idx];
@@ -572,30 +574,77 @@ async function claimDino(){
   claiming=false;renderAll()}
 $('#wOk').onclick=()=>{$('#welcome').classList.remove('on');go('mission')};
 
+
+/* ---------- 로그인: 알 받기 + 숫자 비밀번호 ---------- */
+async function ensureMine(){if(claiming)return;claiming=true;
+  try{const g=await db.doc('roster/'+uid).get();const x=g.exists?g.data():null;
+    if(x)await db.doc('logs/'+uid).set({nick:x.nick,dino:x.dino,level:me.level||1,born:fmt(new Date()),days:{}},{merge:true})}catch(e){}
+  claiming=false}
+const gv=h=>{$('#gBody').innerHTML=h;const b=$('#gBack');if(b)b.onclick=gHome};
+const gm=t=>{const m=$('#gMsg');if(m)m.textContent=t};
+function gHome(){gv(`<div class="gart">${dino(Math.floor(Math.random()*40),0,'happy',110)}</div>
+  <p class="sm">처음이면 <b>알 받기</b>, 이미 공룡이 있으면 <b>내 공룡 고르기</b>.<br>한 번 들어오면 이 기기에서는 계속 로그인돼요.</p>
+  <button class="go" id="gNew">알 받기</button><button class="go alt" id="gOld">내 공룡 고르기</button><p class="sm" id="gMsg"></p>`);
+  $('#gNew').onclick=gNew;$('#gOld').onclick=gOld}
+async function gNew(){gm('알을 고르는 중…');let r;try{r=await FB.roster()}catch(e){gm('연결하지 못했어요. 잠시 후 다시 눌러 주세요.');return}
+  let k=-1;for(let b=0;k<0;b+=40){const f=[...Array(40)].map((_,i)=>b+i).filter(i=>!r['s'+i]);if(f.length)k=f[Math.floor(Math.random()*f.length)]}
+  const d=k%40,nick=ADJ[Math.floor(Math.random()*ADJ.length)]+' '+DINO[d]+(k>=40?' '+(Math.floor(k/40)+1):'');
+  gPin({k,d,nick,mode:'new'})}
+async function gOld(){gm('불러오는 중…');let r;try{r=await FB.roster()}catch(e){gm('연결하지 못했어요. 잠시 후 다시 눌러 주세요.');return}
+  const L=Object.entries(r).filter(([,x])=>x&&typeof x.nick==='string').sort((a,b)=>a[1].nick.localeCompare(b[1].nick,'ko'));
+  gv(`<p class="sm">내 공룡을 눌러요</p><div class="gpick">${L.map(([sid,x])=>`<button data-s="${esc(sid)}">${dino(dIdx(x),3,'happy',56)}<span>${esc(x.nick)}</span></button>`).join('')||'<p class="mut sm">아직 아무도 알을 받지 않았어요.</p>'}</div>
+    <button class="link" id="gBack">← 처음으로</button>`);
+  document.querySelectorAll('.gpick [data-s]').forEach(b=>b.onclick=()=>{const sid=b.dataset.s,x=r[sid];gPin({k:+sid.slice(1),d:dIdx(x),nick:x.nick,mode:'login'})})}
+function gPin(o){const login=o.mode==='login';
+  gv(`<div class="gart">${dino(o.d,login?3:0,'happy',110)}</div>
+  <p>${login?'':'당신의 공룡은 '}<b>${esc(o.nick)}</b>${login?'':' 입니다!'}</p>
+  <p class="sm mut" style="margin:0">${login?'비밀번호 숫자 6자리':o.mode==='reset'?'새 비밀번호로 쓸 숫자 6자리':'비밀번호로 쓸 숫자 6자리를 정해요'}</p>
+  <input id="gPin" type="password" inputmode="numeric" maxlength="6" autocomplete="${login?'current-password':'new-password'}" aria-label="비밀번호 6자리">
+  ${login?'':'<input id="gPin2" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" placeholder="한 번 더" aria-label="비밀번호 확인">'}
+  <button class="go" id="gGo">${login?'들어가기':o.mode==='reset'?'새 비밀번호로 시작':'이 비밀번호로 시작'}</button>
+  <p class="sm" id="gMsg" style="min-height:1.4em"></p>
+  ${login?`<p class="sm mut">비밀번호를 잊었다면 운영자에게 초기화를 부탁한 뒤<br><button class="link" id="gReset">새 비밀번호 정하기</button></p>`:'<p class="sm mut">비밀번호를 잊으면 운영자가 초기화해 줘야 해요. 꼭 기억해 두세요.</p>'}
+  <button class="link" id="gBack">← 처음으로</button>`);
+  const p1=$('#gPin');p1.focus();
+  if($('#gReset'))$('#gReset').onclick=()=>gPin({...o,mode:'reset'});
+  $('#gGo').onclick=async()=>{const p=p1.value.trim();
+    if(!/^\d{6}$/.test(p)){gm('숫자 6자리로 넣어 주세요.');return}
+    if(!login&&p!==$('#gPin2').value.trim()){gm('두 번 넣은 비밀번호가 달라요.');return}
+    $('#gGo').disabled=true;gm(login?'들어가는 중…':'알을 준비하는 중…');
+    try{
+      if(login){await FB.login(o.k,p);location.reload();return}
+      await FB.signup(o.k,p);const sid='s'+o.k;
+      if(o.mode==='new'){await FB.db.doc('roster/'+sid).set({nick:o.nick,dino:o.d,k:o.k});
+        await FB.db.doc('logs/'+sid).set({nick:o.nick,dino:o.d,level:me.level||1,born:fmt(new Date()),days:{}},{merge:true});
+        sessionStorage.setItem('dgNew','1')}
+      location.reload()}
+    catch(e){const c=e?.code||'';$('#gGo').disabled=false;
+      if(c==='auth/email-already-in-use'){if(o.mode==='new'){gm('방금 다른 사람이 이 알을 가져갔어요. 새 알을 고를게요…');setTimeout(gNew,1200)}else gm('아직 초기화되지 않았어요. 운영자에게 먼저 부탁해 주세요.')}
+      else if(c==='auth/too-many-requests')gm('너무 여러 번 시도했어요. 잠시 후 다시 해 주세요.');
+      else if(login)gm('비밀번호가 맞지 않아요.');
+      else gm('만들지 못했어요. 잠시 후 다시 해 주세요.')}};
+  p1.onkeydown=e=>{if(e.key==='Enter')(($('#gPin2')&&!$('#gPin2').value)?$('#gPin2').focus():$('#gGo').click())};
+  if($('#gPin2'))$('#gPin2').onkeydown=e=>{if(e.key==='Enter')$('#gGo').click()}}
+
 /* ---------- boot ---------- */
 renderTest();loadExisting();renderAll();show(location.hash.slice(1));
 (async()=>{
   const timer=setTimeout(()=>{if(!loaded){loaded=true;$('#saveMsg').textContent='기록 저장소에 아직 연결되지 않았어요. 잠시 후 다시 열어 주세요.';renderAll()}},10000);
   if(!window.FB)await new Promise(r=>addEventListener('fb',r,{once:true}));
-  if(FB.off){clearTimeout(timer);loaded=true;$('#saveMsg').textContent='아직 로그인 서비스가 연결되지 않았어요.';renderAll();return}
-  const user=await new Promise(r=>{let first=true;FB.onUser(u=>{if(first){first=false;r(u)}else if(!!u!==!!uid)location.reload()})});
+  if(FB.off){clearTimeout(timer);loaded=true;renderAll();$('#saveMsg').textContent='아직 로그인 서비스가 연결되지 않았어요.';return}
+  const user=await new Promise(r=>{let first=true;FB.onUser(u=>{if(first){first=false;r(u)}})});
   $('#logoutBtn').onclick=async()=>{await FB.logout();location.reload()};
-  if(!user){clearTimeout(timer);loaded=true;renderAll();
-    $('#gArt').innerHTML=dino(Math.floor(Math.random()*40),0,'happy',140);$('#gate').classList.add('on');
-    const inApp=/KAKAOTALK|Instagram|FBAN|FBAV|Line\/|NAVER|DaumApps|wv\)/i.test(navigator.userAgent);
-    if(inApp){$('#gMsg').innerHTML='카톡·인스타 등 앱 안의 브라우저에서는 구글 로그인이 막혀요.<br><b>오른쪽 위 메뉴 → 다른 브라우저로 열기</b>(크롬·사파리)로 열어 주세요.';
-      if(/KAKAOTALK/i.test(navigator.userAgent))location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href)}
-    $('#gBtn').onclick=async()=>{$('#gMsg').textContent='로그인 창을 여는 중…';try{await FB.login()}catch(e){$('#gMsg').textContent='로그인하지 못했어요. 다시 눌러 주세요.'}};
-    return}
-  db=FB.db;uid=user.uid;$('#who').textContent=(user.email||'')+' 로 로그인됨 ·';$('#logoutBtn').hidden=false;
+  if(!user){clearTimeout(timer);loaded=true;renderAll();$('#gate').classList.add('on');gHome();return}
+  db=FB.db;uid=FB.slot(user);window.showW=sessionStorage.getItem('dgNew');sessionStorage.removeItem('dgNew');
+  $('#who').textContent='내 번호 '+uid+' ·';$('#logoutBtn').hidden=false;
   isOwner=await FB.isAdmin();$('#adminBox').hidden=!isOwner;
   db.doc('config/program').onSnapshot(s=>{const v=s.exists&&s.data()?.start;if(typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v))start=v;$('#startIn').value=start;renderAll()},()=>{});
   db.collection('logs').onSnapshot(snap=>{const o={};snap.docs.forEach(d=>{if(d.exists){const x={...(d.data()||{})};if(typeof x.nick==='string'&&d.id!==uid){const oi=ADJ_OLD.findIndex(q=>x.nick.startsWith(q+' '));if(oi>=0)x.nick=ADJ[oi]+x.nick.slice(ADJ_OLD[oi].length)}o[d.id]=x}});docs=o;
     if(!snap.metadata.fromCache){clearTimeout(timer);loaded=true}
     const mine=docs[uid];
     if(mine&&typeof mine.nick==='string'){const oi=ADJ_OLD.findIndex(a=>mine.nick.startsWith(a+' '));if(oi>=0){const nn=ADJ[oi]+mine.nick.slice(ADJ_OLD[oi].length);mine.nick=nn;if(canWrite)db.doc('logs/'+uid).update({nick:nn}).catch(()=>{})}}
-    if(mine&&mine.nick&&Number.isInteger(mine.dino))me={nick:String(mine.nick),dino:dIdx(mine),level:st.lv||lvOk(mine.level)};
-    else if(loaded&&canWrite&&!snap.metadata.fromCache)claimDino();
+    if(mine&&mine.nick&&Number.isInteger(mine.dino)){me={nick:String(mine.nick),dino:dIdx(mine),level:st.lv||lvOk(mine.level)};if(window.showW){window.showW=null;$('#wArt').innerHTML=dino(me.dino,0,'happy',160);$('#wName').textContent=me.nick;$('#welcome').classList.add('on')}}
+    else if(loaded&&canWrite&&!snap.metadata.fromCache)ensureMine();
     if(!st.dirty)loadExisting();renderAll()},
     e=>{clearTimeout(timer);loaded=true;$('#saveMsg').textContent='기록을 불러오지 못했어요.';renderAll()});
 })();
