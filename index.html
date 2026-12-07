@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>보강기 파크</title>
 <meta http-equiv="Cache-Control" content="no-cache">
-<script>window.BUILD='20261207153412';
+<script>window.BUILD='20261207154209';
 (function(){var P=location.pathname;
 function chk(){fetch(P+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/window[.]BUILD='([0-9]+)'/);if(!m||m[1]===window.BUILD)return;
@@ -146,25 +146,28 @@ th{font-size:11px;color:var(--mut);font-weight:400}
 button{touch-action:manipulation}
 .exgo{flex:1;text-align:left;background:none;border:0;padding:0;display:block}
 .exgo .go1{display:inline-block;margin-top:4px;font-size:11.5px;color:var(--k);background:var(--sky);padding:1px 6px;border:2px solid var(--k)}
-#wo .sheet{max-width:440px;text-align:center;padding:14px 14px 18px}
+#wo .sheet{max-width:440px;text-align:center;padding:14px 14px 18px;transition:background .25s}
+#wo .sheet.f-rep{animation:fRep .7s}#wo .sheet.f-set{animation:fSet 1.2s}#wo .sheet.f-all{animation:fAll 1.8s}
+@keyframes fRep{0%,40%{background:#1fa060}100%{background:var(--pan)}}
+@keyframes fSet{0%,25%{background:#ffd23f}50%{background:var(--pan)}60%,80%{background:#ffd23f}100%{background:var(--pan)}}
+@keyframes fAll{0%,20%{background:#ff8c42}35%{background:#3ddc84}50%{background:#ffd23f}65%{background:#ff8c42}100%{background:var(--pan)}}
 .wo-top{display:flex;align-items:flex-start;gap:8px;text-align:left}
 .wo-top h2{margin:0;font-size:20px;flex:1}.wo-top .rx{font-size:14px}
 .wo-x{flex:none;width:44px;height:44px;border:3px solid var(--k);background:var(--pan2);font-size:20px}
-.wo-box{background:var(--k);border:3px solid var(--k);margin-top:12px;padding:10px}
+.wo-main,.wo-box{background:var(--k);border:3px solid var(--k);margin-top:12px;padding:10px}
 .wo-lab{font-size:12px;color:var(--mut);display:flex;justify-content:space-between}
-.wo-time{font-size:46px;line-height:1.1;color:var(--yel);font-variant-numeric:tabular-nums;letter-spacing:1px;margin:4px 0}
-.wo-time.hit{color:var(--grn)}
-.wo-bar{height:10px;background:var(--pan2);border:2px solid var(--pan);margin:2px 0 8px}.wo-bar i{display:block;height:100%;background:var(--grn);width:0}
-.wo-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.wo-btn{min-height:52px;border:4px solid var(--k);background:var(--org);color:var(--k);font-size:17px;box-shadow:inset -3px -3px 0 #0003,0 3px 0 #000}
-.wo-btn.alt{background:var(--pan2);color:var(--ink)}
-.wo-cnt{display:grid;grid-template-columns:64px 1fr 64px;gap:8px;align-items:stretch}
-.wo-cnt button{border:4px solid var(--k);background:var(--pan2);font-size:30px;min-height:76px}
-.wo-cnt .n{background:var(--pan);border:4px solid var(--k);font-size:44px;line-height:1;display:grid;place-items:center;color:var(--ink);min-height:76px}
-.wo-cnt .n small{display:block;font-size:12px;color:var(--mut);margin-top:2px}
-.wo-sets{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:6px 0 8px}
-.wo-sets button{width:54px;height:54px;border:4px solid var(--k);background:var(--pan2);font-size:15px;color:var(--mut)}
+.wo-cd{font-size:min(40vw,170px);line-height:1;color:var(--yel);font-variant-numeric:tabular-nums;margin:6px 0 4px;text-shadow:4px 4px 0 #000}
+.wo-cd.run{color:#fff}
+.wo-bar{height:12px;background:var(--pan2);border:2px solid var(--pan);margin:2px 0 10px}.wo-bar i{display:block;height:100%;background:var(--grn);width:0}
+.wo-rep{font-size:22px;color:var(--ink);margin-bottom:10px}.wo-rep b{font-size:40px;color:var(--grn);font-weight:400}
+.wo-rep small{display:block;font-size:12px;color:var(--mut)}
+.wo-row{display:grid;grid-template-columns:2fr 1fr;gap:8px}
+.wo-btn{min-height:60px;border:4px solid var(--k);background:var(--org);color:var(--k);font-size:19px;box-shadow:inset -3px -3px 0 #0003,0 3px 0 #000}
+.wo-btn.alt{background:var(--pan2);color:var(--ink)}.wo-btn:disabled{opacity:.4}
+.wo-sets{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:6px 0 2px}
+.wo-sets button{width:50px;height:50px;border:4px solid var(--k);background:var(--pan2);font-size:15px;color:var(--mut)}
 .wo-sets button.on{background:var(--grn);color:var(--k)}
+.wo-adj{display:flex;gap:4px;margin-left:8px}.wo-adj button{width:40px;color:var(--ink);font-size:20px}
 .wo-done{margin-top:12px}
 /* 공룡 마을: 하늘 · 육지 · 바다 */
 .town{border:4px solid var(--k);box-shadow:0 4px 0 var(--k);position:relative;overflow:hidden;margin:0 -4px}
@@ -599,7 +602,7 @@ function renderMission(){
   $('#hero').innerHTML=`<div class="k">${d.getMonth()+1}월 ${d.getDate()}일 ${DOW[d.getDay()]}요일 ${M.id===rec?'미션':'· 바꾼 미션'}</div><h1>${M.n}</h1><div class="why">${M.why}</div>
    <div class="tags"><span>${ids.length}종목</span><span>약 ${mins(ids,lv,M.mode)}분</span><span>${wt?'케틀벨·아령 필요':'맨몸 · 매트'}</span></div>
    <div class="sm" style="opacity:.8">오늘 난이도</div><div class="lvsel" id="lvSel">${[1,2,3].map(l=>`<button data-l="${l}" class="${l===lv?'on':''}" aria-pressed="${l===lv}">${LV[l]}</button>`).join('')}</div>
-   <div class="cnt"><b>${dn}/${ids.length}</b><span>${ok?(savedOk?'미션 성공! 인증 완료':'다 했어요. 아래에서 인증하세요'):'종목을 끝낼 때마다 체크하세요'}</span></div><div class="bar"><b style="width:${ids.length?dn/ids.length*100:0}%"></b></div>${savedOk?'<div class="stamp">미션<br>클리어!</div>':''}`;
+   <div class="cnt"><b>${dn}/${ids.length}</b><span>${ok?(savedOk?'미션 성공! 인증 완료':'다 했어요. 아래에서 인증하세요'):'번호를 눌러 운동을 시작하세요'}</span></div><div class="bar"><b style="width:${ids.length?dn/ids.length*100:0}%"></b></div>${savedOk?'<div class="stamp">미션<br>클리어!</div>':''}`;
   $('#hero').classList.toggle('stamped',savedOk);
   $('#lvSel').querySelectorAll('button').forEach(b=>b.onclick=()=>{st.lv=+b.dataset.l;me.level=st.lv;st.dirty=true;try{localStorage.setItem('dg',JSON.stringify({level:me.level}))}catch(e){}renderMission()});
   const p=petState(myDays());
@@ -616,14 +619,14 @@ function renderMission(){
   $('#modeNote').innerHTML=note;
   const openSet=new Set([...document.querySelectorAll('#exList .ex.open')].map(x=>x.dataset.id));
   $('#exList').innerHTML=ids.map((id,k)=>{const e=exOf(id);return `<div class="ex${st.done.has(id)?' ok':''}${openSet.has(id)?' open':''}" data-id="${id}">
-    <div class="exh"><button class="ck" aria-label="${e.n} 완료" aria-pressed="${st.done.has(id)}"><span>${k+1}</span>${check}</button>
-    <button class="exgo" data-rx="${esc(rx(e,lv,wk))}" data-light="${M.mode==='light'?1:0}"><div class="exn">${e.n}</div><div class="rx">${esc(rx(e,lv,wk))}${M.mode==='light'?'<small>오늘은 1세트만</small>':''}</div><span class="go1">▶ 운동 시작</span></button>
+    <div class="exh"><button class="ck" aria-label="${e.n} 운동 화면 열기${st.done.has(id)?' (완료)':''}"><span>${k+1}</span>${check}</button>
+    <button class="exgo" data-rx="${esc(rx(e,lv,wk))}" data-light="${M.mode==='light'?1:0}"><div class="exn">${e.n}</div><div class="rx">${esc(rx(e,lv,wk))}${M.mode==='light'?'<small>오늘은 1세트만</small>':''}</div></button>
     <button class="more" aria-expanded="${openSet.has(id)}">방법</button></div>
     <div class="exb"><div class="sm mut">${e.a}</div><ol class="steps">${e.how.map(([t,n])=>`<li>${n&&IMG[id+'-'+n]?`<img src="${IMG[id+'-'+n]}" alt="${e.n} ${t}">`:''}<p>${t}</p></li>`).join('')}</ol>
     <div class="sm">${e.tip}</div><a class="vid" href="${VID}?t=${e.t}">영상 ${e.ts}부터 보기 ↗</a></div></div>`}).join('');
   $('#exList').querySelectorAll('.ex').forEach(el=>{const id=el.dataset.id;
-    el.querySelector('.ck').onclick=()=>{st.done.has(id)?st.done.delete(id):st.done.add(id);st.dirty=true;renderMission()};
-    el.querySelector('.exgo').onclick=()=>{const b=el.querySelector('.exgo');openWo(id,b.dataset.rx,b.dataset.light==='1')};
+    const open=()=>{const b=el.querySelector('.exgo');openWo(id,b.dataset.rx,b.dataset.light==='1')};
+    el.querySelector('.ck').onclick=open;el.querySelector('.exgo').onclick=open;
     el.querySelector('.more').onclick=e=>{el.classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',el.classList.contains('open'))}});
   document.querySelectorAll('#feel button').forEach(b=>{b.classList.toggle('on',+b.dataset.f===st.feel);b.onclick=()=>{st.feel=+b.dataset.f;st.dirty=true;renderMission()}});
   const btn=$('#saveBtn');btn.textContent=ok?(savedOk?'인증 고치기':'미션 성공 인증하기 · 밥 주기'):dn?`${dn}/${ids.length} 일부 완료로 기록하기`:'미션 인증하기';
@@ -806,42 +809,55 @@ function gPin(o){const login=o.mode==='login';
     document.body.prepend(d)}})();
 
 /* ---------- boot ---------- */
-/* ---------- 운동 화면: 스톱워치 · 횟수 · 세트 ---------- */
-const WO={};let woT=null;
+/* ---------- 운동 화면: 카운트다운 · 자동 횟수 · 세트 ---------- */
+const WO={};let woT=null,woAC=null,woLock=null;
 function woParse(t,light){const sec=+(t.match(/(\d+)\s*초/)||[])[1]||0,rep=+(t.match(/(\d+)\s*(회|걸음|번|m)/)||[])[1]||0,unit=(t.match(/\d+\s*(회|걸음|번|m)/)||[])[1]||'회';
   let set=+(t.match(/(\d+)\s*세트/)||[])[1]||+(t.match(/[×x]\s*(\d+)/)||[])[1]||1;if(light)set=1;return{sec,rep,unit,set,side:/각/.test(t)}}
 function woKey(id){return st.date+':'+id}
+function woBeep(kind){try{woAC=woAC||new (window.AudioContext||window.webkitAudioContext)();const ac=woAC;if(ac.state==='suspended')ac.resume();
+  const seq=kind==='tick'?[[880,.06]]:kind==='rep'?[[1046,.16],[1318,.22]]:kind==='set'?[[784,.18],[1046,.18],[1318,.3]]:[[1046,.15],[1318,.15],[1568,.15],[2093,.45]];
+  let t=ac.currentTime;seq.forEach(([f,d])=>{const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(kind==='tick'?.08:.22,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d);t+=d+.03})}catch(_){}
+  try{navigator.vibrate&&navigator.vibrate(kind==='tick'?20:kind==='rep'?[150]:[200,80,200])}catch(_){}}
 function openWo(id,rxT,light){const e=exOf(id),P=woParse(rxT,light),k=woKey(id);
-  const S=WO[k]||(WO[k]={sets:Array(P.set).fill(false),reps:0,ms:0,run:false,t0:0,hit:false});
+  const dur=(P.sec||3)*1000,perRep=P.rep>0,goal=perRep?P.rep:1;
+  const S=WO[k]||(WO[k]={sets:Array(P.set).fill(false),reps:0,left:dur,run:false,t0:0,lastSec:-1});
   if(S.sets.length!==P.set)S.sets=Array(P.set).fill(false);
-  const el=$('#woBody');
-  const fmtT=ms=>{const t=Math.floor(ms/100),m=Math.floor(t/600),sx=Math.floor(t/10)%60;return `${String(m).padStart(2,'0')}:${String(sx).padStart(2,'0')}.${t%10}`};
-  const now=()=>S.ms+(S.run?Date.now()-S.t0:0);
-  function tick(){const ms=now(),tm=el.querySelector('.wo-time');if(!tm)return;tm.textContent=fmtT(ms);
-    if(P.sec){const f=Math.min(1,ms/1000/P.sec);el.querySelector('.wo-bar i').style.width=(f*100)+'%';
-      if(f>=1&&!S.hit){S.hit=true;tm.classList.add('hit');try{navigator.vibrate&&navigator.vibrate([120,60,120])}catch(_){}}}}
-  function draw(){const doneN=S.sets.filter(Boolean).length,all=doneN===P.set;
+  const el=$('#woBody'),sheet=el;
+  const rem=()=>Math.max(0,S.left-(S.run?Date.now()-S.t0:0));
+  const show=ms=>{const sec=Math.ceil(ms/1000);return sec>=60?`${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`:String(sec)};
+  const flash=c=>{sheet.classList.remove('f-rep','f-set','f-all');void sheet.offsetWidth;sheet.classList.add('f-'+c)};
+  const lock=async on=>{try{if(on&&navigator.wakeLock&&!woLock)woLock=await navigator.wakeLock.request('screen');if(!on&&woLock){woLock.release();woLock=null}}catch(_){}};
+  function cycle(){ // 카운트다운 한 번 끝
+    S.reps++;const setDone=S.reps>=goal;
+    if(setDone){const i=S.sets.indexOf(false);if(i>=0)S.sets[i]=true;S.reps=0;S.left=dur;S.run=false;lock(false);
+      if(S.sets.every(Boolean)){woBeep('all');flash('all')}else{woBeep('set');flash('set')}}
+    else{woBeep('rep');flash('rep');S.left=dur;S.t0=Date.now()}
+    S.lastSec=-1;draw()}
+  function tick(){const cd=el.querySelector('.wo-cd');if(!cd)return;const ms=rem();
+    if(S.run&&ms<=0){cycle();return}
+    cd.textContent=show(ms);el.querySelector('.wo-bar i').style.width=(100-ms/dur*100)+'%';
+    const sec=Math.ceil(ms/1000);if(S.run&&sec<=3&&sec>0&&sec!==S.lastSec){S.lastSec=sec;woBeep('tick')}}
+  function draw(){const doneN=S.sets.filter(Boolean).length,all=doneN===P.set,cur=Math.min(doneN+1,P.set);
     el.innerHTML=`<div class="wo-top"><div style="flex:1"><h2 id="woT">${e.n}</h2><div class="rx">${esc(rxT)}${light?' · 오늘은 1세트만':''}</div></div><button class="wo-x" id="woX" aria-label="닫기">✕</button></div>
-    <div class="wo-box"><div class="wo-lab"><span>스톱워치</span><span>${P.sec?`목표 ${P.sec}초${P.side?' (한쪽씩)':''}`:''}</span></div>
-      <div class="wo-time${S.hit?' hit':''}" aria-live="off">${fmtT(now())}</div>${P.sec?'<div class="wo-bar"><i></i></div>':''}
-      <div class="wo-row"><button class="wo-btn" id="woGo">${S.run?'일시정지':now()?'계속':'시작'}</button><button class="wo-btn alt" id="woRs">다시</button></div></div>
-    <div class="wo-box"><div class="wo-lab"><span>횟수</span><span>${P.rep?`목표 ${P.rep}${P.unit}${P.side?' (각)':''}`:''}</span></div>
-      <div class="wo-cnt"><button id="woM" aria-label="한 번 빼기">−</button><button class="n" id="woP" aria-label="한 번 더하기">${S.reps}<small>눌러서 +1</small></button><button id="woP2" aria-label="한 번 더하기">+</button></div></div>
-    <div class="wo-box"><div class="wo-lab"><span>세트</span><span>${doneN} / ${P.set}</span></div>
-      <div class="wo-sets">${S.sets.map((v,i)=>`<button data-i="${i}" class="${v?'on':''}" aria-pressed="${v}">${i+1}</button>`).join('')}</div>
-      <button class="wo-btn alt" id="woSet" style="width:100%"${all?' disabled':''}>${all?'모든 세트 끝!':`${doneN+1}세트 끝내기`}</button></div>
-    <button class="go wo-done" id="woOk">${all?'완료 체크하고 닫기':'이 종목 완료로 체크하기'}</button>`;
+    <div class="wo-main"><div class="wo-lab"><span>카운트다운</span><span>${P.sec?`${P.sec}초${P.side?' · 한쪽씩':''}`:'한 번 3초 템포'}</span></div>
+      <div class="wo-cd${S.run?' run':''}" aria-live="off">${show(rem())}</div><div class="wo-bar"><i></i></div>
+      <div class="wo-rep">${all?'모든 세트 완료!':perRep?`<b>${S.reps}</b> / ${goal}${P.unit}`:`<b>${cur}</b>세트째`}<small>${all?'':`${cur} / ${P.set} 세트`}</small></div>
+      <div class="wo-row"><button class="wo-btn" id="woGo"${all?' disabled':''}>${S.run?'일시정지':rem()<dur?'계속':doneN?`${cur}세트 시작`:'시작'}</button><button class="wo-btn alt" id="woRs">다시</button></div></div>
+    <div class="wo-box"><div class="wo-lab"><span>세트</span><span>${doneN} / ${P.set}${perRep?' · 횟수 고치기':''}</span></div>
+      <div class="wo-sets">${S.sets.map((v,i)=>`<button data-i="${i}" class="${v?'on':''}" aria-pressed="${v}">${i+1}</button>`).join('')}${perRep?`<span class="wo-adj"><button id="woM" aria-label="횟수 하나 빼기">−</button><button id="woP" aria-label="횟수 하나 더하기">+</button></span>`:''}</div></div>
+    ${st.done.has(id)?`<button class="go alt wo-done" id="woUndo">완료 취소하기</button>`:`<button class="go wo-done" id="woOk">${all?'완료하고 닫기':'이 종목 완료하기'}</button>`}`;
     el.querySelector('#woX').onclick=closeWo;
-    el.querySelector('#woGo').onclick=()=>{if(S.run){S.ms=now();S.run=false}else{S.t0=Date.now();S.run=true}draw()};
-    el.querySelector('#woRs').onclick=()=>{S.ms=0;S.run=false;S.hit=false;draw()};
-    const add=d=>{S.reps=Math.max(0,S.reps+d);draw()};
-    el.querySelector('#woM').onclick=()=>add(-1);el.querySelector('#woP').onclick=()=>add(1);el.querySelector('#woP2').onclick=()=>add(1);
-    el.querySelectorAll('.wo-sets button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;S.sets[i]=!S.sets[i];draw()});
-    el.querySelector('#woSet').onclick=()=>{const i=S.sets.indexOf(false);if(i>=0)S.sets[i]=true;S.reps=0;S.ms=0;S.run=false;S.hit=false;draw()};
-    el.querySelector('#woOk').onclick=()=>{st.done.add(id);st.dirty=true;closeWo();renderMission()};
+    el.querySelector('#woGo').onclick=()=>{woBeep('tick');if(S.run){S.left=rem();S.run=false;lock(false)}else{if(S.left<=0)S.left=dur;S.t0=Date.now();S.run=true;lock(true)}draw()};
+    el.querySelector('#woRs').onclick=()=>{S.left=dur;S.run=false;S.reps=0;lock(false);draw()};
+    if(perRep){el.querySelector('#woM').onclick=()=>{S.reps=Math.max(0,S.reps-1);draw()};el.querySelector('#woP').onclick=()=>{S.reps=Math.min(goal-1,S.reps+1);draw()}}
+    el.querySelectorAll('.wo-sets [data-i]').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;S.sets[i]=!S.sets[i];draw()});
+    const ok=el.querySelector('#woOk'),un=el.querySelector('#woUndo');
+    if(ok)ok.onclick=()=>{st.done.add(id);st.dirty=true;closeWo();renderMission()};
+    if(un)un.onclick=()=>{st.done.delete(id);st.dirty=true;draw();renderMission()};
     tick()}
-  draw();$('#wo').classList.add('on');clearInterval(woT);woT=setInterval(tick,100)}
-function closeWo(){clearInterval(woT);$('#wo').classList.remove('on')}
+  draw();$('#wo').classList.add('on');clearInterval(woT);woT=setInterval(tick,100);
+  closeWo.S=S}
+function closeWo(){clearInterval(woT);if(closeWo.S&&closeWo.S.run){closeWo.S.left=Math.max(0,closeWo.S.left-(Date.now()-closeWo.S.t0));closeWo.S.run=false}try{woLock&&woLock.release()}catch(_){}woLock=null;$('#wo').classList.remove('on')}
 
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
 document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
