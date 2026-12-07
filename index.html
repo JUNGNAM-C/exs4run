@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>보강기 파크</title>
 <meta http-equiv="Cache-Control" content="no-cache">
-<script>window.BUILD='20261207154209';
+<script>window.BUILD='20261207154904';
 (function(){var P=location.pathname;
 function chk(){fetch(P+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/window[.]BUILD='([0-9]+)'/);if(!m||m[1]===window.BUILD)return;
@@ -159,7 +159,7 @@ button{touch-action:manipulation}
 .wo-cd{font-size:min(40vw,170px);line-height:1;color:var(--yel);font-variant-numeric:tabular-nums;margin:6px 0 4px;text-shadow:4px 4px 0 #000}
 .wo-cd.run{color:#fff}
 .wo-bar{height:12px;background:var(--pan2);border:2px solid var(--pan);margin:2px 0 10px}.wo-bar i{display:block;height:100%;background:var(--grn);width:0}
-.wo-rep{font-size:22px;color:var(--ink);margin-bottom:10px}.wo-rep b{font-size:40px;color:var(--grn);font-weight:400}
+.wo-rep{font-size:22px;color:var(--ink);margin-bottom:10px}.wo-side{text-align:center;font-size:20px;margin:-4px 0 6px;color:var(--mut,#aab)}.wo-side b{color:#ffd54a;font-size:30px;margin-left:6px}.wo-rep b{font-size:40px;color:var(--grn);font-weight:400}
 .wo-rep small{display:block;font-size:12px;color:var(--mut)}
 .wo-row{display:grid;grid-template-columns:2fr 1fr;gap:8px}
 .wo-btn{min-height:60px;border:4px solid var(--k);background:var(--org);color:var(--k);font-size:19px;box-shadow:inset -3px -3px 0 #0003,0 3px 0 #000}
@@ -344,25 +344,25 @@ const GROUP=i=>i<10?'육식':i<20?'초식':i<30?'바다':'하늘';
 const STAGE=['알','금 간 알','아기 공룡','꼬마 공룡','청소년 공룡','어른 공룡'],TH=[0,1,3,7,14,21];
 const EX=[
  {id:'deadbug',n:'데드버그',t:170,ts:'2:50',w:0,a:'몸 앞면 · 대각선 코어',
-  how:[['매트에 누워 무릎을 90도로 들고 두 팔을 위로 뻗습니다.',1],['오른팔·왼다리는 고정, 왼팔은 머리 위로, 오른다리는 아래로 멀리 뻗습니다.',2],['허리가 바닥에서 뜨기 직전까지만. 뜨려 하면 복압으로 허리를 눌러 버팁니다.',3],['돌아와 반대쪽. 양쪽 한 번씩이 1회입니다.',4]],
+  how:[['매트에 누워 무릎을 90도로 들고 두 팔을 위로 뻗습니다.',1],['오른팔·왼다리는 고정, 왼팔은 머리 위로, 오른다리는 아래로 멀리 뻗습니다.',2],['허리가 바닥에서 뜨기 직전까지만. 뜨려 하면 복압으로 허리를 눌러 버팁니다.',3],['돌아와 반대쪽. 좌우 번갈아 한쪽이 1회라 횟수는 늘 짝수예요.',4]],
   tip:'허리에 통증이 느껴지면 범위를 줄이거나 멈추세요.',
-  p:{1:['5초 · 3회 · 2세트','5초 · 4회 · 2세트','7초 · 4회 · 2세트','8초 · 5회 · 2세트'],2:['7초 · 4회 · 2세트','8초 · 5회 · 2세트','10초 · 4회 · 3세트','10초 · 5회 · 3세트'],3:['10초 · 5회 · 2세트','10초 · 5회 · 3세트','10초 · 5회 · 3세트 (3초 천천히 뻗기)','10초 · 5회 · 3세트 (끝에서 2초 더)']}},
+  p:{1:['5초 · 좌우 6회 · 2세트','5초 · 좌우 8회 · 2세트','7초 · 좌우 8회 · 2세트','8초 · 좌우 10회 · 2세트'],2:['7초 · 좌우 8회 · 2세트','8초 · 좌우 10회 · 2세트','10초 · 좌우 8회 · 3세트','10초 · 좌우 10회 · 3세트'],3:['10초 · 좌우 10회 · 2세트','10초 · 좌우 10회 · 3세트','10초 · 좌우 10회 · 3세트 (3초 천천히 뻗기)','10초 · 좌우 10회 · 3세트 (끝에서 2초 더)']}},
  {id:'tummy',n:'터미타임',t:315,ts:'5:15',w:0,a:'목 · 등 · 엉덩이, 뒷면 대각선',
   how:[['엎드려 팔꿈치를 대고 손바닥을 넓게 펴 다이아몬드 모양을 만듭니다.',1],['고개를 젖히지 말고 척추를 앞으로 길게 늘이며 올라옵니다.',2],['앞으로 기어갈 것처럼 두 손으로 바닥을 밀며 버팁니다. 목·어깨 힘은 빼요.',3],['쉬워지면 한 팔을 떼어 기어가는 자세로 버팁니다.',4],['더 쉬우면 무릎까지 들어 엉덩이를 씁니다.',5]],
   tip:'허리 디스크 등 허리 질환이 있으면 먼저 의사와 상의하세요.',
-  p:{1:['팔꿈치 홀드 10초 × 3','팔꿈치 홀드 15초 × 3','팔꿈치 홀드 20초 × 3','팔꿈치 홀드 30초 × 3'],2:['팔꿈치 홀드 20초 × 3','팔꿈치 홀드 30초 × 3','한 팔 들기 각 5초 × 3','한 팔 들기 각 10초 × 3'],3:['한 팔 들기 각 10초 × 3','한 팔 들기 각 15초 × 3','한 팔+무릎 들기 각 5초 × 3','한 팔+무릎 들기 각 10초 × 3']}},
+  p:{1:['팔꿈치 홀드 10초 × 3','팔꿈치 홀드 15초 × 3','팔꿈치 홀드 20초 × 3','팔꿈치 홀드 30초 × 3'],2:['팔꿈치 홀드 20초 × 3','팔꿈치 홀드 30초 × 3','한 팔 들기 좌우 각 5초 × 3','한 팔 들기 좌우 각 10초 × 3'],3:['한 팔 들기 좌우 각 10초 × 3','한 팔 들기 좌우 각 15초 × 3','한 팔+무릎 들기 좌우 각 5초 × 3','한 팔+무릎 들기 좌우 각 10초 × 3']}},
  {id:'bear',n:'베어크롤',t:680,ts:'11:20',w:0,a:'앞면 코어 · 대각선 연결',
   how:[['네발 자세에서 무릎·종아리 각도는 90도, 손바닥과 어깨는 중력과 일직선.',1],['어깨는 으쓱하지 말고 등을 넓게 폅니다. 시선은 1.5~2m 앞 바닥.',2],['무릎을 살짝 들어 버팁니다(기본 홀드).',3],['교차 홀드: 오른손·왼무릎으로 누르고 왼손·오른무릎을 들어, 앞으로 쏟아지기 직전까지 체중을 옮깁니다.',4],['교차 홀드가 10초 편해지면 무릎을 띄운 채 실제로 기어 다닙니다.',5]],
   tip:'목 뒤가 조이면 손보다 조금 앞을 보세요.',
-  p:{1:['기본 홀드 5초 × 3','기본 홀드 7초 × 3','기본 홀드 10초 × 3','교차 홀드 각 5초 × 3'],2:['기본 홀드 10초 × 3','교차 홀드 각 5초 × 3','교차 홀드 각 10초 × 3','기어가기 10초 × 2'],3:['교차 홀드 각 10초 × 3','기어가기 15초 × 2','기어가기 20초 × 3','기어가기 30초 × 3']}},
+  p:{1:['기본 홀드 5초 × 3','기본 홀드 7초 × 3','기본 홀드 10초 × 3','교차 홀드 좌우 각 5초 × 3'],2:['기본 홀드 10초 × 3','교차 홀드 좌우 각 5초 × 3','교차 홀드 좌우 각 10초 × 3','기어가기 10초 × 2'],3:['교차 홀드 좌우 각 10초 × 3','기어가기 15초 × 2','기어가기 20초 × 3','기어가기 30초 × 3']}},
  {id:'walklunge',n:'워킹 런지',t:965,ts:'16:05',w:0,a:'한 발 착지와 밀기',
   how:[['한 발을 앞으로 내딛고 내려갔다가, 그대로 다음 발을 내딛어 나아갑니다.',1],['한 발로 착지하고 미는 동작이라 달리기와 가장 닮았어요.',2],['산책·유모차 밀기·지하철 기다리며 언제든 할 수 있습니다.',0]],
   tip:'무릎이 아프면 보폭과 깊이를 줄이세요.',
-  p:{1:['각 6걸음 × 2','각 8걸음 × 2','각 10걸음 × 2','각 10걸음 × 3'],2:['각 10걸음 × 2','각 12걸음 × 2','각 10걸음 × 3','각 12걸음 × 3'],3:['각 12걸음 × 3','각 14걸음 × 3','각 16걸음 × 3','각 20걸음 × 3']}},
+  p:{1:['좌우 12걸음 × 2','좌우 16걸음 × 2','좌우 20걸음 × 2','좌우 20걸음 × 3'],2:['좌우 20걸음 × 2','좌우 24걸음 × 2','좌우 20걸음 × 3','좌우 24걸음 × 3'],3:['좌우 24걸음 × 3','좌우 28걸음 × 3','좌우 32걸음 × 3','좌우 40걸음 × 3']}},
  {id:'standlunge',n:'스탠딩 런지 (감속)',t:1135,ts:'18:55',w:1,a:'내리막 브레이크 근육',
   how:[['바로 서서 한 발을 내딛고 내려가며 감속해 멈춥니다.',1],['앞발로 밀어 제자리로 돌아옵니다. 내리막의 “브레이크” 힘이에요.',2],['보폭은 편한 만큼. 발목·무릎 가동성을 연습하려면 짧게.',3],['무게를 들면 각 5~10회 1세트로 충분해요.',4],['한쪽에만 들면 코어가 불균형을 잡느라 더 일합니다.',5]],
   tip:'보폭이 너무 길면 뒤 무릎이 아플 수 있어요.',
-  p:{1:['맨몸 각 5회 × 2','맨몸 각 8회 × 2','맨몸 각 10회 × 2','맨몸 각 10회 × 3'],2:['맨몸 각 10회 × 2','맨몸 각 15회 × 2','양손 무게 각 5회 × 1','양손 무게 각 8회 × 1'],3:['양손 무게 각 5회 × 1','양손 무게 각 8회 × 2','한쪽 무게 각 5회 × 1','한쪽 무게 각 8회 × 2']}},
+  p:{1:['맨몸 좌우 10회 × 2','맨몸 좌우 16회 × 2','맨몸 좌우 20회 × 2','맨몸 좌우 20회 × 3'],2:['맨몸 좌우 20회 × 2','맨몸 좌우 30회 × 2','양손 무게 좌우 10회 × 1','양손 무게 좌우 16회 × 1'],3:['양손 무게 좌우 10회 × 1','양손 무게 좌우 16회 × 2','한쪽 무게 좌우 10회 × 1','한쪽 무게 좌우 16회 × 2']}},
  {id:'farmer',n:'파머스 캐리',t:1400,ts:'23:20',w:1,a:'척추 정렬 · 바른 자세 감각',
   how:[['양손에 같은 무게를 들고 걷습니다.',1],['자세를 억지로 고치지 마세요. 무게를 들면 몸이 덜 힘든 자세를 알아서 찾습니다.',2],['머리–몸통–골반을 한 줄로 쌓는 느낌으로, 1분 안쪽으로 버틸 무게를 고릅니다.',3],['평지가 익숙해지면 더 가벼운 무게로 계단을 오르내립니다.',0]],
   tip:'처음엔 30초~1분 기준보다 더 가볍게 시작하세요. 무게 참고(양손 합): 하하하 체중 20% 안팎, 하하 30~40%, 하 50% 이상.',
@@ -370,7 +370,7 @@ const EX=[
  {id:'suitcase',n:'수트케이스 캐리',t:1655,ts:'27:35',w:1,a:'옆 · 대각선 균형',
   how:[['서류 가방처럼 한쪽 손에만 무게를 들고 섭니다.',1],['일부러 만든 불균형 속에서 몸이 기울지 않도록 대각선 긴장을 유지하며 걷습니다.',2],['한쪽이 끝나면 반대 손으로 바꿉니다.',3]],
   tip:'몸이 한쪽으로 무너지기 시작하면 내려놓으세요.',
-  p:{1:['한쪽 각 15초 × 2','한쪽 각 20초 × 2','한쪽 각 30초 × 2','한쪽 각 30초 × 3'],2:['한쪽 각 30초 × 2','한쪽 각 40초 × 2','한쪽 각 45초 × 3','한쪽 각 1분 × 2'],3:['한쪽 각 30초 × 3','한쪽 각 45초 × 3','한쪽 각 1분 × 2','한쪽 각 1분 × 3']}}
+  p:{1:['좌우 각 15초 × 2','좌우 각 20초 × 2','좌우 각 30초 × 2','좌우 각 30초 × 3'],2:['좌우 각 30초 × 2','좌우 각 40초 × 2','좌우 각 45초 × 3','좌우 각 1분 × 2'],3:['좌우 각 30초 × 3','좌우 각 45초 × 3','좌우 각 1분 × 2','좌우 각 1분 × 3']}}
 ];
 const exOf=id=>EX.find(e=>e.id===id);
 const MENU=[
@@ -811,15 +811,15 @@ function gPin(o){const login=o.mode==='login';
 /* ---------- boot ---------- */
 /* ---------- 운동 화면: 카운트다운 · 자동 횟수 · 세트 ---------- */
 const WO={};let woT=null,woAC=null,woLock=null;
-function woParse(t,light){const sec=+(t.match(/(\d+)\s*초/)||[])[1]||0,rep=+(t.match(/(\d+)\s*(회|걸음|번|m)/)||[])[1]||0,unit=(t.match(/\d+\s*(회|걸음|번|m)/)||[])[1]||'회';
-  let set=+(t.match(/(\d+)\s*세트/)||[])[1]||+(t.match(/[×x]\s*(\d+)/)||[])[1]||1;if(light)set=1;return{sec,rep,unit,set,side:/각/.test(t)}}
+function woParse(t,light){const sec=+(t.match(/(\d+)\s*초/)||[])[1]||(+(t.match(/(\d+)\s*분/)||[])[1]||0)*60,rep=+(t.match(/(\d+)\s*(회|걸음|번|m)/)||[])[1]||0,unit=(t.match(/\d+\s*(회|걸음|번|m)/)||[])[1]||'회';
+  let set=+(t.match(/(\d+)\s*세트/)||[])[1]||+(t.match(/[×x]\s*(\d+)/)||[])[1]||1;if(light)set=1;return{sec,rep,unit,set,side:/좌우/.test(t)}}
 function woKey(id){return st.date+':'+id}
 function woBeep(kind){try{woAC=woAC||new (window.AudioContext||window.webkitAudioContext)();const ac=woAC;if(ac.state==='suspended')ac.resume();
   const seq=kind==='tick'?[[880,.06]]:kind==='rep'?[[1046,.16],[1318,.22]]:kind==='set'?[[784,.18],[1046,.18],[1318,.3]]:[[1046,.15],[1318,.15],[1568,.15],[2093,.45]];
   let t=ac.currentTime;seq.forEach(([f,d])=>{const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(kind==='tick'?.08:.22,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d);t+=d+.03})}catch(_){}
   try{navigator.vibrate&&navigator.vibrate(kind==='tick'?20:kind==='rep'?[150]:[200,80,200])}catch(_){}}
 function openWo(id,rxT,light){const e=exOf(id),P=woParse(rxT,light),k=woKey(id);
-  const dur=(P.sec||3)*1000,perRep=P.rep>0,goal=perRep?P.rep:1;
+  const dur=(P.sec||3)*1000,perRep=P.rep>0,goal=perRep?P.rep:P.side?2:1;
   const S=WO[k]||(WO[k]={sets:Array(P.set).fill(false),reps:0,left:dur,run:false,t0:0,lastSec:-1});
   if(S.sets.length!==P.set)S.sets=Array(P.set).fill(false);
   const el=$('#woBody'),sheet=el;
@@ -839,17 +839,16 @@ function openWo(id,rxT,light){const e=exOf(id),P=woParse(rxT,light),k=woKey(id);
     const sec=Math.ceil(ms/1000);if(S.run&&sec<=3&&sec>0&&sec!==S.lastSec){S.lastSec=sec;woBeep('tick')}}
   function draw(){const doneN=S.sets.filter(Boolean).length,all=doneN===P.set,cur=Math.min(doneN+1,P.set);
     el.innerHTML=`<div class="wo-top"><div style="flex:1"><h2 id="woT">${e.n}</h2><div class="rx">${esc(rxT)}${light?' · 오늘은 1세트만':''}</div></div><button class="wo-x" id="woX" aria-label="닫기">✕</button></div>
-    <div class="wo-main"><div class="wo-lab"><span>카운트다운</span><span>${P.sec?`${P.sec}초${P.side?' · 한쪽씩':''}`:'한 번 3초 템포'}</span></div>
+    <div class="wo-main"><div class="wo-lab"><span>카운트다운</span><span>${P.sec?`${P.sec>=60&&P.sec%60===0?P.sec/60+'분':P.sec+'초'}`:'한 번 3초 템포'}${P.side?' · 좌우 번갈아':''}</span></div>${P.side&&!all?`<div class="wo-side">지금 <b>${S.reps%2?'오른쪽':'왼쪽'}</b></div>`:''}
       <div class="wo-cd${S.run?' run':''}" aria-live="off">${show(rem())}</div><div class="wo-bar"><i></i></div>
-      <div class="wo-rep">${all?'모든 세트 완료!':perRep?`<b>${S.reps}</b> / ${goal}${P.unit}`:`<b>${cur}</b>세트째`}<small>${all?'':`${cur} / ${P.set} 세트`}</small></div>
+      <div class="wo-rep">${all?'모든 세트 완료!':perRep?`<b>${S.reps}</b> / ${goal}${P.unit}`:P.side?`<b>${S.reps}</b> / 2쪽`:`<b>${cur}</b>세트째`}<small>${all?'':`${cur} / ${P.set} 세트`}</small></div>
       <div class="wo-row"><button class="wo-btn" id="woGo"${all?' disabled':''}>${S.run?'일시정지':rem()<dur?'계속':doneN?`${cur}세트 시작`:'시작'}</button><button class="wo-btn alt" id="woRs">다시</button></div></div>
-    <div class="wo-box"><div class="wo-lab"><span>세트</span><span>${doneN} / ${P.set}${perRep?' · 횟수 고치기':''}</span></div>
-      <div class="wo-sets">${S.sets.map((v,i)=>`<button data-i="${i}" class="${v?'on':''}" aria-pressed="${v}">${i+1}</button>`).join('')}${perRep?`<span class="wo-adj"><button id="woM" aria-label="횟수 하나 빼기">−</button><button id="woP" aria-label="횟수 하나 더하기">+</button></span>`:''}</div></div>
+    <div class="wo-box"><div class="wo-lab"><span>세트</span><span>${doneN} / ${P.set} · 눌러서 고치기</span></div>
+      <div class="wo-sets">${S.sets.map((v,i)=>`<button data-i="${i}" class="${v?'on':''}" aria-pressed="${v}">${i+1}</button>`).join('')}</div></div>
     ${st.done.has(id)?`<button class="go alt wo-done" id="woUndo">완료 취소하기</button>`:`<button class="go wo-done" id="woOk">${all?'완료하고 닫기':'이 종목 완료하기'}</button>`}`;
     el.querySelector('#woX').onclick=closeWo;
     el.querySelector('#woGo').onclick=()=>{woBeep('tick');if(S.run){S.left=rem();S.run=false;lock(false)}else{if(S.left<=0)S.left=dur;S.t0=Date.now();S.run=true;lock(true)}draw()};
-    el.querySelector('#woRs').onclick=()=>{S.left=dur;S.run=false;S.reps=0;lock(false);draw()};
-    if(perRep){el.querySelector('#woM').onclick=()=>{S.reps=Math.max(0,S.reps-1);draw()};el.querySelector('#woP').onclick=()=>{S.reps=Math.min(goal-1,S.reps+1);draw()}}
+    el.querySelector('#woRs').onclick=()=>{S.left=dur;S.run=false;S.reps=0;S.sets=Array(P.set).fill(false);S.lastSec=-1;lock(false);woBeep('tick');sheet.classList.remove('f-rep','f-set','f-all');draw()};
     el.querySelectorAll('.wo-sets [data-i]').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;S.sets[i]=!S.sets[i];draw()});
     const ok=el.querySelector('#woOk'),un=el.querySelector('#woUndo');
     if(ok)ok.onclick=()=>{st.done.add(id);st.dirty=true;closeWo();renderMission()};
