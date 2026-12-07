@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>보강기 파크</title>
 <meta http-equiv="Cache-Control" content="no-cache">
-<script>window.BUILD='20261207171615';
+<script>window.BUILD='20261207174815';
 (function(){var P=location.pathname;
 function chk(){fetch(P+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/window[.]BUILD='([0-9]+)'/);if(!m||m[1]===window.BUILD)return;
@@ -98,6 +98,14 @@ h2::before{content:"▶ ";color:var(--org)}
 details.sw summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--sky);font-size:13.5px}
 .note{padding:10px 12px;background:var(--pan);border:3px solid var(--k);font-size:13.5px;margin:10px 0}
 .note.hot{border-left:8px solid var(--org)}
+.plan-t{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;max-height:52vh;overflow:auto;margin:6px 0}
+.plan-t.ro{max-height:none}
+.plan-t label{display:flex;align-items:center;gap:6px;background:var(--k);padding:4px 6px;font-size:12px}
+.plan-t label span{flex:none;width:52px;color:var(--mut);white-space:nowrap;font-size:11.5px}.plan-t label b{font-weight:400}
+.plan-t label.miss{outline:2px solid var(--red)}
+.plan-t select{flex:1;min-width:0;background:var(--pan2);color:var(--ink);border:2px solid var(--k);font:inherit;font-size:12px;padding:3px}
+.plan-b{display:flex;gap:8px}.plan-b .go{margin-top:8px;display:flex;align-items:center;justify-content:center;font-size:15px;min-height:50px}
+.plan-busy{color:var(--yel);margin:0;padding:10px 0}.plan-msg{color:var(--grn);margin:6px 0 0}
 .warn{color:#ff6b6b;font-size:11.5px;line-height:1.6;margin:10px 2px 0}
 .lvTag{color:var(--k)!important;border-color:var(--k)!important}.lvTag.l1{background:var(--l1)}.lvTag.l2{background:var(--l2)}.lvTag.l3{background:var(--l3)}
 .vol{display:flex;gap:10px;align-items:center}.vol input{flex:1;accent-color:var(--grn);height:32px}.vol b{min-width:44px;text-align:right;font-weight:400}.vol button{background:var(--pan2);border:3px solid var(--k);box-shadow:0 3px 0 var(--k);min-height:44px;padding:0 12px;font-size:13.5px}
@@ -306,6 +314,8 @@ button.mon{background:none;border:0;cursor:pointer;color:inherit;font:inherit}
   <h2>내 난이도</h2>
   <div class="lvsel" id="meLv"></div>
   <p class="sm mut" style="margin-top:-6px">한 번 고르면 매일 이 난이도로 고정돼요. 컨디션이 안 좋으면 여기서 낮춰도 성공은 성공입니다.</p>
+  <h2>내 스케줄</h2>
+  <div class="card sm" id="planBox"></div>
   <h2>알람 소리 크기</h2>
   <div class="vol"><input type="range" id="volIn" min="0" max="100" step="10" aria-label="알람 소리 크기"><b id="volN"></b><button id="volTest">들어보기</button></div>
   <p class="sm mut">아이폰은 옆면 무음 스위치가 켜져 있으면 소리가 나지 않아요.</p>
@@ -416,7 +426,16 @@ const MENU=[
  {id:'sat',d:6,n:'트레일 데이',why:'긴 달리기 전에 브레이크와 두 가지 캐리로 몸을 준비합니다.',ex:['deadbug','standlunge','farmer','suitcase']},
  {id:'sun',d:0,n:'빈칸 채우기',why:'이번 주에 가장 덜 한 4종목을 골라 일주일을 고르게 채웁니다.',ex:null,mode:'fill'}];
 const MIN={deadbug:[0,3,4,5],tummy:[0,3,3,4],bear:[0,2,3,4],walklunge:[0,2,3,3],standlunge:[0,3,4,4],farmer:[0,2,3,4],suitcase:[0,3,3,4]};
-const MODE={circuit:'오늘은 서킷: 4종목을 쉬지 않고 한 바퀴 돌면 1세트. 처방의 세트 수만큼 바퀴를 돌고, 바퀴 사이에만 1분 쉽니다.',light:'오늘은 회복일: 처방에서 시간·횟수는 그대로, 각 종목 1세트만 합니다.',fill:'일요일은 내 이번 주 기록을 보고 가장 적게 한 4종목을 자동으로 골랐어요. 어제 무게 종목을 했다면 가볍게 하세요.'};
+// 내 스케줄(PDF에서 읽은 날짜별 보강운동): plan = {'2026-12-08':'tummy', '2026-12-07':'all', ...}
+function menuOf(id){const m=MENU.find(x=>x.id===id);if(m)return m;
+  if(typeof id==='string'&&id.startsWith('p-')){const k=id.slice(2);
+    if(k==='all')return{id,n:'전체 루틴',why:'7종목을 1세트씩, 짧게 한 바퀴 돌아요.',ex:EX.map(e=>e.id),mode:'round'};
+    const e=exOf(k);if(e)return{id,n:e.n,why:'내 스케줄의 오늘 보강운동이에요.',ex:[k]}}
+  return null}
+const myPlan=()=>{const p=uid&&docs[uid]&&docs[uid].plan;return p&&typeof p==='object'?p:null};
+const planId=ds=>{const p=myPlan(),v=p&&p[ds];return v&&menuOf('p-'+v)?'p-'+v:null};
+const isOne=M=>M.mode==='light'||M.mode==='round';
+const MODE={round:'오늘은 전체 루틴: 7종목을 처방의 1세트씩만 하고 쉬지 않고 한 바퀴 돌면 끝!',circuit:'오늘은 서킷: 4종목을 쉬지 않고 한 바퀴 돌면 1세트. 처방의 세트 수만큼 바퀴를 돌고, 바퀴 사이에만 1분 쉽니다.',light:'오늘은 회복일: 처방에서 시간·횟수는 그대로, 각 종목 1세트만 합니다.',fill:'일요일은 내 이번 주 기록을 보고 가장 적게 한 4종목을 자동으로 골랐어요. 어제 무게 종목을 했다면 가볍게 하세요.'};
 const TEST=['데드버그: 허리가 뜨지 않게 양쪽 10초씩 버틸 수 있다','터미타임: 팔꿈치 자세로 30초를 편하게 버틴다','베어크롤: 무릎을 든 기본 자세로 10초씩 3번 버틴다','스탠딩 런지: 맨몸 각 10회를 흔들림·무릎 통증 없이 한다','캐리: 양손 합 체중 30% 이상을 들고 30초 넘게 걸을 수 있다'];
 
 const $=s=>document.querySelector(s);
@@ -603,7 +622,7 @@ function menuEx(m,ds){
   const wd=weekDates(parse(ds)).filter(d=>d<ds),cnt={};EX.forEach(e=>cnt[e.id]=0);
   wd.forEach(d=>{(myDays()[d]?.done||[]).forEach(x=>{if(x in cnt)cnt[x]++})});
   return EX.map((e,i)=>({id:e.id,c:cnt[e.id],i})).sort((a,b)=>a.c-b.c||a.i-b.i).slice(0,4).sort((a,b)=>a.i-b.i).map(x=>x.id)}
-const mins=(ids,lv,mode)=>{const t=ids.reduce((a,id)=>a+MIN[id][lv||1],0);return Math.round((mode==='light'?t*.6:t)+1)};
+const mins=(ids,lv,mode)=>{const t=ids.reduce((a,id)=>a+MIN[id][lv||1],0);return Math.round((mode==='light'||mode==='round'?t*.6:t)+1)};
 function streak(){const ds=myDays();let d=new Date();if(!isOk(ds[fmt(d)]))d=addD(d,-1);let n=0;while(isOk(ds[fmt(d)])){n++;d=addD(d,-1)}return n}
 function petSay(p,short){
   if(!uid)return '로그인하면 내 공룡 알을 받을 수 있어요.';
@@ -627,13 +646,15 @@ function renderHead(){const p=petState(myDays());$('#whoBtn').innerHTML=`${dino(
 function renderMission(){
   renderHead();
   const wRaw=weekOf(st.date),wk=wkC(wRaw),lv=me.level||1,rec=recMenu(st.date),lvSet=lvChosen();
-  if(!st.menu)st.menu=myDays()[st.date]?.m||rec;
-  const M=MENU.find(m=>m.id===st.menu)||MENU[0],ids=menuEx(M,st.date),dn=ids.filter(i=>st.done.has(i)).length,ok=dn===ids.length;
+  const pid=planId(st.date);
+  if(pid&&st.menu!==pid){st.menu=pid;const e0=myDays()[st.date];st.done=new Set(e0&&e0.m===pid?e0.done||[]:[])}
+  if(!st.menu||(!pid&&!menuOf(st.menu)))st.menu=myDays()[st.date]?.m||rec;
+  const M=menuOf(st.menu)||MENU[0],ids=menuEx(M,st.date),dn=ids.filter(i=>st.done.has(i)).length,ok=dn===ids.length;
   $('#wkName').textContent=wRaw===0?'시작 전 · 미리 해 보기':wRaw>4?'4주 완주 · 4주차 유지':`${wk}주차 ${PH[wk]}`;
   $('#weeks').innerHTML=[1,2,3,4].map(i=>`<div class="${i<wk||wRaw>4?'done':i===wk&&wRaw>0?'now':''}"></div>`).join('');
   const d=parse(st.date),saved=myDays()[st.date],savedOk=isOk(saved)&&saved.m===M.id;
   const wt=ids.some(i=>exOf(i).w&&(i!=='standlunge'||rx(exOf(i),lv,wk).includes('무게')));
-  $('#hero').innerHTML=`<div class="k">${d.getMonth()+1}월 ${d.getDate()}일 ${DOW[d.getDay()]}요일 ${M.id===rec?'미션':'· 바꾼 미션'}</div><h1>${M.n}</h1><div class="why">${M.why}</div>
+  $('#hero').innerHTML=`<div class="k">${d.getMonth()+1}월 ${d.getDate()}일 ${DOW[d.getDay()]}요일 ${pid?'· 내 스케줄':M.id===rec?'미션':'· 바꾼 미션'}</div><h1>${M.n}</h1><div class="why">${M.why}</div>
    <div class="hrow">${lvSet?`<span class="lvTag l${lv}">${LV[lv]}</span>`:''}<div class="tags"><span>${ids.length}종목</span><span>약 ${mins(ids,lv,M.mode)}분</span><span>${wt?'케틀벨·아령':'맨몸 · 매트'}</span></div><b class="hcnt">${dn}/${ids.length}</b></div>
    ${lvSet?'':`<div class="sm" style="opacity:.8">난이도를 한 번 골라 주세요. 바꾸려면 내 정보에서.</div><div class="lvsel" id="lvSel">${[1,2,3].map(l=>`<button data-l="${l}" class="${l===lv?'on':''}" aria-pressed="${l===lv}">${LV[l]}</button>`).join('')}</div>`}
    <div class="bar"><b style="width:${ids.length?dn/ids.length*100:0}%"></b></div><p class="hmsg${ok?' good':''}">${ok?(savedOk?'미션 성공! 인증 완료':'다 했어요. 아래에서 인증하세요'):'번호를 눌러 운동을 시작하세요.'}</p>${savedOk?'<div class="stamp">미션<br>클리어!</div>':''}`;
@@ -645,7 +666,7 @@ function renderMission(){
   const openSet=new Set([...document.querySelectorAll('#exList .ex.open')].map(x=>x.dataset.id));
   $('#exList').innerHTML=ids.map((id,k)=>{const e=exOf(id);return `<div class="ex${st.done.has(id)?' ok':''}${openSet.has(id)?' open':''}" data-id="${id}">
     <div class="exh"><button class="ck" aria-label="${e.n} 운동 화면 열기${st.done.has(id)?' (완료)':''}"><span>${k+1}</span>${check}</button>
-    <button class="exgo" data-rx="${esc(rx(e,lv,wk))}" data-light="${M.mode==='light'?1:0}"><div class="exn">${e.n}</div><div class="rx">${esc(rx(e,lv,wk))}${M.mode==='light'?'<small>오늘은 1세트만</small>':''}</div></button>
+    <button class="exgo" data-rx="${esc(rx(e,lv,wk))}" data-light="${isOne(M)?1:0}"><div class="exn">${e.n}</div><div class="rx">${esc(rx(e,lv,wk))}${isOne(M)?'<small>오늘은 1세트만</small>':''}</div></button>
     <button class="more" aria-expanded="${openSet.has(id)}">방법</button></div>
     <div class="exb"><div class="sm mut">${e.a}</div><ol class="steps">${e.how.map(([t,n])=>`<li>${n&&IMG[id+'-'+n]?`<img src="${IMG[id+'-'+n]}" alt="${e.n} ${t}">`:''}<p>${t}</p></li>`).join('')}</ol>
     <div class="sm">${e.tip}</div><a class="vid" href="${VID}?t=${e.t}">영상 ${e.ts}부터 보기 ↗</a></div></div>`}).join('');
@@ -663,7 +684,7 @@ function rollDay(){const t=fmt(new Date());if(st.date!==t){st.date=t;st.menu=nul
 setInterval(rollDay,60000);addEventListener('visibilitychange',()=>{if(!document.hidden)rollDay()});
 $('#saveBtn').onclick=async()=>{
   if(rollDay()){$('#saveMsg').textContent='날짜가 바뀌었어요. 오늘 미션으로 새로 시작합니다.';return}
-  const M=MENU.find(m=>m.id===st.menu),ids=menuEx(M,st.date),done=ids.filter(i=>st.done.has(i)),lv=me.level||1;
+  const M=menuOf(st.menu)||MENU[0],ids=menuEx(M,st.date),done=ids.filter(i=>st.done.has(i)),lv=me.level||1;
   if(!done.length){$('#saveMsg').textContent='한 종목 이상 체크해 주세요.';return}
   const prev=myDays()[st.date],before=petState(myDays()).stage;
   const entry={m:M.id,ex:ids,done,lv,wk:wkC(weekOf(st.date)),feel:st.feel||0,memo:$('#memo').value.trim().slice(0,200),ts:prev?.ts||Date.now(),edited:prev?Date.now():0};
@@ -675,6 +696,62 @@ $('#saveBtn').onclick=async()=>{
   catch(err){if(err?.code==='invalid_argument')canWrite=false;$('#saveMsg').textContent=err?.code==='quota_exceeded'?'저장 공간이 가득 찼어요. 운영자에게 알려 주세요.':'저장하지 못했어요. 잠시 후 다시 시도해 주세요.'}
   renderMission()};
 
+/* ---------- 내 스케줄 PDF ---------- */
+let planDraft=null,planBusy='';
+const PLAN_OPT=[['','—'],['all','전체 루틴'],...EX.map(e=>[e.id,e.n])];
+const planName=k=>k==='all'?'전체 루틴':exOf(k)?.n||'—';
+const md=ds=>{const x=parse(ds);return `${DOW[x.getDay()]} ${x.getMonth()+1}.${x.getDate()}`};
+function loadJS(src){return new Promise((ok,no)=>{if(document.querySelector(`script[src="${src}"]`))return ok();const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('load'));document.head.appendChild(s)})}
+// 그림 속 글자 줄에서 날짜와 보강운동 이름을 찾는다
+function planKey(t){const n=t.replace(/\s/g,'');
+  if(/전체루틴|영상따라/.test(n))return 'all';if(/워킹/.test(n))return 'walklunge';if(/스탠딩|스텐딩/.test(n))return 'standlunge';
+  if(/터미/.test(n))return 'tummy';if(/베어/.test(n))return 'bear';if(/데드/.test(n))return 'deadbug';if(/파머|파마스/.test(n))return 'farmer';if(/[슈수]트케|케이스/.test(n))return 'suitcase';return ''}
+function parsePlan(texts){const out={},sy=+start.slice(0,4),sm=+start.slice(5,7);
+  let wait=null; // 날짜만 있고 운동 이름이 다음 줄로 밀린 경우
+  texts.join('\n').split('\n').forEach(line=>{if(!line.trim())return;const ds=[...line.matchAll(/(\d{1,2})\s*[.,]\s*(\d{1,2})(?!\d)/g)].map(m=>[+m[1],+m[2]]).filter(([m,d])=>m>=1&&m<=12&&d>=1&&d<=31);
+    const k=planKey(line);
+    if(ds.length!==1){if(!ds.length&&k&&wait&&!out[wait])out[wait]=k;wait=null;return}
+    const [m,d]=ds[0],key=`${m<sm?sy+1:sy}-${pad(m)}-${pad(d)}`;
+    if(k){out[key]=k;wait=null}else wait=key});
+  const ks=Object.keys(out).sort();if(!ks.length)return null;
+  const rows=[];for(let x=parse(ks[0]);fmt(x)<=ks[ks.length-1]&&rows.length<70;x=addD(x,1))rows.push([fmt(x),out[fmt(x)]||'']);return rows}
+async function readPlanFile(f){
+  planBusy='글자 읽는 도구를 불러오는 중… (처음 한 번은 조금 걸려요)';renderPlan();
+  await loadJS('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js');
+  const imgs=[];
+  if(/pdf/i.test(f.type)||/\.pdf$/i.test(f.name)){
+    await loadJS('https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js');
+    pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+    const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;
+    for(let i=1;i<=Math.min(pdf.numPages,12);i++){const pg=await pdf.getPage(i),v0=pg.getViewport({scale:1}),v=pg.getViewport({scale:Math.max(1,1200/v0.width)});
+      const c=document.createElement('canvas');c.width=v.width;c.height=v.height;await pg.render({canvasContext:c.getContext('2d'),viewport:v}).promise;imgs.push(c)}
+  }else imgs.push(f);
+  const w=await Tesseract.createWorker('kor');const texts=[];
+  for(let i=0;i<imgs.length;i++){planBusy=`스케줄 읽는 중… ${i+1} / ${imgs.length}쪽`;renderPlan();texts.push((await w.recognize(imgs[i])).data.text)}
+  await w.terminate();planBusy='';planDraft=parsePlan(texts);
+  if(!planDraft){planBusy='';renderPlan('날짜별 보강운동을 찾지 못했어요. 스케줄 표가 있는 PDF(또는 4·5쪽 사진)인지 확인해 주세요.');return}
+  renderPlan()}
+function renderPlan(msg){const box=$('#planBox');if(!box)return;const p=myPlan();
+  if(planBusy){box.innerHTML=`<p class="plan-busy">${planBusy}</p>`;return}
+  if(planDraft){const n=planDraft.filter(r=>r[1]).length;
+    box.innerHTML=`<p style="margin:0 0 8px">읽은 결과예요. 틀리거나 빈 칸(—)은 눌러서 고친 뒤 저장하세요. <b style="color:var(--yel);font-weight:400">${n}일</b> 찾음</p>
+      <div class="plan-t">${planDraft.map(([ds,k],i)=>`<label class="${k?'':'miss'}"><span>${md(ds)}</span><select data-i="${i}">${PLAN_OPT.map(([v,t])=>`<option value="${v}"${v===k?' selected':''}>${t}</option>`).join('')}</select></label>`).join('')}</div>
+      <div class="plan-b"><button class="go" id="planSave">이 스케줄로 저장</button><button class="go alt" id="planCancel">취소</button></div>`;
+    box.querySelectorAll('select').forEach(s=>s.onchange=()=>{planDraft[+s.dataset.i][1]=s.value;s.parentNode.classList.toggle('miss',!s.value)});
+    $('#planCancel').onclick=()=>{planDraft=null;renderPlan()};
+    $('#planSave').onclick=async()=>{const plan={};planDraft.forEach(([ds,k])=>{if(k)plan[ds]=k});
+      if(!db||!uid){renderPlan('로그인해야 저장할 수 있어요.');return}
+      try{await db.doc('logs/'+uid).update({plan});docs[uid]={...(docs[uid]||{}),plan};planDraft=null;st.menu=null;renderAll();renderPlan('저장했어요! 오늘 미션이 내 스케줄대로 나와요.')}catch(e){renderPlan('저장하지 못했어요. 잠시 후 다시 해 주세요.')}};
+    return}
+  const ks=p?Object.keys(p).sort():[];
+  box.innerHTML=(ks.length?`<p style="margin:0 0 8px">${md(ks[0])} ~ ${md(ks[ks.length-1])} · <b style="color:var(--yel);font-weight:400">${ks.length}일</b>의 보강운동이 오늘 미션에 반영돼요. 난이도에 따라 운동량이 달라져요.</p>
+      <details class="sw"><summary>날짜별로 보기</summary><div class="plan-t ro">${ks.map(k=>`<label><span>${md(k)}</span><b>${planName(p[k])}</b></label>`).join('')}</div></details>`
+    :`<p style="margin:0 0 8px">받은 4주 스케줄 PDF를 올리면 날짜별 보강운동이 오늘 미션에 들어가요. PDF는 휴대폰 안에서만 읽고, 보강운동 일정만 저장돼요.</p>`)
+    +(msg?`<p class="plan-msg">${msg}</p>`:'')
+    +`<div class="plan-b"><label class="go${ks.length?' alt':''}">${ks.length?'PDF 다시 올리기':'스케줄 PDF 올리기'}<input type="file" id="planFile" accept="application/pdf,image/*" hidden></label>${ks.length?'<button class="go alt" id="planDel">스케줄 지우기</button>':''}</div>`;
+  $('#planFile').onchange=e=>{const f=e.target.files[0];if(f)readPlanFile(f).catch(()=>{planBusy='';planDraft=null;renderPlan('읽지 못했어요. 인터넷 연결을 확인하고 다시 해 주세요.')})};
+  if($('#planDel'))$('#planDel').onclick=async()=>{if(!confirm('내 스케줄을 지울까요? 오늘 미션은 요일별 기본 미션으로 돌아가요.'))return;
+    try{await db.doc('logs/'+uid).update({plan:null});docs[uid]={...(docs[uid]||{}),plan:null};st.menu=null;renderAll();renderPlan('지웠어요.')}catch(e){renderPlan('지우지 못했어요.')}}}
 function lvChosen(){try{if(JSON.parse(localStorage.getItem('dg')||'{}').set)return true}catch(e){}return !!(uid&&docs[uid]&&docs[uid].lvSet)}
 function setLevel(l){me.level=l;st.lv=0;try{localStorage.setItem('dg',JSON.stringify({level:l,set:1}))}catch(e){}
   if(db&&uid&&canWrite)db.doc('logs/'+uid).update({level:l,lvSet:true}).catch(()=>{});renderMission()}
@@ -693,6 +770,7 @@ function renderMe(){
   $('#petArt').onclick=e=>{const h=document.createElement('span');h.className='heart';h.textContent='♥';const r=$('#pet').getBoundingClientRect();h.style.left=(e.clientX-r.left-10)+'px';h.style.top=(e.clientY-r.top-20)+'px';$('#pet').appendChild(h);setTimeout(()=>h.remove(),1200)};
   const all=Object.values(myDays()).filter(e=>e&&typeof e==='object');
   $('#meStats').innerHTML=`<div><span class="sm mut">누적 성공</span><b>${p.succ}</b></div><div><span class="sm mut">연속 성공</span><b>${streak()}일</b></div><div><span class="sm mut">전체 기록</span><b>${all.length}</b></div>`;
+  renderPlan();
   $('#meLv').innerHTML=[1,2,3].map(l=>`<button data-l="${l}" class="${l===(me.level||1)&&lvChosen()?'on':''}" aria-pressed="${l===(me.level||1)}">${LV[l]}</button>`).join('');
   $('#meLv').querySelectorAll('button').forEach(b=>b.onclick=()=>{setLevel(+b.dataset.l);renderMe()});
   {const v=Math.round(woVol()*100);$('#volIn').value=v;$('#volN').textContent=v+'%';$('#volIn').oninput=e=>{localStorage.setItem('vol',e.target.value);$('#volN').textContent=e.target.value+'%'};$('#volIn').onchange=()=>woBeep('rep');$('#volTest').onclick=()=>woBeep('set')}
@@ -741,7 +819,7 @@ function openDino(u){const d=docs[u];if(!d)return;const days=d.days||{},p=petSta
     <div class="sm mut">이번 주</div><div class="di-wk">${wd.map((x,i)=>`<div>${DOW[(i+1)%7]}<br><span class="dot${isOk(days[x])?' s':days[x]?' p':''}"></span></div>`).join('')}</div>
     <div class="sm mut">${p.next?`다음 단계 ${STAGE[p.stage+1]}까지 밥 ${Math.ceil((p.next-p.pts)*2)/2}그릇`:'다 자란 어른 공룡이에요.'}</div>
     <h3>남긴 메모 ${memos.length}</h3>${memos.length?memos.map(([k,e])=>`<div class="di-memo"><small>${dd(k)}</small>${esc(e.memo)}</div>`).join(''):'<p class="sm mut">아직 남긴 메모가 없어요.</p>'}
-    <h3>운동 기록</h3>${recs.length?recs.slice(0,60).map(([k,e])=>{const done=Array.isArray(e.done)?e.done:[],ex=Array.isArray(e.ex)?e.ex:done,M=MENU.find(m=>m.id===e.m),ok=isOk(e),l=lvOk(e.lv);
+    <h3>운동 기록</h3>${recs.length?recs.slice(0,60).map(([k,e])=>{const done=Array.isArray(e.done)?e.done:[],ex=Array.isArray(e.ex)?e.ex:done,M=menuOf(e.m),ok=isOk(e),l=lvOk(e.lv);
       return `<div class="di-rec"><div class="h"><span class="chip c${l}">${LV[l]}</span><span class="chip ${ok?'ok-b':'pt-b'}">${ok?'미션 성공':`${done.length}/${ex.length}`}</span><span class="t">${dd(k)}</span></div><div>${esc(wkC(e.wk))}주차 · ${M?M.n:'미션'} — ${esc(EX.filter(x=>done.includes(x.id)).map(x=>x.n).join(' · '))}</div></div>`}).join(''):'<p class="sm mut">아직 기록이 없어요.</p>'}</div>`;
   $('#diX').onclick=closeDino;$('#dinfo').classList.add('on');$('#dinfoBody').scrollTop=0}
 function closeDino(){$('#dinfo').classList.remove('on')}
