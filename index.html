@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>보강기 파크</title>
 <link rel="icon" type="image/png" sizes="192x192" href="big-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="big-512.png">
@@ -27,6 +27,7 @@
 :root{color-scheme:dark;--bg:#151a33;--pan:#232b52;--pan2:#2e3868;--ink:#f3f1ff;--mut:#a6acd6;--k:#07091a;
 --yel:#ffd23f;--grn:#3ddc84;--red:#ff5d5d;--sky:#5ad1ff;--org:#ff8c42;--l1:#3ddc84;--l2:#ffd23f;--l3:#ff5d5d}
 *{box-sizing:border-box;min-width:0;border-radius:0}
+html,body{touch-action:pan-y;overscroll-behavior-x:none;overflow-x:hidden;max-width:100%;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Galmuri11,"Apple SD Gothic Neo",Pretendard,"Malgun Gothic",sans-serif;overflow-x:clip;padding-bottom:84px;
 background-image:radial-gradient(#ffffff10 1px,transparent 1px);background-size:16px 16px}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:20;background:repeating-linear-gradient(0deg,#0000 0 2px,#00000022 2px 3px)}
@@ -132,17 +133,45 @@ th{font-size:11px;color:var(--mut);font-weight:400}
 .grid7 td{text-align:center;padding:4px 2px}.grid7 td:first-child{text-align:left}
 .grid7 td:first-child .nm span{max-width:8em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block;font-size:11px}
 .dot{display:inline-block;width:14px;height:14px;background:var(--pan2);border:2px solid var(--k)}.dot.p{background:var(--grn)}.dot.s{background:var(--yel)}
-/* 공룡 마을 */
-.town{border:4px solid var(--k);box-shadow:0 4px 0 var(--k);position:relative;overflow:hidden;
-background:linear-gradient(#2a3f8f 0 18%,#3b57b5 18% 30%,#5a7fd6 30% 40%,#3e8f55 40% 42%,#2f7a45 42%) }
-.town .sky{height:86px;position:relative}
-.town .sun{position:absolute;right:22px;top:16px;width:28px;height:28px;background:var(--yel);box-shadow:0 0 0 4px #ffd23f55}
-.town .hill{position:absolute;bottom:0;width:120px;height:40px;background:#2b6b3f;clip-path:polygon(0 100%,15% 60%,30% 60%,45% 20%,60% 20%,75% 55%,90% 55%,100% 100%)}
-.town .title{position:absolute;left:10px;top:10px;font-size:15px;color:#fff;text-shadow:2px 2px 0 var(--k)}
-.town .title small{display:block;font-size:11px;color:#dfe6ff}
-.field{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:2px 4px;padding:6px 6px 12px;
-background:repeating-linear-gradient(0deg,#2f7a45 0 22px,#2b7040 22px 24px)}
-.mon{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;min-height:104px;padding:2px}
+/* 운동 화면 */
+button{touch-action:manipulation}
+.exgo{flex:1;text-align:left;background:none;border:0;padding:0;display:block}
+.exgo .go1{display:inline-block;margin-top:4px;font-size:11.5px;color:var(--k);background:var(--sky);padding:1px 6px;border:2px solid var(--k)}
+#wo .sheet{max-width:440px;text-align:center;padding:14px 14px 18px}
+.wo-top{display:flex;align-items:flex-start;gap:8px;text-align:left}
+.wo-top h2{margin:0;font-size:20px;flex:1}.wo-top .rx{font-size:14px}
+.wo-x{flex:none;width:44px;height:44px;border:3px solid var(--k);background:var(--pan2);font-size:20px}
+.wo-box{background:var(--k);border:3px solid var(--k);margin-top:12px;padding:10px}
+.wo-lab{font-size:12px;color:var(--mut);display:flex;justify-content:space-between}
+.wo-time{font-size:46px;line-height:1.1;color:var(--yel);font-variant-numeric:tabular-nums;letter-spacing:1px;margin:4px 0}
+.wo-time.hit{color:var(--grn)}
+.wo-bar{height:10px;background:var(--pan2);border:2px solid var(--pan);margin:2px 0 8px}.wo-bar i{display:block;height:100%;background:var(--grn);width:0}
+.wo-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wo-btn{min-height:52px;border:4px solid var(--k);background:var(--org);color:var(--k);font-size:17px;box-shadow:inset -3px -3px 0 #0003,0 3px 0 #000}
+.wo-btn.alt{background:var(--pan2);color:var(--ink)}
+.wo-cnt{display:grid;grid-template-columns:64px 1fr 64px;gap:8px;align-items:stretch}
+.wo-cnt button{border:4px solid var(--k);background:var(--pan2);font-size:30px;min-height:76px}
+.wo-cnt .n{background:var(--pan);border:4px solid var(--k);font-size:44px;line-height:1;display:grid;place-items:center;color:var(--ink);min-height:76px}
+.wo-cnt .n small{display:block;font-size:12px;color:var(--mut);margin-top:2px}
+.wo-sets{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:6px 0 8px}
+.wo-sets button{width:54px;height:54px;border:4px solid var(--k);background:var(--pan2);font-size:15px;color:var(--mut)}
+.wo-sets button.on{background:var(--grn);color:var(--k)}
+.wo-done{margin-top:12px}
+/* 공룡 마을: 하늘 · 육지 · 바다 */
+.town{border:4px solid var(--k);box-shadow:0 4px 0 var(--k);position:relative;overflow:hidden;margin:0 -4px}
+.zone{position:relative;padding:34px 6px 14px;min-height:190px;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:4px 6px}
+.zone .zl{position:absolute;left:8px;top:8px;font-size:13px;color:#fff;text-shadow:2px 2px 0 var(--k);z-index:2}
+.zone .zl small{font-size:11px;color:#e8f0ff;margin-left:4px}
+.zone .empty{font-size:12px;color:#ffffffaa;text-shadow:1px 1px 0 var(--k);align-self:center}
+.z-sky{background:linear-gradient(#1d2b6b,#3657b8 55%,#6f9be6);min-height:230px}
+.z-sky::before{content:"";position:absolute;right:20px;top:14px;width:30px;height:30px;background:var(--yel);box-shadow:0 0 0 5px #ffd23f44}
+.cloud{position:absolute;height:14px;background:#ffffffcc;box-shadow:10px -8px 0 #ffffffcc,22px 0 0 #ffffffcc}
+.z-land{background:linear-gradient(#6f9be6 0 18px,#3e8f55 18px 24px,#2f7a45 24px);background-color:#2f7a45;min-height:230px}
+.z-land::before{content:"";position:absolute;inset:24px 0 0;background:repeating-linear-gradient(0deg,#0000 0 22px,#00000014 22px 24px)}
+.hill2{position:absolute;top:-2px;width:110px;height:26px;background:#2b6b3f;clip-path:polygon(0 100%,15% 60%,30% 60%,45% 15%,60% 15%,75% 55%,90% 55%,100% 100%)}
+.z-sea{background:linear-gradient(#2f7a45 0 6px,#e8d39a 6px 18px,#3aa0d8 18px,#1f6fb0 70%,#164f86);min-height:230px}
+.z-sea::before{content:"";position:absolute;left:0;right:0;top:18px;height:8px;background:repeating-linear-gradient(90deg,#e9f7ff 0 10px,#0000 10px 20px);opacity:.55}
+.mon{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;width:96px;padding:2px;position:relative;z-index:1}
 .mon .lbl{overflow-wrap:anywhere;font-size:10px;line-height:1.25;color:#fff;text-shadow:1px 1px 0 var(--k);word-break:keep-all;max-width:100%}
 .mon .lbl b{display:block;font-weight:400;color:var(--yel);font-size:9.5px}
 .mon.me .lbl{background:var(--k);padding:1px 4px}
@@ -249,6 +278,7 @@ background:repeating-linear-gradient(0deg,#2f7a45 0 22px,#2b7040 22px 24px)}
 
 <nav class="tabs" aria-label="메뉴"><button data-v="mission">오늘 미션</button><button data-v="board">게시판</button><button data-v="me">내 정보</button></nav>
 
+<div class="modal" id="wo" role="dialog" aria-modal="true" aria-labelledby="woT"><div class="sheet" id="woBody"></div></div>
 <div class="modal" id="gate" role="dialog" aria-modal="true" aria-labelledby="gT"><div class="sheet">
   <h2 id="gT" style="margin:2px 0 2px">보강기 파크</h2>
   <p class="mut sm" style="margin:0 0 6px">EXS 4 RUN · 매일 미션으로 알을 공룡으로 키워요</p>
@@ -578,12 +608,13 @@ function renderMission(){
   const openSet=new Set([...document.querySelectorAll('#exList .ex.open')].map(x=>x.dataset.id));
   $('#exList').innerHTML=ids.map((id,k)=>{const e=exOf(id);return `<div class="ex${st.done.has(id)?' ok':''}${openSet.has(id)?' open':''}" data-id="${id}">
     <div class="exh"><button class="ck" aria-label="${e.n} 완료" aria-pressed="${st.done.has(id)}"><span>${k+1}</span>${check}</button>
-    <div><div class="exn">${e.n}</div><div class="rx">${esc(rx(e,lv,wk))}${M.mode==='light'?'<small>오늘은 1세트만</small>':''}</div></div>
+    <button class="exgo" data-rx="${esc(rx(e,lv,wk))}" data-light="${M.mode==='light'?1:0}"><div class="exn">${e.n}</div><div class="rx">${esc(rx(e,lv,wk))}${M.mode==='light'?'<small>오늘은 1세트만</small>':''}</div><span class="go1">▶ 운동 시작</span></button>
     <button class="more" aria-expanded="${openSet.has(id)}">방법</button></div>
     <div class="exb"><div class="sm mut">${e.a}</div><ol class="steps">${e.how.map(([t,n])=>`<li>${n&&IMG[id+'-'+n]?`<img src="${IMG[id+'-'+n]}" alt="${e.n} ${t}">`:''}<p>${t}</p></li>`).join('')}</ol>
     <div class="sm">${e.tip}</div><a class="vid" href="${VID}?t=${e.t}">영상 ${e.ts}부터 보기 ↗</a></div></div>`}).join('');
   $('#exList').querySelectorAll('.ex').forEach(el=>{const id=el.dataset.id;
     el.querySelector('.ck').onclick=()=>{st.done.has(id)?st.done.delete(id):st.done.add(id);st.dirty=true;renderMission()};
+    el.querySelector('.exgo').onclick=()=>{const b=el.querySelector('.exgo');openWo(id,b.dataset.rx,b.dataset.light==='1')};
     el.querySelector('.more').onclick=e=>{el.classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',el.classList.contains('open'))}});
   document.querySelectorAll('#feel button').forEach(b=>{b.classList.toggle('on',+b.dataset.f===st.feel);b.onclick=()=>{st.feel=+b.dataset.f;st.dirty=true;renderMission()}});
   const btn=$('#saveBtn');btn.textContent=ok?(savedOk?'인증 고치기':'미션 성공 인증하기 · 밥 주기'):dn?`${dn}/${ids.length} 일부 완료로 기록하기`:'미션 인증하기';
@@ -635,10 +666,17 @@ $('#startSave').onclick=async()=>{const v=$('#startIn').value;if(!v||!db)return;
 /* ---------- board ---------- */
 function renderTown(){
   const ps=Object.entries(docs).filter(([u,d])=>d.nick).map(([u,d])=>({u,d,p:petState(d.days)})).sort((a,b)=>b.p.pts-a.p.pts||String(a.d.nick).localeCompare(String(b.d.nick)));
-  const SZ=[40,40,48,56,68,80],cnt=STAGE.map((_,i)=>ps.filter(x=>x.p.stage===i).length);
-  $('#town').innerHTML=`<div class="sky"><div class="sun"></div><div class="hill" style="left:-10px"></div><div class="hill" style="left:110px;transform:scaleX(1.4)"></div><div class="hill" style="right:-20px"></div><div class="title">공룡 마을<small>${ps.length}마리가 함께 자라는 중</small></div></div>
-   <div class="field">${ps.length?ps.map(x=>`<div class="mon${x.u===uid?' me':''}">${dino(dIdx(x.d),x.p.stage,x.p.mood,SZ[x.p.stage])}<div class="lbl"><b>${STAGE[x.p.stage]}${x.p.mood==='sleep'?' · 쿨쿨':''}</b>${esc(x.d.nick)}</div></div>`).join(''):`<div class="mon" style="grid-column:1/-1"><div class="lbl">${loaded?'아직 마을이 비어 있어요. 첫 알을 받아 보세요!':'마을을 불러오는 중…'}</div></div>`}</div>`;
-  $('#legend').innerHTML=STAGE.map((n,i)=>`<span>${n} <b style="color:var(--yel);font-weight:400">${cnt[i]}</b></span>`).join('');
+  const SZ=[52,52,60,64,84,104],cnt=STAGE.map((_,i)=>ps.filter(x=>x.p.stage===i).length);
+  const zoneOf=x=>{const g=GROUP(dIdx(x.d));return g==='하늘'?'sky':g==='바다'?'sea':'land'};
+  const hsh=t=>{let h=0;for(const ch of String(t))h=(h*31+ch.charCodeAt(0))>>>0;return h};
+  const mon=x=>{const off=zoneOf(x)==='sky'?(hsh(x.u)%5)*8-12:zoneOf(x)==='sea'?(hsh(x.u)%3)*6:0;
+    return `<div class="mon${x.u===uid?' me':''}" style="margin-top:${off}px">${dino(dIdx(x.d),x.p.stage,x.p.mood,SZ[x.p.stage])}<div class="lbl"><b>${STAGE[x.p.stage]}${x.p.mood==='sleep'?' · 쿨쿨':''}</b>${esc(x.d.nick)}</div></div>`};
+  const Z=[['sky','하늘'],['land','육지'],['sea','바다']];
+  const deco={sky:'<div class="cloud" style="left:24px;top:62px;width:26px"></div><div class="cloud" style="left:58%;top:40px;width:34px"></div><div class="cloud" style="left:30%;top:150px;width:22px"></div>',
+    land:'<div class="hill2" style="left:-10px"></div><div class="hill2" style="left:120px;transform:scaleX(1.4)"></div><div class="hill2" style="right:-20px"></div>',sea:''};
+  $('#town').innerHTML=Z.map(([z,n])=>{const L=ps.filter(x=>zoneOf(x)===z);
+    return `<div class="zone z-${z}">${deco[z]}<div class="zl">${n}<small>${L.length}마리</small></div>${L.length?L.map(mon).join(''):`<div class="empty">${loaded?`아직 ${n} 공룡이 없어요`:'불러오는 중…'}</div>`}</div>`}).join('');
+  $('#legend').innerHTML=`<span>공룡 마을 · ${ps.length}마리</span>`+STAGE.map((n,i)=>`<span>${n} <b style="color:var(--yel);font-weight:400">${cnt[i]}</b></span>`).join('');
 }
 function renderBoard(){
   renderTown();
@@ -759,6 +797,45 @@ function gPin(o){const login=o.mode==='login';
     document.body.prepend(d)}})();
 
 /* ---------- boot ---------- */
+/* ---------- 운동 화면: 스톱워치 · 횟수 · 세트 ---------- */
+const WO={};let woT=null;
+function woParse(t,light){const sec=+(t.match(/(\d+)\s*초/)||[])[1]||0,rep=+(t.match(/(\d+)\s*(회|걸음|번|m)/)||[])[1]||0,unit=(t.match(/\d+\s*(회|걸음|번|m)/)||[])[1]||'회';
+  let set=+(t.match(/(\d+)\s*세트/)||[])[1]||+(t.match(/[×x]\s*(\d+)/)||[])[1]||1;if(light)set=1;return{sec,rep,unit,set,side:/각/.test(t)}}
+function woKey(id){return st.date+':'+id}
+function openWo(id,rxT,light){const e=exOf(id),P=woParse(rxT,light),k=woKey(id);
+  const S=WO[k]||(WO[k]={sets:Array(P.set).fill(false),reps:0,ms:0,run:false,t0:0,hit:false});
+  if(S.sets.length!==P.set)S.sets=Array(P.set).fill(false);
+  const el=$('#woBody');
+  const fmtT=ms=>{const t=Math.floor(ms/100),m=Math.floor(t/600),sx=Math.floor(t/10)%60;return `${String(m).padStart(2,'0')}:${String(sx).padStart(2,'0')}.${t%10}`};
+  const now=()=>S.ms+(S.run?Date.now()-S.t0:0);
+  function tick(){const ms=now(),tm=el.querySelector('.wo-time');if(!tm)return;tm.textContent=fmtT(ms);
+    if(P.sec){const f=Math.min(1,ms/1000/P.sec);el.querySelector('.wo-bar i').style.width=(f*100)+'%';
+      if(f>=1&&!S.hit){S.hit=true;tm.classList.add('hit');try{navigator.vibrate&&navigator.vibrate([120,60,120])}catch(_){}}}}
+  function draw(){const doneN=S.sets.filter(Boolean).length,all=doneN===P.set;
+    el.innerHTML=`<div class="wo-top"><div style="flex:1"><h2 id="woT">${e.n}</h2><div class="rx">${esc(rxT)}${light?' · 오늘은 1세트만':''}</div></div><button class="wo-x" id="woX" aria-label="닫기">✕</button></div>
+    <div class="wo-box"><div class="wo-lab"><span>스톱워치</span><span>${P.sec?`목표 ${P.sec}초${P.side?' (한쪽씩)':''}`:''}</span></div>
+      <div class="wo-time${S.hit?' hit':''}" aria-live="off">${fmtT(now())}</div>${P.sec?'<div class="wo-bar"><i></i></div>':''}
+      <div class="wo-row"><button class="wo-btn" id="woGo">${S.run?'일시정지':now()?'계속':'시작'}</button><button class="wo-btn alt" id="woRs">다시</button></div></div>
+    <div class="wo-box"><div class="wo-lab"><span>횟수</span><span>${P.rep?`목표 ${P.rep}${P.unit}${P.side?' (각)':''}`:''}</span></div>
+      <div class="wo-cnt"><button id="woM" aria-label="한 번 빼기">−</button><button class="n" id="woP" aria-label="한 번 더하기">${S.reps}<small>눌러서 +1</small></button><button id="woP2" aria-label="한 번 더하기">+</button></div></div>
+    <div class="wo-box"><div class="wo-lab"><span>세트</span><span>${doneN} / ${P.set}</span></div>
+      <div class="wo-sets">${S.sets.map((v,i)=>`<button data-i="${i}" class="${v?'on':''}" aria-pressed="${v}">${i+1}</button>`).join('')}</div>
+      <button class="wo-btn alt" id="woSet" style="width:100%"${all?' disabled':''}>${all?'모든 세트 끝!':`${doneN+1}세트 끝내기`}</button></div>
+    <button class="go wo-done" id="woOk">${all?'완료 체크하고 닫기':'이 종목 완료로 체크하기'}</button>`;
+    el.querySelector('#woX').onclick=closeWo;
+    el.querySelector('#woGo').onclick=()=>{if(S.run){S.ms=now();S.run=false}else{S.t0=Date.now();S.run=true}draw()};
+    el.querySelector('#woRs').onclick=()=>{S.ms=0;S.run=false;S.hit=false;draw()};
+    const add=d=>{S.reps=Math.max(0,S.reps+d);draw()};
+    el.querySelector('#woM').onclick=()=>add(-1);el.querySelector('#woP').onclick=()=>add(1);el.querySelector('#woP2').onclick=()=>add(1);
+    el.querySelectorAll('.wo-sets button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;S.sets[i]=!S.sets[i];draw()});
+    el.querySelector('#woSet').onclick=()=>{const i=S.sets.indexOf(false);if(i>=0)S.sets[i]=true;S.reps=0;S.ms=0;S.run=false;S.hit=false;draw()};
+    el.querySelector('#woOk').onclick=()=>{st.done.add(id);st.dirty=true;closeWo();renderMission()};
+    tick()}
+  draw();$('#wo').classList.add('on');clearInterval(woT);woT=setInterval(tick,100)}
+function closeWo(){clearInterval(woT);$('#wo').classList.remove('on')}
+
+['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
 renderTest();loadExisting();renderAll();show(location.hash.slice(1));
 (async()=>{
   const timer=setTimeout(()=>{if(!loaded){loaded=true;$('#saveMsg').textContent='기록 저장소에 아직 연결되지 않았어요. 잠시 후 다시 열어 주세요.';renderAll()}},10000);
