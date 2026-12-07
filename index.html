@@ -375,7 +375,7 @@ function dinoSVG(idx,stage,mood,px){
   else if(stage===2)body=`<g class="bob"><path d="M60 24c-3 0-5 3-4 6" stroke="${sp}" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="60" cy="52" r="24" fill="${c}" stroke="${dk}" stroke-width="2.5"/><ellipse cx="60" cy="62" rx="13" ry="8" fill="${lt}"/>${eye(51,50)}${eye(69,50)}<circle cx="45" cy="60" r="3.5" fill="#ff8a8a" opacity=".5"/><circle cx="75" cy="60" r="3.5" fill="#ff8a8a" opacity=".5"/>${mood==='happy'?`<path d="M55 64q5 4 10 0" stroke="${dk}" stroke-width="2" fill="none" stroke-linecap="round"/>`:''}</g>
     <path d="M28 70l8 7 8-7 8 7 8-7 8 7 8-7 8 7 8-7Q93 107 60 107Q27 107 28 70z" fill="#fbf5e6" stroke="${dk}" stroke-width="2.5" stroke-linejoin="round"/><circle cx="46" cy="92" r="4" fill="${c}" opacity=".7"/><circle cx="72" cy="88" r="5" fill="${c}" opacity=".7"/>`;
   else if(stage===3){
-    const sea='eimo'.includes(K),sky='wxyq'.includes(K),L=K==='l'||K==='e',hy=L?34:44;
+    const sea='eimo'.includes(K),sky='wxyq'.includes(K),hy=50;
     let back='',top='',side='',low='';
     if(K==='h')back+=`<circle cx="60" cy="${hy-4}" r="24" fill="${sp}" stroke="${dk}" stroke-width="2"/>`,top+=`<path d="M57 ${hy+2}l3 -9 3 9z" fill="#fbf5e6" stroke="${dk}" stroke-width="1.6"/>`;
     if(K==='p'||K==='f'||K==='t')back+=[[42,hy-6],[60,hy-14],[78,hy-6]].map(([x,y])=>`<path d="M${x-7} ${y+8}L${x} ${y-8}L${x+7} ${y+8}z" fill="${sp}" stroke="${dk}" stroke-width="1.8" stroke-linejoin="round"/>`).join('');
@@ -391,7 +391,7 @@ function dinoSVG(idx,stage,mood,px){
     else if(sea)side+=`<ellipse cx="36" cy="88" rx="12" ry="5" transform="rotate(25 36 88)" fill="${c}" stroke="${dk}" stroke-width="2"/><ellipse cx="84" cy="88" rx="12" ry="5" transform="rotate(-25 84 88)" fill="${c}" stroke="${dk}" stroke-width="2"/>`;
     else side+=`<path d="M80 92Q100 96 104 84Q98 100 80 100z" fill="${c}" stroke="${dk}" stroke-width="2" stroke-linejoin="round"/><path d="M40 78q-8 4 -8 10M80 78q8 4 8 10" stroke="${dk}" stroke-width="5" stroke-linecap="round"/><path d="M40 78q-8 4 -8 10M80 78q8 4 8 10" stroke="${c}" stroke-width="2.6" stroke-linecap="round"/>`;
     const feet=sea?'':`<ellipse cx="50" cy="104" rx="8" ry="4" fill="${c}" stroke="${dk}" stroke-width="2"/><ellipse cx="70" cy="104" rx="8" ry="4" fill="${c}" stroke="${dk}" stroke-width="2"/>`;
-    const neck=L?`<rect x="52" y="${hy+6}" width="16" height="${62-hy-6}" fill="${c}" stroke="${dk}" stroke-width="2.2"/>`:'';
+    const neck='';
     const snout=K==='b'?`<ellipse cx="60" cy="${hy+12}" rx="12" ry="5" fill="${lt}" stroke="${dk}" stroke-width="2"/>`:'w,x,y'.includes(K)?`<path d="M54 ${hy+8}L60 ${hy+24}L66 ${hy+8}z" fill="${lt}" stroke="${dk}" stroke-width="2" stroke-linejoin="round"/>`:'';
     const water=sea?`<path d="M0 96q10 -6 20 0t20 0t20 0t20 0t20 0t20 0V120H0z" fill="#3aa0d8" opacity=".45"/>`:'';
     body=`<g transform="translate(60 108) scale(.68) translate(-60 -108)"><g class="bob">${back}${side}${feet}
