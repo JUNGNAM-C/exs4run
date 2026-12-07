@@ -251,7 +251,7 @@ background:repeating-linear-gradient(0deg,#2f7a45 0 22px,#2b7040 22px 24px)}
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js';
 import {getAuth,onAuthStateChanged,signOut,createUserWithEmailAndPassword,signInWithEmailAndPassword} from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js';
 import {getFirestore,doc,getDoc,getDocs,setDoc,updateDoc,onSnapshot,collection} from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js';
-const CFG=null;
+const CFG={"apiKey":"AIzaSyAuv-Gb3olcKw99meatGARVM76QNjomSr8","authDomain":"exs4run.firebaseapp.com","projectId":"exs4run","storageBucket":"exs4run.firebasestorage.app","messagingSenderId":"851235218077","appId":"1:851235218077:web:8539b8e32dc6a1871aea74"};
 if(!CFG){window.FB={off:true};dispatchEvent(new Event('fb'))}else{
 const app=initializeApp(CFG),auth=getAuth(app),fs=getFirestore(app);
 const wrap=s=>({id:s.id,exists:s.exists(),data:()=>s.data()});
