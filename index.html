@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>보강기 파크</title>
 <meta http-equiv="Cache-Control" content="no-cache">
-<script>window.BUILD='20261207155506';
+<script>window.BUILD='20261207155635';
 (function(){var P=location.pathname;
 function chk(){fetch(P+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/window[.]BUILD='([0-9]+)'/);if(!m||m[1]===window.BUILD)return;
@@ -156,7 +156,7 @@ button{touch-action:manipulation}
 .wo-x{flex:none;width:44px;height:44px;border:3px solid var(--k);background:var(--pan2);font-size:20px}
 .wo-main,.wo-box{background:var(--k);border:3px solid var(--k);margin-top:12px;padding:10px}
 .wo-lab{font-size:12px;color:var(--mut);display:flex;justify-content:space-between}
-.wo-egg{position:relative;width:min(68vw,250px);margin:4px auto 8px}.wo-egg svg{display:block;width:100%;height:auto}.eg-bg{fill:#1b1f3a;stroke:var(--pan2);stroke-width:14}.eg-tk line{stroke:#5a628f;stroke-width:3}.eg-tk line.mj{stroke:#c9cff0;stroke-width:5}.eg-fg{fill:none;stroke:var(--grn);stroke-width:14;transition:stroke-dasharray .1s linear}.wo-cd{position:absolute;left:0;right:0;top:56%;transform:translateY(-50%);text-align:center;font-size:min(30vw,118px);line-height:1;color:var(--yel);font-variant-numeric:tabular-nums;text-shadow:4px 4px 0 #000}.wo-cd.long{font-size:min(17vw,66px)}
+.wo-egg{position:relative;width:min(68vw,250px);margin:4px auto 8px}.wo-egg svg{display:block;width:100%;height:auto}.eg-bg{fill:#1b1f3a;stroke:var(--pan2);stroke-width:20}.eg-tk line{stroke:#0b0e22;stroke-width:2;opacity:.75}.eg-tk line.mj{stroke:#0b0e22;stroke-width:4;opacity:1}.eg-fg{fill:none;stroke:var(--grn);stroke-width:20;transition:stroke-dasharray .1s linear}.wo-cd{position:absolute;left:0;right:0;top:56%;transform:translateY(-50%);text-align:center;font-size:min(30vw,118px);line-height:1;color:var(--yel);font-variant-numeric:tabular-nums;text-shadow:4px 4px 0 #000}.wo-cd.long{font-size:min(17vw,66px)}
 .wo-cd.run{color:#fff}
 .wo-rep{font-size:22px;color:var(--ink);margin-bottom:10px}.wo-side{text-align:center;margin:0 0 2px}.wo-side b{color:#ffd54a;font-size:32px;font-weight:400}.wo-rep b{font-size:40px;color:var(--grn);font-weight:400}
 .wo-rep small{display:block;font-size:12px;color:var(--mut)}
@@ -839,13 +839,13 @@ function openWo(id,rxT,light){const e=exOf(id),P=woParse(rxT,light),k=woKey(id);
   function draw(){const doneN=S.sets.filter(Boolean).length,all=doneN===P.set,cur=Math.min(doneN+1,P.set);
     el.innerHTML=`<div class="wo-top"><div style="flex:1"><h2 id="woT">${e.n}</h2><div class="rx">${esc(rxT)}${light?' · 오늘은 1세트만':''}</div></div><button class="wo-x" id="woX" aria-label="닫기">✕</button></div>
     <div class="wo-main"><div class="wo-lab"><span>카운트다운</span><span>${P.sec?`${P.sec>=60&&P.sec%60===0?P.sec/60+'분':P.sec+'초'}`:'한 번 3초 템포'}${P.side?' · 좌우 번갈아':''}</span></div>${P.side&&!all?`<div class="wo-side"><b>${S.reps%2?'오른쪽':'왼쪽'}</b></div>`:''}
-      <div class="wo-egg"><svg viewBox="0 0 200 240" aria-hidden="true"><path class="eg-bg" d="M100 14C148 14 184 92 184 148C184 198 148 226 100 226C52 226 16 198 16 148C16 92 52 14 100 14Z"/><g class="eg-tk"></g><path class="eg-fg" pathLength="100" stroke-dasharray="0 100" d="M100 14C148 14 184 92 184 148C184 198 148 226 100 226C52 226 16 198 16 148C16 92 52 14 100 14Z"/></svg><div class="wo-cd${S.run?' run':''}" aria-live="off">${show(rem())}</div></div>
+      <div class="wo-egg"><svg viewBox="0 0 200 240" aria-hidden="true"><path class="eg-bg" d="M100 14C148 14 184 92 184 148C184 198 148 226 100 226C52 226 16 198 16 148C16 92 52 14 100 14Z"/><path class="eg-fg" pathLength="100" stroke-dasharray="0 100" d="M100 14C148 14 184 92 184 148C184 198 148 226 100 226C52 226 16 198 16 148C16 92 52 14 100 14Z"/><g class="eg-tk"></g></svg><div class="wo-cd${S.run?' run':''}" aria-live="off">${show(rem())}</div></div>
       <div class="wo-rep">${all?'모든 세트 완료!':perRep?`<b>${S.reps}</b> / ${goal}${P.unit}`:P.side?`<b>${S.reps}</b> / 2쪽`:`<b>${cur}</b>세트째`}</div>
       <div class="wo-row"><button class="wo-btn" id="woGo"${all?' disabled':''}>${S.run?'일시정지':rem()<dur?'계속':doneN?`${cur}세트 시작`:'시작'}</button><button class="wo-btn alt" id="woRs">다시</button></div></div>
     <div class="wo-box"><div class="wo-lab"><span>세트</span><span>${doneN} / ${P.set} · 눌러서 고치기</span></div>
       <div class="wo-sets">${S.sets.map((v,i)=>`<button data-i="${i}" class="${v?'on':''}" aria-pressed="${v}">${i+1}</button>`).join('')}</div></div>
     ${st.done.has(id)?`<button class="go alt wo-done" id="woUndo">완료 취소하기</button>`:`<button class="go wo-done" id="woOk">${all?'완료하고 닫기':'이 종목 완료하기'}</button>`}`;
-    {const pa=el.querySelector('.eg-bg'),g=el.querySelector('.eg-tk'),L=pa.getTotalLength();let h='';for(let i=0;i<60;i++){const a=pa.getPointAtLength(L*i/60),b=pa.getPointAtLength((L*i/60+1)%L),dx=b.x-a.x,dy=b.y-a.y,n=Math.hypot(dx,dy)||1,nx=-dy/n,ny=dx/n,mj=i%5===0,r0=11,r1=mj?26:18;h+=`<line${mj?' class="mj"':''} x1="${(a.x+nx*r0).toFixed(1)}" y1="${(a.y+ny*r0).toFixed(1)}" x2="${(a.x+nx*r1).toFixed(1)}" y2="${(a.y+ny*r1).toFixed(1)}"/>`}g.innerHTML=h}
+    {const pa=el.querySelector('.eg-bg'),g=el.querySelector('.eg-tk'),L=pa.getTotalLength();let h='';for(let i=0;i<60;i++){const a=pa.getPointAtLength(L*i/60),b=pa.getPointAtLength((L*i/60+1)%L),dx=b.x-a.x,dy=b.y-a.y,n=Math.hypot(dx,dy)||1,nx=-dy/n,ny=dx/n,mj=i%5===0,r0=mj?-10:-5,r1=mj?10:5;h+=`<line${mj?' class="mj"':''} x1="${(a.x+nx*r0).toFixed(1)}" y1="${(a.y+ny*r0).toFixed(1)}" x2="${(a.x+nx*r1).toFixed(1)}" y2="${(a.y+ny*r1).toFixed(1)}"/>`}g.innerHTML=h}
     el.querySelector('#woX').onclick=closeWo;
     el.querySelector('#woGo').onclick=()=>{woBeep('tick');if(S.run){S.left=rem();S.run=false;lock(false)}else{if(S.left<=0)S.left=dur;S.t0=Date.now();S.run=true;lock(true)}draw()};
     el.querySelector('#woRs').onclick=()=>{S.left=dur;S.run=false;S.reps=0;S.sets=Array(P.set).fill(false);S.lastSec=-1;lock(false);woBeep('tick');sheet.classList.remove('f-rep','f-set','f-all');draw()};
