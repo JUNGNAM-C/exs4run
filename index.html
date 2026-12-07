@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>보강기 파크</title>
 <meta http-equiv="Cache-Control" content="no-cache">
-<script>window.BUILD='20261207155635';
+<script>window.BUILD='20261207163845';
 (function(){var P=location.pathname;
 function chk(){fetch(P+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/window[.]BUILD='([0-9]+)'/);if(!m||m[1]===window.BUILD)return;
@@ -92,6 +92,9 @@ h2::before{content:"▶ ";color:var(--org)}
 details.sw summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--sky);font-size:13.5px}
 .note{padding:10px 12px;background:var(--pan);border:3px solid var(--k);font-size:13.5px;margin:10px 0}
 .note.hot{border-left:8px solid var(--org)}
+.warn{color:#ff6b6b;font-size:11.5px;line-height:1.6;margin:10px 2px 0}
+.lvTag{color:var(--k)!important;border-color:var(--k)!important}.lvTag.l1{background:var(--l1)}.lvTag.l2{background:var(--l2)}.lvTag.l3{background:var(--l3)}
+.vol{display:flex;gap:10px;align-items:center}.vol input{flex:1;accent-color:var(--grn);height:32px}.vol b{min-width:44px;text-align:right;font-weight:400}.vol button{background:var(--pan2);border:3px solid var(--k);box-shadow:0 3px 0 var(--k);min-height:44px;padding:0 12px;font-size:13.5px}
 .ex{margin:12px 0;overflow:hidden}
 .ex.ok{background:#1f4a3d}
 .exh{display:flex;gap:12px;align-items:center;padding:10px}
@@ -168,6 +171,21 @@ button{touch-action:manipulation}
 .wo-sets button.on{background:var(--grn);color:var(--k)}
 .wo-adj{display:flex;gap:4px;margin-left:8px}.wo-adj button{width:40px;color:var(--ink);font-size:20px}
 .wo-done{margin-top:12px}
+/* 운동창: 휴대폰 화면 전체, 스크롤 없음 */
+#wo{padding:0;background:var(--bg);align-items:stretch;justify-content:stretch;overscroll-behavior:none;touch-action:none}
+#wo .sheet{max-width:none;width:100%;height:100vh;height:100dvh;max-height:none;overflow:hidden;border:0;box-shadow:none;display:flex;flex-direction:column;
+  padding:calc(env(safe-area-inset-top) + 10px) 14px calc(env(safe-area-inset-bottom) + 12px)}
+#wo .wo-top,#wo .wo-box,#wo .wo-done{flex:none}
+#wo .wo-main{flex:1 1 0;min-height:0;display:flex;flex-direction:column;margin-top:8px}
+#wo .wo-egg{flex:1 1 0;min-height:0;width:auto;max-width:100%;aspect-ratio:5/6;margin:4px auto;container-type:size}
+#wo .wo-egg svg{width:100%;height:100%}
+#wo .wo-cd{font-size:42cqh}#wo .wo-cd.long{font-size:22cqh}
+#wo .wo-rep,#wo .wo-row,#wo .wo-side,#wo .wo-lab{flex:none}
+#wo .wo-rep{margin:2px 0 8px}
+#wo .wo-box{margin-top:8px;padding:6px 10px}#wo .wo-sets{margin:4px 0 0}#wo .wo-sets button{width:44px;height:44px}
+#wo .wo-done{margin-top:8px;min-height:54px}
+@media (max-height:640px){#wo .wo-side b{font-size:24px}#wo .wo-rep b{font-size:30px}#wo .wo-btn{min-height:50px}#wo .wo-sets button{width:38px;height:38px}}
+html.wo-open,html.wo-open body{overflow:hidden;height:100%;overscroll-behavior:none}
 /* 공룡 마을: 하늘 · 육지 · 바다 */
 .town{border:4px solid var(--k);box-shadow:0 4px 0 var(--k);position:relative;overflow:hidden;margin:0 -4px}
 .zone{position:relative;padding:34px 6px 14px;min-height:190px;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:4px 6px}
@@ -236,19 +254,13 @@ button{touch-action:manipulation}
   <div class="prog"><span>MFRT 2027 · 균형과 코어 4주</span><span id="wkName">1주차 익히기</span></div>
   <div class="weeks" id="weeks"></div>
   <div class="hero" id="hero"></div>
-  <button class="petline" id="petLine" aria-label="내 공룡 보기"></button>
-  <div class="streak"><div class="n"><b id="streakN">0</b>일<br>연속 성공</div><div><div class="days" id="days"></div></div></div>
-  <details class="sw"><summary>다른 요일 미션으로 바꾸기</summary><div class="menus" id="menus"></div></details>
   <div id="modeNote"></div>
   <div id="exList"></div>
-  <h2>오늘 느낌</h2>
-  <div class="feel" id="feel"><button data-f="1">쉬웠어요</button><button data-f="2">딱 좋아요</button><button data-f="3">힘들었어요</button></div>
   <h2>한 줄 메모 <span class="mut sm">(선택)</span></h2>
   <textarea id="memo" rows="2" maxlength="200" placeholder="예) 수트케이스 캐리 오른쪽이 더 힘들었다"></textarea>
-  <p class="sm mut" style="margin:10px 0 0">인증은 그날 하루만 할 수 있어요. 자정이 지나면 지난 미션은 고칠 수 없어요.</p>
   <button class="go" id="saveBtn">미션 인증하기</button>
   <p class="sm mut" id="saveMsg" role="status"></p>
-  <div class="note hot sm">통증이 느껴지면 바로 멈추세요. 참으면서 하지 않습니다. 허리 질환이 있으면 먼저 전문가와 상의하세요.</div>
+  <p class="warn">인증은 그날 하루만 할 수 있어요. 자정이 지나면 지난 미션은 고칠 수 없어요.<br>통증이 느껴지면 바로 멈추세요. 참으면서 하지 않습니다. 허리 질환이 있으면 먼저 전문가와 상의하세요.</p>
 </div></section>
 
 <section class="v" id="v-board"><div class="wrap">
@@ -274,7 +286,12 @@ button{touch-action:manipulation}
   <div class="road" id="road"></div>
   <h2>난이도 고르는 기준</h2>
   <div class="card sm"><p style="margin:0 0 6px"><span class="chip c1">하하하</span> 아직 동작이 낯설거나 통증 이력이 있어요</p><p style="margin:0 0 6px"><span class="chip c2">하하</span> 기본 홀드는 편하고 더 버틸 수 있어요</p><p style="margin:0"><span class="chip c3">하</span> 기본 동작이 쉽고 무게를 들고 할 수 있어요</p></div>
-  <p class="sm mut">난이도는 미션 화면에서 날마다 바꿀 수 있어요. 컨디션이 안 좋은 날은 하하하로 낮춰도 성공은 성공입니다.</p>
+  <h2>내 난이도</h2>
+  <div class="lvsel" id="meLv"></div>
+  <p class="sm mut" style="margin-top:-6px">한 번 고르면 매일 이 난이도로 고정돼요. 컨디션이 안 좋으면 여기서 낮춰도 성공은 성공입니다.</p>
+  <h2>알람 소리 크기</h2>
+  <div class="vol"><input type="range" id="volIn" min="0" max="100" step="10" aria-label="알람 소리 크기"><b id="volN"></b><button id="volTest">들어보기</button></div>
+  <p class="sm mut">아이폰은 옆면 무음 스위치가 켜져 있으면 소리가 나지 않아요.</p>
   <details class="sw" id="testDet"><summary>잘 모르겠으면 1분 테스트</summary>
     <p class="sm mut">할 수 있는 것에 체크하세요. 통증이 있으면 개수와 상관없이 하하하입니다.</p>
     <div class="card tq" id="testBox"></div><div class="note" id="testRes"></div>
@@ -584,14 +601,14 @@ function show(v){if(!['mission','board','me'].includes(v))v='mission';document.q
 const go=v=>{try{location.hash=v}catch(e){}show(v);scrollTo(0,0)};
 document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.v));
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
-$('#whoBtn').onclick=()=>go('me');$('#petLine').onclick=()=>go('me');
+$('#whoBtn').onclick=()=>go('me');
 
 /* ---------- mission ---------- */
 function loadExisting(){const e=myDays()[st.date];if(e&&!st.menu)st.menu=e.m;st.done=new Set(e&&e.m===st.menu?e.done||[]:[]);st.feel=e?.feel||0;st.lv=e?lvOk(e.lv):0;$('#memo').value=e?.memo||'';st.dirty=false}
 function renderHead(){const p=petState(myDays());$('#whoBtn').innerHTML=`${dino(me.dino,p.stage,p.mood,38)}<span>${esc(me.nick||'손님')}</span>`}
 function renderMission(){
   renderHead();
-  const wRaw=weekOf(st.date),wk=wkC(wRaw),lv=st.lv||me.level||1,rec=recMenu(st.date);
+  const wRaw=weekOf(st.date),wk=wkC(wRaw),lv=me.level||1,rec=recMenu(st.date),lvSet=lvChosen();
   if(!st.menu)st.menu=myDays()[st.date]?.m||rec;
   const M=MENU.find(m=>m.id===st.menu)||MENU[0],ids=menuEx(M,st.date),dn=ids.filter(i=>st.done.has(i)).length,ok=dn===ids.length;
   $('#wkName').textContent=wRaw===0?'시작 전 · 미리 해 보기':wRaw>4?'4주 완주 · 4주차 유지':`${wk}주차 ${PH[wk]}`;
@@ -599,22 +616,12 @@ function renderMission(){
   const d=parse(st.date),saved=myDays()[st.date],savedOk=isOk(saved)&&saved.m===M.id;
   const wt=ids.some(i=>exOf(i).w&&(i!=='standlunge'||rx(exOf(i),lv,wk).includes('무게')));
   $('#hero').innerHTML=`<div class="k">${d.getMonth()+1}월 ${d.getDate()}일 ${DOW[d.getDay()]}요일 ${M.id===rec?'미션':'· 바꾼 미션'}</div><h1>${M.n}</h1><div class="why">${M.why}</div>
-   <div class="tags"><span>${ids.length}종목</span><span>약 ${mins(ids,lv,M.mode)}분</span><span>${wt?'케틀벨·아령 필요':'맨몸 · 매트'}</span></div>
-   <div class="sm" style="opacity:.8">오늘 난이도</div><div class="lvsel" id="lvSel">${[1,2,3].map(l=>`<button data-l="${l}" class="${l===lv?'on':''}" aria-pressed="${l===lv}">${LV[l]}</button>`).join('')}</div>
+   <div class="tags"><span>${ids.length}종목</span><span>약 ${mins(ids,lv,M.mode)}분</span>${lvSet?`<span class="lvTag l${lv}">${LV[lv]}</span>`:''}<span>${wt?'케틀벨·아령 필요':'맨몸 · 매트'}</span></div>
+   ${lvSet?'':`<div class="sm" style="opacity:.8">난이도를 한 번 골라 주세요. 바꾸려면 내 정보에서.</div><div class="lvsel" id="lvSel">${[1,2,3].map(l=>`<button data-l="${l}" class="${l===lv?'on':''}" aria-pressed="${l===lv}">${LV[l]}</button>`).join('')}</div>`}
    <div class="cnt"><b>${dn}/${ids.length}</b><span>${ok?(savedOk?'미션 성공! 인증 완료':'다 했어요. 아래에서 인증하세요'):'번호를 눌러 운동을 시작하세요'}</span></div><div class="bar"><b style="width:${ids.length?dn/ids.length*100:0}%"></b></div>${savedOk?'<div class="stamp">미션<br>클리어!</div>':''}`;
   $('#hero').classList.toggle('stamped',savedOk);
-  $('#lvSel').querySelectorAll('button').forEach(b=>b.onclick=()=>{st.lv=+b.dataset.l;me.level=st.lv;st.dirty=true;try{localStorage.setItem('dg',JSON.stringify({level:me.level}))}catch(e){}renderMission()});
-  const p=petState(myDays());
-  $('#petLine').innerHTML=`${dino(me.dino,p.stage,p.mood,64)}<div><b>${esc(me.nick||'내 공룡')} · ${STAGE[p.stage]}</b><div class="bub">${petSay(p,1)}</div></div>`;
-  $('#streakN').textContent=streak();
-  const today=fmt(new Date());
-  $('#days').innerHTML=weekDates(new Date()).map((x,i)=>{const e=myDays()[x];return `<div class="day${x===today?' td':''}">${DOW[(i+1)%7]}<b class="${isOk(e)?'s':e?'p':''}"></b></div>`}).join('');
-  $('#menus').innerHTML=MENU.slice().sort((a,b)=>((a.d+6)%7)-((b.d+6)%7)).map(m=>`<button data-m="${m.id}" class="${st.menu===m.id?'on':''}${m.id===rec?' rec':''}">${DOW[m.d]}<small>${m.n}</small></button>`).join('');
-  $('#menus').querySelectorAll('button').forEach(b=>b.onclick=()=>{st.menu=b.dataset.m;const e=myDays()[st.date];st.done=new Set(e&&e.m===st.menu?e.done||[]:[]);renderMission()});
+  if(!lvSet)$('#lvSel').querySelectorAll('button').forEach(b=>b.onclick=()=>setLevel(+b.dataset.l));
   let note=M.mode?`<div class="note">${MODE[M.mode]}</div>`:'';
-  const last=Object.entries(myDays()).sort((a,b)=>b[0]<a[0]?-1:1).slice(0,2).map(x=>x[1]);
-  if(last.length===2&&last.every(e=>e.feel===1)&&lv<3)note+=`<div class="note hot">최근 두 번 모두 “쉬웠어요”. 오늘은 <b>${LV[lv+1]}</b>로 올려 볼까요?</div>`;
-  else if(last.length===2&&last.every(e=>e.feel===3)&&lv>1)note+=`<div class="note hot">최근 두 번 모두 “힘들었어요”. 오늘은 <b>${LV[lv-1]}</b>로 낮춰도 성공은 성공이에요.</div>`;
   $('#modeNote').innerHTML=note;
   const openSet=new Set([...document.querySelectorAll('#exList .ex.open')].map(x=>x.dataset.id));
   $('#exList').innerHTML=ids.map((id,k)=>{const e=exOf(id);return `<div class="ex${st.done.has(id)?' ok':''}${openSet.has(id)?' open':''}" data-id="${id}">
@@ -627,7 +634,6 @@ function renderMission(){
     const open=()=>{const b=el.querySelector('.exgo');openWo(id,b.dataset.rx,b.dataset.light==='1')};
     el.querySelector('.ck').onclick=open;el.querySelector('.exgo').onclick=open;
     el.querySelector('.more').onclick=e=>{el.classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',el.classList.contains('open'))}});
-  document.querySelectorAll('#feel button').forEach(b=>{b.classList.toggle('on',+b.dataset.f===st.feel);b.onclick=()=>{st.feel=+b.dataset.f;st.dirty=true;renderMission()}});
   const btn=$('#saveBtn');btn.textContent=ok?(savedOk?'인증 고치기':'미션 성공 인증하기 · 밥 주기'):dn?`${dn}/${ids.length} 일부 완료로 기록하기`:'미션 인증하기';
   btn.classList.toggle('alt',!ok);btn.classList.toggle('win',ok&&!savedOk);btn.disabled=!db||!uid||!canWrite||!me.nick;
   if(!db&&loaded)$('#saveMsg').textContent='저장하려면 먼저 알을 받거나 내 공룡으로 들어와 주세요.';
@@ -638,7 +644,7 @@ function rollDay(){const t=fmt(new Date());if(st.date!==t){st.date=t;st.menu=nul
 setInterval(rollDay,60000);addEventListener('visibilitychange',()=>{if(!document.hidden)rollDay()});
 $('#saveBtn').onclick=async()=>{
   if(rollDay()){$('#saveMsg').textContent='날짜가 바뀌었어요. 오늘 미션으로 새로 시작합니다.';return}
-  const M=MENU.find(m=>m.id===st.menu),ids=menuEx(M,st.date),done=ids.filter(i=>st.done.has(i)),lv=st.lv||me.level||1;
+  const M=MENU.find(m=>m.id===st.menu),ids=menuEx(M,st.date),done=ids.filter(i=>st.done.has(i)),lv=me.level||1;
   if(!done.length){$('#saveMsg').textContent='한 종목 이상 체크해 주세요.';return}
   const prev=myDays()[st.date],before=petState(myDays()).stage;
   const entry={m:M.id,ex:ids,done,lv,wk:wkC(weekOf(st.date)),feel:st.feel||0,memo:$('#memo').value.trim().slice(0,200),ts:prev?.ts||Date.now(),edited:prev?Date.now():0};
@@ -650,6 +656,9 @@ $('#saveBtn').onclick=async()=>{
   catch(err){if(err?.code==='invalid_argument')canWrite=false;$('#saveMsg').textContent=err?.code==='quota_exceeded'?'저장 공간이 가득 찼어요. 운영자에게 알려 주세요.':'저장하지 못했어요. 잠시 후 다시 시도해 주세요.'}
   renderMission()};
 
+function lvChosen(){try{if(JSON.parse(localStorage.getItem('dg')||'{}').set)return true}catch(e){}return !!(uid&&docs[uid]&&docs[uid].lvSet)}
+function setLevel(l){me.level=l;st.lv=0;try{localStorage.setItem('dg',JSON.stringify({level:l,set:1}))}catch(e){}
+  if(db&&uid&&canWrite)db.doc('logs/'+uid).update({level:l,lvSet:true}).catch(()=>{});renderMission()}
 /* ---------- 내 정보 ---------- */
 function renderMe(){
   const p=petState(myDays()),hearts=n=>'♥'.repeat(n)+`<i>${'♥'.repeat(4-n)}</i>`;
@@ -665,13 +674,16 @@ function renderMe(){
   $('#petArt').onclick=e=>{const h=document.createElement('span');h.className='heart';h.textContent='♥';const r=$('#pet').getBoundingClientRect();h.style.left=(e.clientX-r.left-10)+'px';h.style.top=(e.clientY-r.top-20)+'px';$('#pet').appendChild(h);setTimeout(()=>h.remove(),1200)};
   const all=Object.values(myDays()).filter(e=>e&&typeof e==='object');
   $('#meStats').innerHTML=`<div><span class="sm mut">누적 성공</span><b>${p.succ}</b></div><div><span class="sm mut">연속 성공</span><b>${streak()}일</b></div><div><span class="sm mut">전체 기록</span><b>${all.length}</b></div>`;
+  $('#meLv').innerHTML=[1,2,3].map(l=>`<button data-l="${l}" class="${l===(me.level||1)&&lvChosen()?'on':''}" aria-pressed="${l===(me.level||1)}">${LV[l]}</button>`).join('');
+  $('#meLv').querySelectorAll('button').forEach(b=>b.onclick=()=>{setLevel(+b.dataset.l);renderMe()});
+  {const v=Math.round(woVol()*100);$('#volIn').value=v;$('#volN').textContent=v+'%';$('#volIn').oninput=e=>{localStorage.setItem('vol',e.target.value);$('#volN').textContent=e.target.value+'%'};$('#volIn').onchange=()=>woBeep('rep');$('#volTest').onclick=()=>woBeep('set')}
   $('#road').innerHTML=STAGE.map((n,i)=>`<div class="${i===p.stage?'on':i>p.stage?'lock':''}">${dino(me.dino,i,'ok',64)}${n}<br><span class="mut">${TH[i]}그릇</span></div>`).join('');
 }
 let testLv=1;
 function renderTest(){$('#testBox').innerHTML=`<label><input type="checkbox" id="tPain"><span><b>지금 허리·무릎·어깨에 통증이나 부상이 있다</b></span></label>`+TEST.map((q,i)=>`<label><input type="checkbox" data-q="${i}"><span>${q}</span></label>`).join('');$('#testBox').onchange=testCalc;testCalc()}
 function testCalc(){const n=[...document.querySelectorAll('#testBox [data-q]')].filter(x=>x.checked).length,pain=$('#tPain').checked;testLv=pain||n<=1?1:n<=3?2:3;
   $('#testRes').innerHTML=`${pain?'통증이 있으니':`5개 중 ${n}개 →`} <span class="chip c${testLv}">${LV[testLv]}</span> 추천${pain?' · 아픈 동작은 건너뛰세요':''}. 0~1개 하하하 · 2~3개 하하 · 4~5개 하.`}
-$('#testApply').onclick=()=>{st.lv=testLv;me.level=testLv;try{localStorage.setItem('dg',JSON.stringify({level:me.level}))}catch(e){}go('mission');renderMission()};
+$('#testApply').onclick=()=>{setLevel(testLv);go('mission')};
 $('#startSave').onclick=async()=>{const v=$('#startIn').value;if(!v||!db)return;try{await db.doc('config/program').set({start:v},{merge:true});$('#startMsg').textContent='저장했어요.'}catch(e){$('#startMsg').textContent='저장하지 못했어요.'}};
 
 /* ---------- board ---------- */
@@ -813,9 +825,10 @@ const WO={};let woT=null,woAC=null,woLock=null;
 function woParse(t,light){const sec=+(t.match(/(\d+)\s*초/)||[])[1]||(+(t.match(/(\d+)\s*분/)||[])[1]||0)*60,rep=+(t.match(/(\d+)\s*(회|걸음|번|m)/)||[])[1]||0,unit=(t.match(/\d+\s*(회|걸음|번|m)/)||[])[1]||'회';
   let set=+(t.match(/(\d+)\s*세트/)||[])[1]||+(t.match(/[×x]\s*(\d+)/)||[])[1]||1;if(light)set=1;return{sec,rep,unit,set,side:/좌우/.test(t)}}
 function woKey(id){return st.date+':'+id}
-function woBeep(kind){try{woAC=woAC||new (window.AudioContext||window.webkitAudioContext)();const ac=woAC;if(ac.state==='suspended')ac.resume();
+function woVol(){const r=localStorage.getItem('vol');return r===null?.8:Math.min(1,Math.max(0,+r/100))}
+function woBeep(kind){if(!woVol())return;try{woAC=woAC||new (window.AudioContext||window.webkitAudioContext)();const ac=woAC;if(ac.state==='suspended')ac.resume();
   const seq=kind==='tick'?[[880,.06]]:kind==='rep'?[[1046,.16],[1318,.22]]:kind==='set'?[[784,.18],[1046,.18],[1318,.3]]:[[1046,.15],[1318,.15],[1568,.15],[2093,.45]];
-  let t=ac.currentTime;seq.forEach(([f,d])=>{const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(kind==='tick'?.08:.22,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d);t+=d+.03})}catch(_){}
+  let t=ac.currentTime;seq.forEach(([f,d])=>{const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(Math.max(.001,(kind==='tick'?.3:.75)*woVol()),t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d);t+=d+.03})}catch(_){}
   try{navigator.vibrate&&navigator.vibrate(kind==='tick'?20:kind==='rep'?[150]:[200,80,200])}catch(_){}}
 function openWo(id,rxT,light){const e=exOf(id),P=woParse(rxT,light),k=woKey(id);
   const dur=(P.sec||3)*1000,perRep=P.rep>0,goal=perRep?P.rep:P.side?2:1;
@@ -854,9 +867,11 @@ function openWo(id,rxT,light){const e=exOf(id),P=woParse(rxT,light),k=woKey(id);
     if(ok)ok.onclick=()=>{st.done.add(id);st.dirty=true;closeWo();renderMission()};
     if(un)un.onclick=()=>{st.done.delete(id);st.dirty=true;draw();renderMission()};
     tick()}
-  draw();$('#wo').classList.add('on');clearInterval(woT);woT=setInterval(tick,100);
+  draw();woY=scrollY;document.documentElement.classList.add('wo-open');$('#wo').classList.add('on');clearInterval(woT);woT=setInterval(tick,100);
   closeWo.S=S}
-function closeWo(){clearInterval(woT);if(closeWo.S&&closeWo.S.run){closeWo.S.left=Math.max(0,closeWo.S.left-(Date.now()-closeWo.S.t0));closeWo.S.run=false}try{woLock&&woLock.release()}catch(_){}woLock=null;$('#wo').classList.remove('on')}
+function closeWo(){clearInterval(woT);if(closeWo.S&&closeWo.S.run){closeWo.S.left=Math.max(0,closeWo.S.left-(Date.now()-closeWo.S.t0));closeWo.S.run=false}try{woLock&&woLock.release()}catch(_){}woLock=null;$('#wo').classList.remove('on');document.documentElement.classList.remove('wo-open');scrollTo(0,woY||0)}
+let woY=0;
+document.addEventListener('touchmove',e=>{if(document.documentElement.classList.contains('wo-open'))e.preventDefault()},{passive:false});
 
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
 document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
