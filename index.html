@@ -641,11 +641,18 @@ function gPin(o){const login=o.mode==='login';
   if($('#gPin2'))$('#gPin2').onkeydown=e=>{if(e.key==='Enter')$('#gGo').click()}}
 
 /* ---------- 앱 안 브라우저 안내 ---------- */
-(()=>{const ua=navigator.userAgent,kakao=/KAKAOTALK/i.test(ua),inApp=kakao||/Instagram|FBAN|FBAV|Line\/|NAVER|DaumApps|everytimeApp|BAND/i.test(ua);
-  if(!inApp||sessionStorage.getItem('inappX'))return;
-  const ios=/iPhone|iPad|iPod/i.test(ua),br=ios?'사파리':'크롬';
+(()=>{const ua=navigator.userAgent,kakao=/KAKAOTALK/i.test(ua),android=/Android/i.test(ua),
+  inApp=kakao||/Instagram|FBAN|FBAV|Line\/|NAVER|DaumApps|everytimeApp|BAND|; wv\)/i.test(ua);
+  if(!inApp)return;
+  const url=location.href.split('#')[0];
+  // 외부 브라우저로 여는 주소: 카톡은 카톡 전용 주소, 그 밖의 안드로이드 앱은 intent 주소
+  const ext=kakao?'kakaotalk://web/openExternal?url='+encodeURIComponent(url)
+    :android?'intent://'+url.replace(/^https?:\/\//,'')+'#Intent;scheme=https;action=android.intent.action.VIEW;end':'';
+  // 처음 한 번은 자동으로 외부 브라우저로 넘김
+  if(ext&&!sessionStorage.getItem('inappGo')){sessionStorage.setItem('inappGo','1');location.href=ext}
+  if(sessionStorage.getItem('inappX'))return;
   const d=document.createElement('div');d.className='inapp';d.setAttribute('role','note');
-  d.innerHTML=`<span style="flex:1">지금은 ${kakao?'카톡':'앱'} 안의 브라우저예요. <b>${br}로 열어야</b> 홈 화면에 알 아이콘으로 추가돼요.${kakao?'':` 오른쪽 위 메뉴 → ${br}로 열기`}</span>${kakao?`<a href="kakaotalk://web/openExternal?url=${encodeURIComponent(location.href.split('#')[0])}">${br}로 열기</a>`:''}<button aria-label="안내 닫기">✕</button>`;
+  d.innerHTML=`<span style="flex:1">지금은 ${kakao?'카톡':'앱'} 안의 브라우저예요. <b>외부 브라우저로 열어야</b> 홈 화면에 알 아이콘으로 추가돼요.${ext?'':' 오른쪽 위 메뉴(⋯) → 외부 브라우저로 열기'}</span>${ext?`<a href="${ext}">외부 브라우저로 열기</a>`:''}<button aria-label="안내 닫기">✕</button>`;
   d.querySelector('button').onclick=()=>{sessionStorage.setItem('inappX','1');d.remove()};
   document.body.prepend(d)})();
 
