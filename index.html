@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>보강기 파크</title>
 <meta http-equiv="Cache-Control" content="no-cache">
-<script>window.BUILD='20261207163845';
+<script>window.BUILD='20261207165808';
 (function(){var P=location.pathname;
 function chk(){fetch(P+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/window[.]BUILD='([0-9]+)'/);if(!m||m[1]===window.BUILD)return;
@@ -63,6 +63,12 @@ h2::before{content:"▶ ";color:var(--org)}
 .hero .k{font-size:12px;color:var(--sky);letter-spacing:1px}
 .hero h1{font-size:clamp(26px,8vw,34px);margin:4px 0 6px;color:var(--yel)}
 .hero .why{font-size:14px}
+.hero.hl1{background:#1d4a39;border-color:var(--l1)}.hero.hl2{background:#4a4120;border-color:var(--l2)}.hero.hl3{background:#4d2527;border-color:var(--l3)}
+.hrow{display:flex;align-items:center;gap:6px;margin:12px 0 8px}
+.hrow .lvTag{flex:none;border:2px solid var(--k);padding:2px 8px;font-size:13px;white-space:nowrap}
+.hrow .tags{flex:1;min-width:0;margin:0;flex-wrap:nowrap;gap:4px;overflow:hidden}.hrow .tags span{padding:1px 6px;font-size:11.5px;color:var(--ink);border-color:#ffffff66}
+.hcnt{flex:none;margin-left:auto;font-size:30px;line-height:1;color:var(--grn);text-shadow:2px 2px 0 var(--k);font-weight:400}
+.hmsg{margin:8px 0 0;font-size:14px;color:#ff6b6b}.hmsg.good{color:var(--grn)}
 .hero.stamped .k,.hero.stamped h1,.hero.stamped .why{padding-right:96px}
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
 .tags span{border:2px solid var(--mut);padding:1px 8px;font-size:12px;white-space:nowrap;color:var(--mut)}
@@ -185,6 +191,10 @@ button{touch-action:manipulation}
 #wo .wo-box{margin-top:8px;padding:6px 10px}#wo .wo-sets{margin:4px 0 0}#wo .wo-sets button{width:44px;height:44px}
 #wo .wo-done{margin-top:8px;min-height:54px}
 @media (max-height:640px){#wo .wo-side b{font-size:24px}#wo .wo-rep b{font-size:30px}#wo .wo-btn{min-height:50px}#wo .wo-sets button{width:38px;height:38px}}
+.eg-half.l{fill:#5ad1ff;opacity:.38}.eg-half.r{fill:#ff8c42;opacity:.42}
+.wo-hl{position:absolute;top:71%;width:34%;text-align:center;font-size:min(6vw,24px);font-size:6.5cqh;line-height:1;text-shadow:2px 2px 0 #000;pointer-events:none;white-space:nowrap}
+.wo-hl.l{left:15%;color:#9fe6ff}.wo-hl.r{left:51%;color:#ffc79a}
+#wo .wo-egg .wo-cd{font-size:34cqh;top:45%}
 html.wo-open,html.wo-open body{overflow:hidden;height:100%;overscroll-behavior:none}
 /* 공룡 마을: 하늘 · 육지 · 바다 */
 .town{border:4px solid var(--k);box-shadow:0 4px 0 var(--k);position:relative;overflow:hidden;margin:0 -4px}
@@ -616,10 +626,11 @@ function renderMission(){
   const d=parse(st.date),saved=myDays()[st.date],savedOk=isOk(saved)&&saved.m===M.id;
   const wt=ids.some(i=>exOf(i).w&&(i!=='standlunge'||rx(exOf(i),lv,wk).includes('무게')));
   $('#hero').innerHTML=`<div class="k">${d.getMonth()+1}월 ${d.getDate()}일 ${DOW[d.getDay()]}요일 ${M.id===rec?'미션':'· 바꾼 미션'}</div><h1>${M.n}</h1><div class="why">${M.why}</div>
-   <div class="tags"><span>${ids.length}종목</span><span>약 ${mins(ids,lv,M.mode)}분</span>${lvSet?`<span class="lvTag l${lv}">${LV[lv]}</span>`:''}<span>${wt?'케틀벨·아령 필요':'맨몸 · 매트'}</span></div>
+   <div class="hrow">${lvSet?`<span class="lvTag l${lv}">${LV[lv]}</span>`:''}<div class="tags"><span>${ids.length}종목</span><span>약 ${mins(ids,lv,M.mode)}분</span><span>${wt?'케틀벨·아령':'맨몸 · 매트'}</span></div><b class="hcnt">${dn}/${ids.length}</b></div>
    ${lvSet?'':`<div class="sm" style="opacity:.8">난이도를 한 번 골라 주세요. 바꾸려면 내 정보에서.</div><div class="lvsel" id="lvSel">${[1,2,3].map(l=>`<button data-l="${l}" class="${l===lv?'on':''}" aria-pressed="${l===lv}">${LV[l]}</button>`).join('')}</div>`}
-   <div class="cnt"><b>${dn}/${ids.length}</b><span>${ok?(savedOk?'미션 성공! 인증 완료':'다 했어요. 아래에서 인증하세요'):'번호를 눌러 운동을 시작하세요'}</span></div><div class="bar"><b style="width:${ids.length?dn/ids.length*100:0}%"></b></div>${savedOk?'<div class="stamp">미션<br>클리어!</div>':''}`;
+   <div class="bar"><b style="width:${ids.length?dn/ids.length*100:0}%"></b></div><p class="hmsg${ok?' good':''}">${ok?(savedOk?'미션 성공! 인증 완료':'다 했어요. 아래에서 인증하세요'):'번호를 눌러 운동을 시작하세요.'}</p>${savedOk?'<div class="stamp">미션<br>클리어!</div>':''}`;
   $('#hero').classList.toggle('stamped',savedOk);
+  ['hl1','hl2','hl3'].forEach((c,i)=>$('#hero').classList.toggle(c,lvSet&&lv===i+1));
   if(!lvSet)$('#lvSel').querySelectorAll('button').forEach(b=>b.onclick=()=>setLevel(+b.dataset.l));
   let note=M.mode?`<div class="note">${MODE[M.mode]}</div>`:'';
   $('#modeNote').innerHTML=note;
@@ -851,8 +862,8 @@ function openWo(id,rxT,light){const e=exOf(id),P=woParse(rxT,light),k=woKey(id);
     const sec=Math.ceil(ms/1000);if(S.run&&sec<=3&&sec>0&&sec!==S.lastSec){S.lastSec=sec;woBeep('tick')}}
   function draw(){const doneN=S.sets.filter(Boolean).length,all=doneN===P.set,cur=Math.min(doneN+1,P.set);
     el.innerHTML=`<div class="wo-top"><div style="flex:1"><h2 id="woT">${e.n}</h2><div class="rx">${esc(rxT)}${light?' · 오늘은 1세트만':''}</div></div><button class="wo-x" id="woX" aria-label="닫기">✕</button></div>
-    <div class="wo-main"><div class="wo-lab"><span>카운트다운</span><span>${P.sec?`${P.sec>=60&&P.sec%60===0?P.sec/60+'분':P.sec+'초'}`:'한 번 3초 템포'}${P.side?' · 좌우 번갈아':''}</span></div>${P.side&&!all?`<div class="wo-side"><b>${S.reps%2?'오른쪽':'왼쪽'}</b></div>`:''}
-      <div class="wo-egg"><svg viewBox="0 0 200 240" aria-hidden="true"><path class="eg-bg" d="M100 14C148 14 184 92 184 148C184 198 148 226 100 226C52 226 16 198 16 148C16 92 52 14 100 14Z"/><path class="eg-fg" pathLength="100" stroke-dasharray="0 100" d="M100 14C148 14 184 92 184 148C184 198 148 226 100 226C52 226 16 198 16 148C16 92 52 14 100 14Z"/><g class="eg-tk"></g></svg><div class="wo-cd${S.run?' run':''}" aria-live="off">${show(rem())}</div></div>
+    <div class="wo-main"><div class="wo-lab"><span>카운트다운</span><span>${P.sec?`${P.sec>=60&&P.sec%60===0?P.sec/60+'분':P.sec+'초'}`:'한 번 3초 템포'}${P.side?' · 좌우 번갈아':''}</span></div>
+      <div class="wo-egg"><svg viewBox="0 0 200 240" aria-hidden="true"><defs><clipPath id="egClip"><path d="M100 14C148 14 184 92 184 148C184 198 148 226 100 226C52 226 16 198 16 148C16 92 52 14 100 14Z"/></clipPath></defs><path class="eg-bg" d="M100 14C148 14 184 92 184 148C184 198 148 226 100 226C52 226 16 198 16 148C16 92 52 14 100 14Z"/>${P.side&&!all?`<rect class="eg-half ${S.reps%2?'r':'l'}" x="${S.reps%2?100:0}" y="0" width="100" height="240" clip-path="url(#egClip)"/>`:''}<path class="eg-fg" pathLength="100" stroke-dasharray="0 100" d="M100 14C148 14 184 92 184 148C184 198 148 226 100 226C52 226 16 198 16 148C16 92 52 14 100 14Z"/><g class="eg-tk"></g></svg>${P.side&&!all?`<div class="wo-hl ${S.reps%2?'r':'l'}">${S.reps%2?'오른쪽':'왼쪽'}</div>`:''}<div class="wo-cd${S.run?' run':''}" aria-live="off">${show(rem())}</div></div>
       <div class="wo-rep">${all?'모든 세트 완료!':perRep?`<b>${S.reps}</b> / ${goal}${P.unit}`:P.side?`<b>${S.reps}</b> / 2쪽`:`<b>${cur}</b>세트째`}</div>
       <div class="wo-row"><button class="wo-btn" id="woGo"${all?' disabled':''}>${S.run?'일시정지':rem()<dur?'계속':doneN?`${cur}세트 시작`:'시작'}</button><button class="wo-btn alt" id="woRs">다시</button></div></div>
     <div class="wo-box"><div class="wo-lab"><span>세트</span><span>${doneN} / ${P.set} · 눌러서 고치기</span></div>
