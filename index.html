@@ -181,6 +181,7 @@ background:repeating-linear-gradient(0deg,#2f7a45 0 22px,#2b7040 22px 24px)}
 .gpick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-height:52vh;overflow:auto;margin:10px 0}
 .gpick button{border:3px solid var(--k);background:var(--pan2);color:var(--ink);font:inherit;font-size:12px;line-height:1.3;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;overflow-wrap:anywhere}
 .gart{width:110px;height:110px;margin:0 auto}
+.extgo{z-index:60}.extgo .sheet{max-width:420px}
 .inapp{position:sticky;top:0;z-index:40;background:var(--org);color:var(--k);border-bottom:4px solid var(--k);padding:10px 12px;font-size:14px;line-height:1.45;display:flex;gap:8px;align-items:center}
 .inapp b{font-weight:700}.inapp a{flex:none;background:var(--k);color:var(--org);padding:8px 10px;text-decoration:none;font-size:13px}.inapp button{flex:none;background:none;border:0;color:var(--k);font-size:18px;padding:4px}
 </style>
@@ -641,20 +642,31 @@ function gPin(o){const login=o.mode==='login';
   if($('#gPin2'))$('#gPin2').onkeydown=e=>{if(e.key==='Enter')$('#gGo').click()}}
 
 /* ---------- 앱 안 브라우저 안내 ---------- */
-(()=>{const ua=navigator.userAgent,kakao=/KAKAOTALK/i.test(ua),android=/Android/i.test(ua),
+(()=>{const ua=navigator.userAgent,kakao=/KAKAOTALK/i.test(ua),android=/Android/i.test(ua),ios=/iPhone|iPad|iPod/i.test(ua),
   inApp=kakao||/Instagram|FBAN|FBAV|Line\/|NAVER|DaumApps|everytimeApp|BAND|; wv\)/i.test(ua);
   if(!inApp)return;
-  const url=location.href.split('#')[0];
+  const url=location.href.split('#')[0],app=kakao?'카톡':'앱';
   // 외부 브라우저로 여는 주소: 카톡은 카톡 전용 주소, 그 밖의 안드로이드 앱은 intent 주소
   const ext=kakao?'kakaotalk://web/openExternal?url='+encodeURIComponent(url)
     :android?'intent://'+url.replace(/^https?:\/\//,'')+'#Intent;scheme=https;action=android.intent.action.VIEW;end':'';
-  // 처음 한 번은 자동으로 외부 브라우저로 넘김
-  if(ext&&!sessionStorage.getItem('inappGo')){sessionStorage.setItem('inappGo','1');location.href=ext}
-  if(sessionStorage.getItem('inappX'))return;
-  const d=document.createElement('div');d.className='inapp';d.setAttribute('role','note');
-  d.innerHTML=`<span style="flex:1">지금은 ${kakao?'카톡':'앱'} 안의 브라우저예요. <b>외부 브라우저로 열어야</b> 홈 화면에 알 아이콘으로 추가돼요.${ext?'':' 오른쪽 위 메뉴(⋯) → 외부 브라우저로 열기'}</span>${ext?`<a href="${ext}">외부 브라우저로 열기</a>`:''}<button aria-label="안내 닫기">✕</button>`;
-  d.querySelector('button').onclick=()=>{sessionStorage.setItem('inappX','1');d.remove()};
-  document.body.prepend(d)})();
+  const br=ios?'사파리':'크롬';
+  // 1) 맨 먼저: 외부 브라우저 연결 창
+  const m=document.createElement('div');m.className='modal on extgo';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-labelledby','xT');
+  m.innerHTML=`<div class="sheet">
+    <div class="gart">${dino(Math.floor(Math.random()*40),0,'happy',110)}</div>
+    <h2 id="xT" style="margin:4px 0 6px">외부 브라우저로 연결하기</h2>
+    <p class="sm">지금은 <b>${app} 안의 브라우저</b>예요.<br>${br} 같은 외부 브라우저로 열어야<br>로그인이 잘 유지되고, 홈 화면에 <b>알 아이콘</b>으로 추가할 수 있어요.</p>
+    ${ext?`<a class="go" href="${ext}" style="display:flex;align-items:center;justify-content:center;text-decoration:none">외부 브라우저로 연결하기</a>`
+      :`<div class="card sm" style="text-align:left;margin-top:12px">1. 오른쪽 위 <b>⋯ 메뉴</b>를 눌러요<br>2. <b>외부 브라우저로 열기</b>(또는 ${br}로 열기)를 골라요</div>`}
+    <p class="sm mut" style="margin-top:14px">연결한 뒤에는 외부 브라우저에서 시작하세요.<br>이미 공룡이 있으면 <b>내 공룡 고르기</b>로 들어가요.</p>
+    <button class="link" id="xStay">그냥 여기서 계속하기</button></div>`;
+  document.body.appendChild(m);
+  // 2) 여기서 계속하면 위쪽에 작은 안내 띠
+  m.querySelector('#xStay').onclick=()=>{m.remove();
+    const d=document.createElement('div');d.className='inapp';d.setAttribute('role','note');
+    d.innerHTML=`<span style="flex:1">${app} 안의 브라우저예요. <b>외부 브라우저로 열어야</b> 홈 화면에 알 아이콘으로 추가돼요.${ext?'':' 오른쪽 위 ⋯ → 외부 브라우저로 열기'}</span>${ext?`<a href="${ext}">외부 브라우저로 열기</a>`:''}<button aria-label="안내 닫기">✕</button>`;
+    d.querySelector('button').onclick=()=>d.remove();
+    document.body.prepend(d)}})();
 
 /* ---------- boot ---------- */
 renderTest();loadExisting();renderAll();show(location.hash.slice(1));
