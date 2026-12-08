@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>보강기 파크</title>
 <meta http-equiv="Cache-Control" content="no-cache">
-<script>window.BUILD='20261208111015';
+<script>window.BUILD='20261208111635';
 (function(){var P=location.pathname;
 function chk(){fetch(P+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/window[.]BUILD='([0-9]+)'/);if(!m||m[1]===window.BUILD)return;
@@ -214,7 +214,7 @@ nav.tabs button{font-size:13.5px;padding:0 2px}
 .xchg button:disabled{background:var(--pan);color:var(--mut)}
 .shopmsg{min-height:1.5em;font-size:13px;color:var(--grn);margin:4px 0 8px}
 .runc{background:var(--pan);border:3px solid var(--k);box-shadow:0 4px 0 var(--k);padding:12px;margin:0 0 14px}.runc:empty{display:none}
-.runc h2{margin:0 0 6px}.runc p{margin:0 0 8px}
+.runc h2{margin:0 0 6px}.runc h2.rh{display:flex;align-items:center;gap:6px}.runc h2.rh::before{content:none!important}.runc h2.rh img{display:inline-block!important}.runc p{margin:0 0 8px}
 .rg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 8px}.rg label{display:block;font-size:12.5px;color:var(--mut)}
 .rg span{display:flex;align-items:center;gap:6px;color:var(--ink);font-size:14px;margin-top:3px}
 .rg input{width:100%;min-width:0;min-height:44px;font:inherit;font-size:18px;padding:4px 8px;border:3px solid var(--k);background:#fff;color:#111}
@@ -975,9 +975,8 @@ function renderShop(){const d=uid&&docs[uid];
   if(!db||!d){$('#runBox').innerHTML='';$('#wallet').innerHTML='';$('#shelf').innerHTML='';$('#shopNote').innerHTML='<div class="card sm">로그인하면 똥을 모아 물건을 살 수 있어요.</div>';return}
   const e=poopOf(d),z=zoneOfIdx(me.dino);
   $('#wallet').innerHTML=`<div>무지개똥<b>${itemImg('rpoo',24)}${e.rb}</b></div><div>똥<b>${itemImg('poo',24)}${e.poo}</b></div><div>연속 성공<b>${e.run}일</b></div>`;
-  const tip=e.doneToday?`오늘 받은 것: 똥 1개${e.todayRb?` · 무지개똥 ${e.todayRb}개`:''}. 내일도 성공하면 무지개똥 ${rbFor(e.run+1)}개!`:`오늘 미션에 성공하면 똥 1개${e.todayRb?` + 무지개똥 ${e.todayRb}개`:''}를 받아요.`;
-  $('#shopNote').innerHTML=`<p class="sm" style="margin:0 0 8px;color:var(--sky)">${tip}</p>
-    <div class="xchg"><span>${itemImg('poo',18)} 똥 ${EXR}개 → ${itemImg('rpoo',18)} 무지개똥 1개</span><button id="xBtn" ${e.poo>=EXR&&canWrite?'':'disabled'}>바꾸기</button></div>
+  const _tip=e.doneToday?`오늘 받은 것: 똥 1개${e.todayRb?` · 무지개똥 ${e.todayRb}개`:''}. 내일도 성공하면 무지개똥 ${rbFor(e.run+1)}개!`:`오늘 미션에 성공하면 똥 1개${e.todayRb?` + 무지개똥 ${e.todayRb}개`:''}를 받아요.`;
+  $('#shopNote').innerHTML=`    <div class="xchg"><span>${itemImg('poo',18)} 똥 ${EXR}개 → ${itemImg('rpoo',18)} 무지개똥 1개</span><button id="xBtn" ${e.poo>=EXR&&canWrite?'':'disabled'}>바꾸기</button></div>
     <p class="shopmsg" id="shopMsg" role="status">${esc(shopMsg)}</p>
     <h2 style="margin-top:4px">${ZN[z]} 물건 <span class="sm mut">내 공룡이 사는 곳</span></h2>`;
   {const a=document.activeElement;if(!(a&&a.tagName==='INPUT'&&a.type==='number'&&$('#runBox').contains(a)))renderRun()}
@@ -996,7 +995,7 @@ const runImgOk=t=>typeof t==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]
 function renderRun(){const d=uid&&docs[uid];if(!db||!d){$('#runBox').innerHTML='';return}
   const today=fmt(new Date()),runs=d.runs&&typeof d.runs==='object'?d.runs:{},r=runs[today]&&typeof runs[today]==='object'?runs[today]:null;
   const last=Object.keys(runs).sort().reverse().map(k=>runs[k]).find(x=>x&&x.tm)||{};
-  const head=`<h2>달리기 인증 <span class="sm mut">무지개똥 받기</span></h2>`,tab=`<p class="rtab">시간·고도 중 낮은 쪽 달성률 · 50~100% ${itemImg('rpoo',14)}1 · 100~110% ${itemImg('rpoo',14)}2 · 110% 넘으면 ${itemImg('rpoo',14)}3 · 하루 한 번</p>`;
+  const head=`<h2 class="rh">${itemImg('rpoo',24)}무지개똥 받기 달리기 인증</h2>`,tab=`<p class="rtab">시간·고도 중 낮은 쪽 달성률 · 50~100% ${itemImg('rpoo',14)}1 · 100~110% ${itemImg('rpoo',14)}2 · 110% 넘으면 ${itemImg('rpoo',14)}3 · 하루 한 번</p>`;
   const gTxt=x=>`목표 <b>${x.tm}분</b>${x.noEl?' · 고도 없음':` · <b>${x.el}m</b>`}`;
   if(r&&r.am!=null){const q=runPct(r),n=rbOfPct(q);
     $('#runBox').innerHTML=head+`<div class="rres">${runImgOk(r.img)?`<img src="${r.img}" alt="오늘 인증 캡처">`:r.pf?`<img data-pf="${esc(uid+'_'+today)}" alt="오늘 인증 캡처">`:''}<div><div class="sm">${gTxt(r)}</div>
