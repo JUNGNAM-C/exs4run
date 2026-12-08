@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>보강기 파크</title>
 <meta http-equiv="Cache-Control" content="no-cache">
-<script>window.BUILD='20261208114121';
+<script>window.BUILD='20261208114740';
 (function(){var P=location.pathname;
 function chk(){fetch(P+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/window[.]BUILD='([0-9]+)'/);if(!m||m[1]===window.BUILD)return;
@@ -1367,7 +1367,7 @@ function openWo(id,rxT,light){const e=exOf(id),P=woParse(rxT,light),k=woKey(id);
   function draw(){const doneN=S.sets.filter(Boolean).length,all=doneN===P.set,cur=Math.min(doneN+1,P.set);
     el.innerHTML=`<div class="wo-top"><div style="flex:1"><h2 id="woT">${e.n}</h2><div class="rx">${esc(rxT)}${light?' · 오늘은 1세트만':''}</div></div><button class="wo-x" id="woX" aria-label="닫기">✕</button></div>
     <div class="wo-main"><div class="wo-lab"><span>${S.pre?'준비… 곧 시작해요':'카운트다운'}</span><span>${P.sec?`${P.sec>=60&&P.sec%60===0?P.sec/60+'분':P.sec+'초'}`:'한 번 3초 템포'}${P.side?' · 좌우 번갈아':''}</span></div>
-      <div class="wo-egg"><svg viewBox="0 0 200 240" aria-hidden="true"><defs><clipPath id="egClip"><path d="M100 14C148 14 184 92 184 148C184 198 148 226 100 226C52 226 16 198 16 148C16 92 52 14 100 14Z"/></clipPath></defs><path class="eg-bg" d="M100 14C148 14 184 92 184 148C184 198 148 226 100 226C52 226 16 198 16 148C16 92 52 14 100 14Z"/>${P.side&&!all?`<rect class="eg-half ${S.reps%2?'r':'l'}" x="${S.reps%2?100:0}" y="0" width="100" height="240" clip-path="url(#egClip)"/>`:''}<path class="eg-fg" pathLength="100" stroke-dasharray="0 100" d="M100 14C148 14 184 92 184 148C184 198 148 226 100 226C52 226 16 198 16 148C16 92 52 14 100 14Z"/><g class="eg-tk"></g></svg>${P.side&&!all?`<div class="wo-hl ${S.reps%2?'r':'l'}">${S.reps%2?'오른쪽':'왼쪽'}</div>`:''}<div class="wo-cd${S.run?' run':''}" aria-live="off">${show(rem())}</div></div>
+      <div class="wo-egg"><svg viewBox="0 0 200 240" aria-hidden="true"><defs><clipPath id="egClip"><path d="M100 14C148 14 184 92 184 148C184 198 148 226 100 226C52 226 16 198 16 148C16 92 52 14 100 14Z"/></clipPath></defs><path class="eg-bg" d="M100 14C148 14 184 92 184 148C184 198 148 226 100 226C52 226 16 198 16 148C16 92 52 14 100 14Z"/>${P.side&&!all?`<rect class="eg-half ${S.reps%2?'r':'l'}" x="${S.reps%2?100:0}" y="0" width="100" height="240" clip-path="url(#egClip)"/>`:''}<path class="eg-fg" pathLength="100" stroke-dasharray="0 100" d="M100 14C148 14 184 92 184 148C184 198 148 226 100 226C52 226 16 198 16 148C16 92 52 14 100 14Z"/><g class="eg-tk"></g></svg>${P.side&&!all&&!S.pre?`<div class="wo-hl ${S.reps%2?'r':'l'}">${S.reps%2?'오른쪽':'왼쪽'}</div>`:''}<div class="wo-cd${S.run?' run':''}" aria-live="off">${show(rem())}</div></div>
       <div class="wo-rep">${all?'모든 세트 완료!':perRep?`<b>${S.reps}</b> / ${goal}${P.unit}`:P.side?`<b>${S.reps}</b> / 2쪽`:`<b>${cur}</b>세트째`}</div>
       <div class="wo-row"><button class="wo-btn" id="woGo"${all?' disabled':''}>${S.pre?'바로 시작':S.run?'일시정지':rem()<dur?'계속':doneN?`${cur}세트 시작`:'시작'}</button><button class="wo-btn alt" id="woRs">다시</button></div></div>
     <div class="wo-box"><div class="wo-lab"><span>세트</span><span>${doneN} / ${P.set} · 눌러서 고치기</span></div>
