@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>보강기 파크</title>
 <meta http-equiv="Cache-Control" content="no-cache">
-<script>window.BUILD='20261208153243';
+<script>window.BUILD='20261208153657';
 (function(){var P=location.pathname;
 function chk(){fetch(P+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/window[.]BUILD='([0-9]+)'/);if(!m||m[1]===window.BUILD)return;
@@ -806,11 +806,11 @@ function fosDraw(){if(FOSPX)return FOSPX;const W=16,H=14,S=2,c=document.createEl
   [[12,4],[13,5],[12,6],[3,9],[4,10]].forEach(([x,y])=>px(x,y,'#6f5e43'));
   return FOSPX=c.toDataURL()}
 function fosSVG(id){if(!BRAND[id])return '';logoIm(id);const lg=logoHi(id,'#5a4830');
-  return `<span class="bal fos"><img class="px" src="${fosDraw()}" alt="">${lg?`<img class="blg" src="${lg}" alt="" style="left:25%;width:50%;top:25%;height:50%">`:''}</span>`}
+  return `<span class="bal fos"><img class="px" src="${fosDraw()}" width="32" height="28" alt="">${lg?`<img class="blg" src="${lg}" alt="" style="left:25%;width:50%;top:25%;height:50%">`:''}</span>`}
 function balSVG(id,noLine){if(!BRAND[id])return '';const key=id+(noLine?'n':'');logoIm(id);
   if(!BALPX[key])BALPX[key]=balDraw(id,noLine);
   const lg=logoHi(id),H=(noLine?BHN:BH)*2;   // 로고 칸: 풍선 몸통 안 (32칸 폭 기준 x 5~27, y 11~29)
-  return `<span class="bal"><img class="px" src="${BALPX[key]}" alt="">${lg?`<img class="blg" src="${lg}" alt="" style="left:${(8/32*100).toFixed(2)}%;width:${(16/32*100).toFixed(2)}%;top:${(12/H*100).toFixed(2)}%;height:${(14/H*100).toFixed(2)}%">`:''}</span>`}
+  return `<span class="bal"><img class="px" src="${BALPX[key]}" width="32" height="${H}" alt="">${lg?`<img class="blg" src="${lg}" alt="" style="left:${(8/32*100).toFixed(2)}%;width:${(16/32*100).toFixed(2)}%;top:${(12/H*100).toFixed(2)}%;height:${(14/H*100).toFixed(2)}%">`:''}</span>`}
 // 공룡 꼬리 끝(그림 왼쪽 끝) 위치(%): 픽셀에서 찾고, 없으면 대략
 const TAIL={};
 function tailPos(idx,stage){const t=TAIL[idx+'-'+stage];if(t)return t;return stage<=1?{l:30,b:45}:{l:14,b:30}}
@@ -915,7 +915,7 @@ function petSay(p,short){
 }
 
 /* ---------- nav ---------- */
-function show(v){if(!['mission','board','shop','me'].includes(v))v='mission';document.querySelectorAll('section.v').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(v==='board')renderBoard();if(v==='shop')renderShop();if(v==='me')renderMe()}
+function show(v){window._sn=Date.now();if(!['mission','board','shop','me'].includes(v))v='mission';document.querySelectorAll('section.v').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(v==='board')renderBoard();if(v==='shop')renderShop();if(v==='me')renderMe()}
 const go=v=>{try{location.hash=v}catch(e){}show(v);scrollTo(0,0)};
 document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.v));
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
@@ -1088,7 +1088,7 @@ function setLevel(l){me.level=l;st.lv=0;try{localStorage.setItem('dg',JSON.strin
 /* ---------- 풍선 가챠 ---------- */
 let buyT=0,shopMsg='';
 const josa=(w,a,b)=>{const c=w.charCodeAt(w.length-1)-0xAC00;return w+(c>=0&&c<11172&&c%28?a:b)};
-function renderShop(){const d=uid&&docs[uid];
+function renderShop(){const d=uid&&docs[uid],y0=scrollY;requestAnimationFrame(()=>{if($('#v-shop').classList.contains('on')&&Math.abs(scrollY-y0)>1&&Date.now()-(window._sn||0)>500)scrollTo(0,y0)});
   if(!db||!d){$('#runBox').innerHTML='';$('#wallet').innerHTML='';$('#shelf').innerHTML='';$('#shopNote').innerHTML='<div class="card sm">로그인하면 무지개똥으로 풍선 가챠를 돌릴 수 있어요.</div>';return}
   const e=poopOf(d);
   $('#wallet').innerHTML=`<div>무지개똥<b>${itemImg('rpoo',24)}${e.rb}</b></div><div>똥<b>${itemImg('poo',24)}${e.poo}</b></div><div>연속 성공<b>${e.run}일</b></div>`;
@@ -1097,7 +1097,7 @@ function renderShop(){const d=uid&&docs[uid];
     <p class="shopmsg" id="shopMsg" role="status">${esc(shopMsg)}</p>
     <h2 style="margin-top:4px">풍선 가챠 <span class="sm mut">무지개똥을 넣고 돌려요</span></h2>`;
   {const a=document.activeElement;if(!(a&&a.tagName==='INPUT'&&a.type==='number'&&$('#runBox').contains(a)))renderRun()}
-  renderGacha(e);
+  {const y=scrollY;renderGacha(e);if(Math.abs(scrollY-y)>1)scrollTo(0,y)}
   $('#xBtn').onclick=()=>{if(poopOf(docs[uid]).poo<EXR)return;shopSave({ex:e.ex+1},`똥 ${EXR}개를 무지개똥 1개로 바꿨어요!`)}}
 let gN=1,gSpin=false,gRes=null,gPend=null,gInf=null,gSel=null;
 const CAPC2=['#ff5d5d','#ffd400','#7fe08a','#5dc1ff','#d58cff'];let GMSHEET='';
@@ -1184,7 +1184,7 @@ function renderRun(){const d=uid&&docs[uid];if(!db||!d){$('#runBox').innerHTML='
   const head=`<h2 class="rh">${itemImg('rpoo',24)}무지개똥 받기 <span class="sm mut">달리기 인증</span></h2>`,tab='';
   const gTxt=x=>`목표 <b>${x.tm}분</b>${x.noEl?' · 고도 없음':` · <b>${x.el}m</b>`}`;
   if(r&&r.am!=null){const q=runPct(r),n=rbOfPct(q);
-    $('#runBox').innerHTML=head+`<div class="rres">${runImgOk(r.img)?`<img src="${r.img}" alt="오늘 인증 캡처">`:r.pf?`<img data-pf="${esc(uid+'_'+today)}" alt="오늘 인증 캡처">`:''}<div>${runFr(r)}${r.ed?'<div class="sm mut">(직접 고침)</div>':''}
+    $('#runBox').innerHTML=head+`<div class="rres">${runImgOk(r.img)?`<img src="${r.img}" alt="오늘 인증 캡처">`:r.pf?(PROOF[uid+'_'+today]?`<img src="${PROOF[uid+'_'+today]}" alt="오늘 인증 캡처">`:`<img data-pf="${esc(uid+'_'+today)}" alt="오늘 인증 캡처">`):''}<div>${runFr(r)}${r.ed?'<div class="sm mut">(직접 고침)</div>':''}
       <p class="rpv">달성률 <b>${Math.floor(q*100)}%</b><br>${n?`무지개똥 <b>${n}개</b> 획득!`:'50%가 안 돼서 이번엔 없어요.'}</p><div class="sm mut">오늘 인증 끝. 내일 또 도전해요.</div></div></div>`+tab;proofFill($('#runBox'));return}
   if(!r||!r.tm){const g={tm:runSt.tm??last.tm??'',el:runSt.el??last.el??'',noEl:runSt.noEl??!!last.noEl};
     $('#runBox').innerHTML=head+`<p class="sm">오늘 달릴 목표를 먼저 저장하세요. 저장하면 오늘은 바꿀 수 없어요.</p>
