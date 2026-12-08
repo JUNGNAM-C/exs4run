@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>보강기 파크</title>
 <meta http-equiv="Cache-Control" content="no-cache">
-<script>window.BUILD='20261208155203';
+<script>window.BUILD='20261208160303';
 (function(){var P=location.pathname;
 function chk(){fetch(P+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/window[.]BUILD='([0-9]+)'/);if(!m||m[1]===window.BUILD)return;
@@ -1234,11 +1234,20 @@ async function runRead(f){if(!/^image\//.test(f.type)&&!/\.(png|jpe?g|webp|heic)
   finally{URL.revokeObjectURL(url);runSt.busy='';renderRun()}}
 // 캡처 사진: proofs/s<번호>_날짜 에 따로 (게시판을 열 때마다 받지 않도록). 정보 창에서 열 때만 받아요
 const PROOF={};
+// 캡처는 사람마다 최근 7일 안의 것, 최대 7장만. 그보다 오래된 건 지워요
+function pfKeep(runs,n){const cut=fmt(addD(new Date(),-6));return new Set(Object.keys(runs||{}).filter(k=>runs[k]&&runs[k].pf&&k>=cut).sort().slice(-n))}
+let pfSwept=false;
+function proofSweep(){if(pfSwept||!db||!uid)return;pfSwept=true;let gone={};try{gone=JSON.parse(localStorage.pfgone||'{}')}catch(e){}
+  const td=fmt(new Date());for(const k in gone)if(gone[k]<fmt(addD(new Date(),-30)))delete gone[k];
+  for(const s in docs){const rs=docs[s]&&typeof docs[s].runs==='object'?docs[s].runs:null;if(!rs||(s!==uid&&!isOwner))continue;const keep=pfKeep(rs,7),old=Object.keys(rs).filter(k=>rs[k]&&rs[k].pf&&!keep.has(k));if(!old.length)continue;
+    if(s===uid&&canWrite){const runs={};for(const k in rs){const {img,...y}=rs[k]||{};if(old.includes(k))delete y.pf;runs[k]=y}
+      old.forEach(k=>db.doc('proofs/'+s+'_'+k).del().catch(()=>{}));db.doc('logs/'+uid).update({runs}).catch(()=>{})}
+    else old.forEach(k=>{const id=s+'_'+k;if(gone[id])return;db.doc('proofs/'+id).del().then(()=>{gone[id]=td;localStorage.pfgone=JSON.stringify(gone)}).catch(()=>{})})}}
 async function proofGet(id){if(id in PROOF)return PROOF[id];try{const s=await db.doc('proofs/'+id).get(),v=s.exists?s.data().img:null;return PROOF[id]=runImgOk(v)?v:null}catch(e){return null}}
 function proofFill(root){root.querySelectorAll('img[data-pf]').forEach(async im=>{const v=await proofGet(im.dataset.pf);if(v){im.src=v;im.removeAttribute('data-pf')}else im.remove()})}
-async function runSave(v,msg,done){const today=fmt(new Date()),old=docs[uid].runs&&typeof docs[uid].runs==='object'?docs[uid].runs:{},cut=fmt(addD(new Date(),-6)),runs={};
+async function runSave(v,msg,done){const today=fmt(new Date()),old=docs[uid].runs&&typeof docs[uid].runs==='object'?docs[uid].runs:{},keep=pfKeep(Object.fromEntries(Object.entries(old).filter(([k])=>k!==today)),6),runs={};
   for(const k in old){const x=old[k];if(!x||typeof x!=='object')continue;const {img,...y}=x;runs[k]=y;
-    if(k<cut&&y.pf){delete y.pf;db.doc('proofs/'+uid+'_'+k).del().catch(()=>{})}}   // 캡처는 최근 7일만
+    if(y.pf&&k!==today&&!keep.has(k)){delete y.pf;db.doc('proofs/'+uid+'_'+k).del().catch(()=>{})}}   // 캡처는 최근 7장만
   if(runs[today]&&runs[today].am!=null){runSt={msg:'오늘은 이미 인증했어요.'};return renderAll()}
   if(v.img){const img=v.img;delete v.img;try{await db.doc('proofs/'+uid+'_'+today).set({img,at:Date.now()});PROOF[uid+'_'+today]=img;v.pf=1}catch(e){msg+=' (캡처 사진은 저장하지 못했어요)'}}
   runs[today]=v;const prev=docs[uid].runs;docs[uid]={...docs[uid],runs};runSt={msg,bad:0};document.activeElement&&document.activeElement.blur();renderAll();
@@ -1597,6 +1606,7 @@ renderTest();loadExisting();renderAll();show(location.hash.slice(1));
     if(mine&&mine.nick&&Number.isInteger(mine.dino)){me={nick:String(mine.nick),dino:dIdx(mine),level:st.lv||lvOk(mine.level)};if(window.showW){window.showW=null;$('#wArt').innerHTML=dino(me.dino,0,'happy',160);$('#wName').textContent=me.nick;$('#welcome').classList.add('on')}}
     else if(loaded&&canWrite&&!snap.metadata.fromCache)ensureMine();
     if(mine&&canWrite&&!snap.metadata.fromCache)syncRoster(mine);
+    if(!snap.metadata.fromCache&&loaded)setTimeout(proofSweep,3000);
     if(!st.dirty)loadExisting();renderAll()},
     e=>{clearTimeout(timer);loaded=true;$('#saveMsg').textContent='기록을 불러오지 못했어요.';renderAll()});
 })();
