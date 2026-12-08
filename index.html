@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>보강기 파크</title>
 <meta http-equiv="Cache-Control" content="no-cache">
-<script>window.BUILD='20261208104635';
+<script>window.BUILD='20261208104748';
 (function(){var P=location.pathname;
 function chk(){fetch(P+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/window[.]BUILD='([0-9]+)'/);if(!m||m[1]===window.BUILD)return;
@@ -233,7 +233,7 @@ nav.tabs button{font-size:13.5px;padding:0 2px}
 .pet .art{position:relative}.pet .art.hp{margin-top:72px!important}.pet .art .pile i{font-size:16px;padding:0 6px}
 .pet .art .dk{position:absolute;line-height:0;z-index:0}.pet .art .dk.g0{left:-2%;bottom:6%}.pet .art .dk.g1{right:-2%;bottom:6%}.pet .art .dk.g2{left:-6%;bottom:30%}.pet .art .dk.g3{right:-6%;bottom:30%}.pet .art .dk.f0{left:-4%;top:4%}.pet .art .dk.f1{right:-4%;top:4%}
 .z-sky.sunon::before{display:none}
-.zdeco{position:absolute;inset:0;pointer-events:none;z-index:0}.zdeco span{position:absolute;transform:translateX(-50%);line-height:0}.zdeco span.bk{transform:translate(-50%,-100%)}
+.zdeco{position:absolute;inset:0;pointer-events:none;z-index:0}.zdeco span{position:absolute;transform:translateX(-50%);line-height:0}.zdeco span.bk{transform:translate(-50%,-100%)}.zdeco span.tl{z-index:-1}
 .zone .mon{z-index:1}
 .garden{border:4px solid var(--k);box-shadow:0 4px 0 var(--k);margin:10px 0;padding:10px 6px 6px;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:2px 6px;position:relative}
 .garden.g-land{background:linear-gradient(#6f9be6 0 30%,#3e8f55 30% 36%,#2f7a45 36%)}.garden.g-sea{background:linear-gradient(#3aa0d8,#164f86)}.garden.g-sky{background:linear-gradient(#3657b8,#6f9be6)}
@@ -700,9 +700,9 @@ const ISVG={
   rpoo:()=>`<defs><linearGradient id="rg" gradientUnits="userSpaceOnUse" x1="0" y1="9" x2="0" y2="47"><stop offset=".16" stop-color="#ff4d4d"/><stop offset=".16" stop-color="#ff9a3c"/><stop offset=".33" stop-color="#ff9a3c"/><stop offset=".33" stop-color="#ffe14d"/><stop offset=".5" stop-color="#ffe14d"/><stop offset=".5" stop-color="#3ddc84"/><stop offset=".66" stop-color="#3ddc84"/><stop offset=".66" stop-color="#4aa8ff"/><stop offset=".83" stop-color="#4aa8ff"/><stop offset=".83" stop-color="#9b6bff"/></linearGradient></defs><ellipse cx="24" cy="40" rx="20" ry="7" fill="url(#rg)" ${SW}/><ellipse cx="24" cy="31" rx="15.5" ry="6.5" fill="url(#rg)" ${SW}/><ellipse cx="24" cy="22.5" rx="10.5" ry="6" fill="url(#rg)" ${SW}/><path d="M21 17Q23 7 31 9Q26 12 27 17z" fill="url(#rg)" ${SW}/><path d="M15 38q3 -2 6 0M14 29q2 -2 5 0" stroke="#fff" stroke-width="2" fill="none" opacity=".8"/>`
 };
 // 공룡처럼 작은 격자로 줄여 픽셀 그림으로 (한 번 만든 그림은 기억)
-function pxi(key,svg,R){const raw='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="96" height="96">${svg}</svg>`);
+function pxi(key,svg,R,VH){const H=VH?Math.round(R*VH/48):R,raw='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 ${VH||48}" width="96" height="${2*(VH||48)}">${svg}</svg>`);
   if(!PIX[key]&&!PIXING[key]){PIXING[key]=1;const im=new Image();
-    im.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=R;const g=c.getContext('2d');g.drawImage(im,0,0,R,R);const d=g.getImageData(0,0,R,R),a=d.data;for(let i=3;i<a.length;i+=4)a[i]=a[i]>110?255:0;g.putImageData(d,0,0);PIX[key]=c.toDataURL()}catch(e){PIX[key]=raw}
+    im.onload=()=>{try{const c=document.createElement('canvas');c.width=R;c.height=H;const g=c.getContext('2d');g.drawImage(im,0,0,R,H);const d=g.getImageData(0,0,R,H),a=d.data;for(let i=3;i<a.length;i+=4)a[i]=a[i]>110?255:0;g.putImageData(d,0,0);PIX[key]=c.toDataURL()}catch(e){PIX[key]=raw}
       clearTimeout(pixT);pixT=setTimeout(renderAll,40)};
     im.onerror=()=>{PIX[key]=raw};im.src=raw}
   return PIX[key]||raw}
@@ -726,6 +726,11 @@ const pile=(rb,px,idx,stage)=>{if(!(rb>0))return '';const h=idx==null?null:headP
 const FLY={cloud:1,balloon:1,twinkle:1,sun:1,plane:1},ISZ={1:24,2:28,4:32,8:36,16:42,32:50};
 // 한 구역에 모인 물건 전체로 배경을 꾸밈: 큰 물건은 지평선 뒤, 작은 물건은 땅 가장자리·바닥, 하늘 물건은 공중
 const BACK={hut:1,palm:1,bush:1};
+const TALL_SVG=`<path d="M24 196V70" stroke="${K}" stroke-width="11"/><path d="M24 196V70" stroke="#8a5a2b" stroke-width="7"/><path d="M24 150L10 132M24 120L38 102M24 175L36 160" stroke="${K}" stroke-width="6" stroke-linecap="round"/><path d="M24 150L10 132M24 120L38 102M24 175L36 160" stroke="#8a5a2b" stroke-width="3" stroke-linecap="round"/>`
+  +blob([[10,130,9],[38,100,9],[37,158,7]],'#2f9a52')
+  +[[24,74,21,26],[24,46,17,22],[24,22,12,18]].map(([x,y,rx,ry])=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#2a8f4a" ${SW}/>`).join('')
+  +`<ellipse cx="18" cy="66" rx="5" ry="9" fill="#57c27a"/><ellipse cx="19" cy="38" rx="4" ry="7" fill="#57c27a"/><ellipse cx="20" cy="16" rx="3" ry="5" fill="#57c27a"/>`;
+const tallImg=()=>`<img class="px it-i" src="${pxi('i-tall-big',TALL_SVG,16,200)}" alt="" style="height:100%;width:auto">`;
 const SLOT={back:[50,20,80,35,65,8,92],
   floor:[[5,2],[95,3],[50,1],[24,3],[76,2],[11,30],[89,28],[37,2],[63,4],[4,56],[96,54],[17,15],[83,14],[44,16],[57,15],[30,40],[70,42]],
   air:[[16,8],[80,24],[46,4],[30,28],[64,12],[7,34],[93,8],[56,30],[38,15],[73,34],[22,18],[88,36]]};
@@ -735,7 +740,9 @@ function zoneDeco(ids,z){const by={};ids.forEach(id=>{if(ITEM[id])(by[id]=by[id]
   const sz=id=>ISZ[ITEM[id].p]||28,out=[];
   // 해님은 하늘에 하나만, 원래 해 자리(오른쪽 위)에
   if(order.includes('sun')){out.push(`<span style="left:auto;right:6px;top:4px;transform:none">${itemImg('sun',52)}</span>`);for(let k=order.length-1;k>=0;k--)if(order[k]==='sun')order.splice(k,1)}
-  const back=z==='land'?order.filter(id=>BACK[id]):[],air=order.filter(id=>FLY[id]),floor=order.filter(id=>!FLY[id]&&!(z==='land'&&BACK[id]));
+  const tall=z==='sky'?order.filter(id=>id==='tall'):[],back=z==='land'?order.filter(id=>BACK[id]):[],air=order.filter(id=>FLY[id]),floor=order.filter(id=>!FLY[id]&&!(z==='land'&&BACK[id])&&!(z==='sky'&&id==='tall'));
+  // 높은 나무: 하늘 구역 바닥에서 거의 꼭대기까지, 양쪽 가장자리부터 번갈아
+  [3,97,11,89,19,81].slice(0,tall.length).forEach((x,k)=>out.push(`<span class="tl" style="left:${x}%;bottom:0;height:${[92,86,80,76,72,68][k]}%">${tallImg()}</span>`));
   back.slice(0,SLOT.back.length).forEach((id,k)=>out.push(`<span class="bk" style="left:${SLOT.back[k]}%;top:34px">${itemImg(id,Math.round(sz(id)*.72))}</span>`));
   floor.slice(0,SLOT.floor.length).forEach((id,k)=>{const [x,y]=SLOT.floor[k];out.push(`<span style="left:${x}%;bottom:${y}%">${itemImg(id,sz(id))}</span>`)});
   air.slice(0,SLOT.air.length).forEach((id,k)=>{const [x,y]=SLOT.air[k];out.push(`<span style="left:${x}%;top:${y}%">${itemImg(id,sz(id))}</span>`)});
