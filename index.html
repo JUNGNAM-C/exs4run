@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>보강기 파크</title>
 <meta http-equiv="Cache-Control" content="no-cache">
-<script>window.BUILD='20261208091758';
+<script>window.BUILD='20261208092503';
 (function(){var P=location.pathname;
 function chk(){fetch(P+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/window[.]BUILD='([0-9]+)'/);if(!m||m[1]===window.BUILD)return;
@@ -266,6 +266,7 @@ button.mon{background:none;border:0;cursor:pointer;color:inherit;font:inherit}
 .link{border:0;background:none;color:var(--sky);padding:8px 0;min-height:40px}
 #gate .sheet{max-width:440px}
 #gate input{width:100%;font:inherit;font-size:24px;letter-spacing:.4em;text-align:center;border:3px solid var(--k);padding:10px;background:var(--k);color:var(--ink);margin:6px 0}
+.gtown{max-height:62vh;overflow:auto;margin:8px -6px 10px;text-align:left}.gtown .zone{padding:34px 2px 10px;min-height:0;gap:10px 0}.gtown .mon{width:31%;max-width:96px}.gtown .lbl{font-size:11px}
 .gpick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-height:52vh;overflow:auto;margin:10px 0}
 .gpick button{border:3px solid var(--k);background:var(--pan2);color:var(--ink);font:inherit;font-size:12px;line-height:1.3;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;overflow-wrap:anywhere}
 .gart{width:110px;height:110px;margin:0 auto}
@@ -841,6 +842,10 @@ function renderTown(){
     const m=ms[Math.floor(Math.random()*ms.length)];m.classList.add('talk');setTimeout(()=>m.classList.remove('talk'),3500)},2200);
 }
 let talkT=0;
+// 로그인 전 '내 공룡 고르기' 마을에 보일 성장 단계를 공룡 목록(roster)에 적어 두기 (바뀔 때만)
+function syncRoster(m){const p=petState(m.days),la=Object.keys(m.days||{}).filter(k=>m.days[k]&&typeof m.days[k]==='object').sort().pop()||'';
+  const v={stage:p.stage,mood:p.mood,la},key='rs_'+uid,s=JSON.stringify(v);try{if(localStorage.getItem(key)===s)return}catch(e){}
+  db.doc('roster/'+uid).set(v,{merge:true}).then(()=>{try{localStorage.setItem(key,s)}catch(e){}}).catch(()=>{})}
 // 최근 14일 안에 남긴 마지막 메모
 function lastMemo(days){const lim=fmt(addD(new Date(),-14));return Object.entries(days||{}).filter(([k,e])=>e&&typeof e==='object'&&e.memo&&k>=lim).sort((a,b)=>a[0]<b[0]?1:-1).map(([k,e])=>({date:k,memo:String(e.memo)}))[0]||null}
 function streakOf(ds){let d=new Date();if(!isOk(ds[fmt(d)]))d=addD(d,-1);let n=0;while(isOk(ds[fmt(d)])){n++;d=addD(d,-1)}return n}
@@ -914,10 +919,18 @@ async function gNew(){gm('알을 고르는 중…');let r;try{r=await FB.roster(
   const d=k%40,nick=ADJ[Math.floor(Math.random()*ADJ.length)]+' '+DINO[d]+(k>=40?' '+(Math.floor(k/40)+1):'');
   gPin({k,d,nick,mode:'new'})}
 async function gOld(){gm('불러오는 중…');let r;try{r=await FB.roster()}catch(e){gm('연결하지 못했어요. 잠시 후 다시 눌러 주세요.');return}
-  const L=Object.entries(r).filter(([,x])=>x&&typeof x.nick==='string').sort((a,b)=>a[1].nick.localeCompare(b[1].nick,'ko'));
-  gv(`<p class="sm">내 공룡을 눌러요</p><div class="gpick">${L.map(([sid,x])=>`<button data-s="${esc(sid)}">${dino(dIdx(x),3,'happy',56)}<span>${esc(x.nick)}</span></button>`).join('')||'<p class="mut sm">아직 아무도 알을 받지 않았어요.</p>'}</div>
+  const td=fmt(new Date()),SZ=[44,44,50,54,66,78];
+  const L=Object.entries(r).filter(([,x])=>x&&typeof x.nick==='string').map(([sid,x])=>{
+    const s=Number.isInteger(x.stage)?Math.min(5,Math.max(0,x.stage)):0;let mood='ok';
+    if(typeof x.la==='string'&&x.la){const g=dayDiff(td,x.la);mood=g<=0?(x.mood==='happy'?'happy':'ok'):g===1?'ok':g<=3?'sad':'sleep'}
+    const G=GROUP(dIdx(x));return {sid,x,s,mood,z:G==='하늘'?'sky':G==='바다'?'sea':'land'}})
+    .sort((a,b)=>b.s-a.s||a.x.nick.localeCompare(b.x.nick,'ko'));
+  const mon=o=>`<button class="mon" data-s="${esc(o.sid)}" aria-label="${esc(o.x.nick)}">${dino(dIdx(o.x),o.s,o.mood,SZ[o.s])}<div class="lbl"><b>${STAGE[o.s]}${o.mood==='sleep'?' · 쿨쿨':''}</b>${esc(o.x.nick)}</div></button>`;
+  const Z=[['sky','하늘'],['land','육지'],['sea','바다']];
+  gv(`<p class="sm">마을에서 내 공룡을 눌러요</p><div class="town gtown">${L.length?Z.map(([z,n])=>{const A=L.filter(o=>o.z===z);
+      return A.length?`<div class="zone z-${z}"><div class="zl">${n}<small>${A.length}마리</small></div>${A.map(mon).join('')}</div>`:''}).join(''):'<p class="mut sm" style="padding:20px">아직 아무도 알을 받지 않았어요.</p>'}</div>
     <button class="link" id="gBack">← 처음으로</button>`);
-  document.querySelectorAll('.gpick [data-s]').forEach(b=>b.onclick=()=>{const sid=b.dataset.s,x=r[sid];gPin({k:+sid.slice(1),d:dIdx(x),nick:x.nick,mode:'login'})})}
+  document.querySelectorAll('.gtown [data-s]').forEach(b=>b.onclick=()=>{const sid=b.dataset.s,x=r[sid];gPin({k:+sid.slice(1),d:dIdx(x),nick:x.nick,mode:'login'})})}
 function gPin(o){const login=o.mode==='login';
   gv(`<div class="gart">${dino(o.d,login?3:0,'happy',110)}</div>
   <p>${login?'':'당신의 공룡은 '}<b>${esc(o.nick)}</b>${login?'':' 입니다!'}</p>
@@ -1052,6 +1065,7 @@ renderTest();loadExisting();renderAll();show(location.hash.slice(1));
     if(mine&&typeof mine.nick==='string'){const oi=ADJ_OLD.findIndex(a=>mine.nick.startsWith(a+' '));if(oi>=0){const nn=ADJ[oi]+mine.nick.slice(ADJ_OLD[oi].length);mine.nick=nn;if(canWrite)db.doc('logs/'+uid).update({nick:nn}).catch(()=>{})}}
     if(mine&&mine.nick&&Number.isInteger(mine.dino)){me={nick:String(mine.nick),dino:dIdx(mine),level:st.lv||lvOk(mine.level)};if(window.showW){window.showW=null;$('#wArt').innerHTML=dino(me.dino,0,'happy',160);$('#wName').textContent=me.nick;$('#welcome').classList.add('on')}}
     else if(loaded&&canWrite&&!snap.metadata.fromCache)ensureMine();
+    if(mine&&canWrite&&!snap.metadata.fromCache)syncRoster(mine);
     if(!st.dirty)loadExisting();renderAll()},
     e=>{clearTimeout(timer);loaded=true;$('#saveMsg').textContent='기록을 불러오지 못했어요.';renderAll()});
 })();
