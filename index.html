@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>보강기 파크</title>
 <meta http-equiv="Cache-Control" content="no-cache">
-<script>window.BUILD='20261208153657';
+<script>window.BUILD='20261208154210';
 (function(){var P=location.pathname;
 function chk(){fetch(P+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/window[.]BUILD='([0-9]+)'/);if(!m||m[1]===window.BUILD)return;
@@ -290,7 +290,7 @@ nav.tabs button{font-size:13.5px;padding:0 2px}
 .gcol .chip2 .lf{font-size:9.5px;line-height:1.2}.gcol .chip2 .lf.fz{color:#c8b48a}
 .gcol .chip2.fz{background:#2a2418;color:#c8b48a}
 .gcol .chip2.sel,.gcol .chip2.on.sel{border-color:#fff;box-shadow:0 0 0 2px var(--k),0 0 0 4px #fff}
-.gpan{position:sticky;bottom:78px;z-index:5;background:var(--pan2);border:4px solid var(--k);box-shadow:0 4px 0 var(--k);padding:10px;margin:4px 0 12px}
+.gpan{position:relative;background:var(--pan2);border:4px solid var(--k);box-shadow:0 4px 0 var(--k);padding:10px;margin:4px 0 12px}
 .gpan.fz{background:#2a2418}
 .gp-top{display:flex;gap:10px;align-items:center;margin:0 0 8px}.gp-b{width:44px;flex:none}
 .gp-t{font-size:14px;line-height:1.35}.gp-t b{font-weight:400;color:#fff;font-size:16px}
@@ -569,7 +569,10 @@ function menuOf(id){const m=MENU.find(x=>x.id===id);if(m)return m;
     if(k==='all')return{id,n:'전체 루틴',why:'7종목을 1세트씩, 짧게 한 바퀴 돌아요.',ex:EX.map(e=>e.id),mode:'round'};
     const e=exOf(k);if(e)return{id,n:e.n,why:'내 스케줄의 오늘 보강운동이에요.',ex:[k]}}
   return null}
-const myPlan=()=>{const p=uid&&docs[uid]&&docs[uid].plan;return p&&typeof p==='object'?p:null};
+// 내 스케줄은 이 기기에도 적어 두고, 기록을 다 받기 전에는 그걸 먼저 써요
+const myPlan=()=>{const d=uid&&docs[uid];
+  if(d){const p=d.plan&&typeof d.plan==='object'?d.plan:null;try{const s=JSON.stringify({u:uid,p});if(localStorage.getItem('myplan')!==s)localStorage.setItem('myplan',s)}catch(e){}return p}
+  try{const c=JSON.parse(localStorage.getItem('myplan')||'null');if(c&&(uid?c.u===uid:!loaded)&&c.p&&typeof c.p==='object')return c.p}catch(e){}return null};
 const planId=ds=>{const p=myPlan(),v=p&&p[ds];return v&&menuOf('p-'+v)?'p-'+v:null};
 const isOne=M=>M.mode==='light'||M.mode==='round';
 const MODE={round:'오늘은 전체 루틴: 7종목을 처방의 1세트씩만 하고 쉬지 않고 한 바퀴 돌면 끝!',circuit:'오늘은 서킷: 4종목을 쉬지 않고 한 바퀴 돌면 1세트. 처방의 세트 수만큼 바퀴를 돌고, 바퀴 사이에만 1분 쉽니다.',light:'오늘은 회복일: 처방에서 시간·횟수는 그대로, 각 종목 1세트만 합니다.',fill:'일요일은 내 이번 주 기록을 보고 가장 적게 한 4종목을 자동으로 골랐어요. 어제 무게 종목을 했다면 가볍게 하세요.'};
@@ -1582,6 +1585,7 @@ renderTest();loadExisting();renderAll();show(location.hash.slice(1));
   if(!user){clearTimeout(timer);loaded=true;renderAll();$('#gate').classList.add('on');gHome();return}
   db=FB.db;uid=FB.slot(user);window.showW=sessionStorage.getItem('dgNew');sessionStorage.removeItem('dgNew');
   $('#who').textContent='내 번호 '+uid+' ·';$('#logoutBtn').hidden=false;
+  if(myPlan()){st.menu=null;renderAll()}   // 이 기기에 적어 둔 내 스케줄로 먼저 보여 주기
   isOwner=await FB.isAdmin();$('#adminBox').hidden=!isOwner;
   db.doc('config/program').onSnapshot(s=>{const v=s.exists&&s.data()?.start;if(typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v))start=v;$('#startIn').value=start;renderAll()},()=>{});
   db.collection('logs').onSnapshot(snap=>{const o={};snap.docs.forEach(d=>{if(d.exists){const x={...(d.data()||{})};if(typeof x.nick==='string'&&d.id!==uid){const oi=ADJ_OLD.findIndex(q=>x.nick.startsWith(q+' '));if(oi>=0)x.nick=ADJ[oi]+x.nick.slice(ADJ_OLD[oi].length)}o[d.id]=x}});docs=o;
