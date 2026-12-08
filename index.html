@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>보강기 파크</title>
 <meta http-equiv="Cache-Control" content="no-cache">
-<script>window.BUILD='20261208160303';
+<script>window.BUILD='20261208160542';
 (function(){var P=location.pathname;
 function chk(){fetch(P+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/window[.]BUILD='([0-9]+)'/);if(!m||m[1]===window.BUILD)return;
@@ -1234,20 +1234,12 @@ async function runRead(f){if(!/^image\//.test(f.type)&&!/\.(png|jpe?g|webp|heic)
   finally{URL.revokeObjectURL(url);runSt.busy='';renderRun()}}
 // 캡처 사진: proofs/s<번호>_날짜 에 따로 (게시판을 열 때마다 받지 않도록). 정보 창에서 열 때만 받아요
 const PROOF={};
-// 캡처는 사람마다 최근 7일 안의 것, 최대 7장만. 그보다 오래된 건 지워요
+// 캡처는 모두 보관하고, 화면에는 사람마다 최근 7일 안의 것 최대 7장만 보여요
 function pfKeep(runs,n){const cut=fmt(addD(new Date(),-6));return new Set(Object.keys(runs||{}).filter(k=>runs[k]&&runs[k].pf&&k>=cut).sort().slice(-n))}
-let pfSwept=false;
-function proofSweep(){if(pfSwept||!db||!uid)return;pfSwept=true;let gone={};try{gone=JSON.parse(localStorage.pfgone||'{}')}catch(e){}
-  const td=fmt(new Date());for(const k in gone)if(gone[k]<fmt(addD(new Date(),-30)))delete gone[k];
-  for(const s in docs){const rs=docs[s]&&typeof docs[s].runs==='object'?docs[s].runs:null;if(!rs||(s!==uid&&!isOwner))continue;const keep=pfKeep(rs,7),old=Object.keys(rs).filter(k=>rs[k]&&rs[k].pf&&!keep.has(k));if(!old.length)continue;
-    if(s===uid&&canWrite){const runs={};for(const k in rs){const {img,...y}=rs[k]||{};if(old.includes(k))delete y.pf;runs[k]=y}
-      old.forEach(k=>db.doc('proofs/'+s+'_'+k).del().catch(()=>{}));db.doc('logs/'+uid).update({runs}).catch(()=>{})}
-    else old.forEach(k=>{const id=s+'_'+k;if(gone[id])return;db.doc('proofs/'+id).del().then(()=>{gone[id]=td;localStorage.pfgone=JSON.stringify(gone)}).catch(()=>{})})}}
 async function proofGet(id){if(id in PROOF)return PROOF[id];try{const s=await db.doc('proofs/'+id).get(),v=s.exists?s.data().img:null;return PROOF[id]=runImgOk(v)?v:null}catch(e){return null}}
 function proofFill(root){root.querySelectorAll('img[data-pf]').forEach(async im=>{const v=await proofGet(im.dataset.pf);if(v){im.src=v;im.removeAttribute('data-pf')}else im.remove()})}
-async function runSave(v,msg,done){const today=fmt(new Date()),old=docs[uid].runs&&typeof docs[uid].runs==='object'?docs[uid].runs:{},keep=pfKeep(Object.fromEntries(Object.entries(old).filter(([k])=>k!==today)),6),runs={};
-  for(const k in old){const x=old[k];if(!x||typeof x!=='object')continue;const {img,...y}=x;runs[k]=y;
-    if(y.pf&&k!==today&&!keep.has(k)){delete y.pf;db.doc('proofs/'+uid+'_'+k).del().catch(()=>{})}}   // 캡처는 최근 7장만
+async function runSave(v,msg,done){const today=fmt(new Date()),old=docs[uid].runs&&typeof docs[uid].runs==='object'?docs[uid].runs:{},runs={};
+  for(const k in old){const x=old[k];if(!x||typeof x!=='object')continue;const {img,...y}=x;runs[k]=y}   // 캡처(proofs)는 지우지 않고 보관
   if(runs[today]&&runs[today].am!=null){runSt={msg:'오늘은 이미 인증했어요.'};return renderAll()}
   if(v.img){const img=v.img;delete v.img;try{await db.doc('proofs/'+uid+'_'+today).set({img,at:Date.now()});PROOF[uid+'_'+today]=img;v.pf=1}catch(e){msg+=' (캡처 사진은 저장하지 못했어요)'}}
   runs[today]=v;const prev=docs[uid].runs;docs[uid]={...docs[uid],runs};runSt={msg,bad:0};document.activeElement&&document.activeElement.blur();renderAll();
@@ -1369,8 +1361,8 @@ function openDino(u){const d=docs[u];if(!d)return;const days=d.days||{},p=petSta
     ${Object.keys(eco.bal).length?`<div class="sm mut">풍선 ${Object.keys(eco.bal).length}/${BR.length}${eco.on?` · 꼬리에 ${esc(BRAND[eco.on].n)}`:''}</div><div class="di-bal">${BR.filter(b=>eco.bal[b[0]]).map(b=>{const c=eco.bal[b[0]],al=balAlive(eco,b[0]),sv=al?balSVG(b[0],1):fosSVG(b[0]);return `<span class="bb" title="${esc(b[2])}${c>1?' ×'+c:''}${al?'':' (화석)'}">${c>2?`<span class="bk bk2">${sv}</span>`:''}${c>1?`<span class="bk bk1">${sv}</span>`:''}${sv}</span>`}).join('')}</div>`:''}
     <div class="sm mut">이번 주</div><div class="di-wk">${wd.map((x,i)=>`<div>${DOW[(i+1)%7]}<br><span class="dot${isOk(days[x])?' s':days[x]?' p':''}"></span></div>`).join('')}</div>
     <div class="sm mut">${p.next?`다음 단계 ${STAGE[p.stage+1]}까지 밥 ${Math.ceil((p.next-p.pts)*2)/2}그릇`:'다 자란 어른 공룡이에요.'}</div>
-    ${(()=>{const R=Object.entries(d.runs&&typeof d.runs==='object'?d.runs:{}).filter(([k,r])=>r&&typeof r==='object'&&r.am!=null).sort((a,b)=>a[0]<b[0]?1:-1);
-      return R.length?`<h3>달리기 인증 ${R.length}</h3>`+R.slice(0,30).map(([k,r])=>{const q=runPct(r);return `<div class="di-run">${runImgOk(r.img)?`<img src="${r.img}" alt="${dd(k)} 인증 캡처">`:r.pf?`<img data-pf="${esc(u+'_'+k)}" alt="${dd(k)} 인증 캡처">`:''}<div><small>${dd(k)}</small>${runFr(r)}${r.ed?'<i>(직접 고침)</i><br>':''}달성 ${Math.floor(q*100)}% · 무지개똥 ${rbOfPct(q)}개</div></div>`}).join(''):''})()}
+    ${(()=>{const R=Object.entries(d.runs&&typeof d.runs==='object'?d.runs:{}).filter(([k,r])=>r&&typeof r==='object'&&r.am!=null).sort((a,b)=>a[0]<b[0]?1:-1);const pfShow=pfKeep(d.runs,7);
+      return R.length?`<h3>달리기 인증 ${R.length}</h3>`+R.slice(0,30).map(([k,r])=>{const q=runPct(r);return `<div class="di-run">${runImgOk(r.img)?`<img src="${r.img}" alt="${dd(k)} 인증 캡처">`:r.pf&&pfShow.has(k)?`<img data-pf="${esc(u+'_'+k)}" alt="${dd(k)} 인증 캡처">`:''}<div><small>${dd(k)}</small>${runFr(r)}${r.ed?'<i>(직접 고침)</i><br>':''}달성 ${Math.floor(q*100)}% · 무지개똥 ${rbOfPct(q)}개</div></div>`}).join(''):''})()}
     <h3>남긴 메모 ${memos.length}</h3>${memos.length?memos.map(([k,e])=>`<div class="di-memo"><small>${dd(k)}</small>${esc(e.memo)}</div>`).join(''):'<p class="sm mut">아직 남긴 메모가 없어요.</p>'}
     <h3>운동 기록</h3>${recs.length?recs.slice(0,60).map(([k,e])=>{const done=Array.isArray(e.done)?e.done:[],ex=Array.isArray(e.ex)?e.ex:done,M=menuOf(e.m),ok=isOk(e),l=lvOk(e.lv);
       return `<div class="di-rec"><div class="h"><span class="chip c${l}">${LV[l]}</span><span class="chip ${ok?'ok-b':'pt-b'}">${ok?'미션 성공':`${done.length}/${ex.length}`}</span><span class="t">${dd(k)}</span></div><div>${esc(wkC(e.wk))}주차 · ${M?M.n:'미션'} — ${esc(EX.filter(x=>done.includes(x.id)).map(x=>x.n).join(' · '))}</div></div>`}).join(''):'<p class="sm mut">아직 기록이 없어요.</p>'}</div>`;
@@ -1606,7 +1598,6 @@ renderTest();loadExisting();renderAll();show(location.hash.slice(1));
     if(mine&&mine.nick&&Number.isInteger(mine.dino)){me={nick:String(mine.nick),dino:dIdx(mine),level:st.lv||lvOk(mine.level)};if(window.showW){window.showW=null;$('#wArt').innerHTML=dino(me.dino,0,'happy',160);$('#wName').textContent=me.nick;$('#welcome').classList.add('on')}}
     else if(loaded&&canWrite&&!snap.metadata.fromCache)ensureMine();
     if(mine&&canWrite&&!snap.metadata.fromCache)syncRoster(mine);
-    if(!snap.metadata.fromCache&&loaded)setTimeout(proofSweep,3000);
     if(!st.dirty)loadExisting();renderAll()},
     e=>{clearTimeout(timer);loaded=true;$('#saveMsg').textContent='기록을 불러오지 못했어요.';renderAll()});
 })();
