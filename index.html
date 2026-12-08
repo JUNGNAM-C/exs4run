@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>보강기 파크</title>
 <meta http-equiv="Cache-Control" content="no-cache">
-<script>window.BUILD='20261208144810';
+<script>window.BUILD='20261208145404';
 (function(){var P=location.pathname;
 function chk(){fetch(P+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/window[.]BUILD='([0-9]+)'/);if(!m||m[1]===window.BUILD)return;
@@ -238,26 +238,41 @@ nav.tabs button{font-size:13.5px;padding:0 2px}
 @keyframes blnSw{0%,100%{transform:translateX(-78%) rotate(-4deg)}50%{transform:translateX(-78%) rotate(4deg)}}
 @media (prefers-reduced-motion:reduce){.bln{animation:none}}
 .gacha{background:var(--pan);border:4px solid var(--k);box-shadow:0 4px 0 var(--k);padding:12px 10px;margin:6px 0 12px;text-align:center}
-.gm{width:150px;margin:0 auto 10px;position:relative}
-.gm .dome{height:110px;border:4px solid var(--k);border-bottom:0;border-radius:70px 70px 0 0;background:#bfe6ff55;position:relative;overflow:hidden}
-.gm .dome i{position:absolute;width:26px;height:26px;border:3px solid var(--k);border-radius:50%;background:linear-gradient(var(--c) 50%,#fff 50%)}
-.gm .body{height:64px;background:#e2463f;border:4px solid var(--k);position:relative}
-.gm .body b{position:absolute;left:50%;top:12px;margin-left:-17px;width:34px;height:34px;border-radius:50%;background:#ffd400;border:4px solid var(--k)}
-.gm .body b::after{content:"";position:absolute;left:11px;top:2px;width:4px;height:22px;background:var(--k)}
-.gm .body s{position:absolute;right:8px;bottom:8px;width:26px;height:16px;background:var(--k)}
-.gm.spin .dome{animation:gShake .18s linear infinite}.gm.spin .body b{animation:gTurn .5s linear infinite}
-@keyframes gShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px) rotate(-1deg)}75%{transform:translateX(3px) rotate(1deg)}}
-@keyframes gTurn{to{transform:rotate(360deg)}}
+.gm{width:144px;height:220px;margin:6px auto 10px;background-repeat:no-repeat;background-size:576px 220px;image-rendering:pixelated;position:relative}
+.gm.spin{animation:gmF .32s steps(4) infinite,gmSh .14s steps(2) infinite}
+@keyframes gmF{to{background-position:-576px 0}}
+@keyframes gmSh{0%{transform:translate(-4px,0)}50%{transform:translate(4px,-4px)}}
+.gm .doki{position:absolute;left:50%;top:-4px;transform:translateX(-50%);white-space:nowrap;font-size:14px;color:var(--yel);background:var(--k);padding:2px 8px;animation:bl .3s steps(1) infinite}
 .gsel{display:flex;align-items:center;justify-content:center;gap:10px;font-size:15px;margin:0 0 8px}
 .gsel button{width:44px;height:44px;background:var(--pan2);color:var(--ink);border:3px solid var(--k);box-shadow:0 3px 0 var(--k);font-size:20px}
 .gsel button:disabled{color:var(--mut);box-shadow:none}
 .gsel .n{display:flex;align-items:center;gap:4px;font-size:22px;color:var(--yel);min-width:64px;justify-content:center}.gsel img{display:inline-block}
-.godds{display:flex;gap:3px;margin:0 0 10px}
-.godds div{flex:1;background:var(--k);padding:4px 0;font-size:11px;line-height:1.35}.godds div b{display:block;font-size:14px}
+.gmeter{margin:0 0 10px;background:var(--k);padding:8px 8px 7px}
+.gmeter .bar{display:flex;gap:4px;justify-content:center;margin:0 0 6px}
+.gmeter .bar i{width:28px;height:12px;background:#333;box-shadow:inset 0 -3px 0 #0006}
+.gmeter .lv{font-size:14px;color:var(--yel)}
+.gmeter p{margin:3px 0 0;font-size:12px;color:var(--mut);line-height:1.45}
 .tS{color:#ffd400}.tA{color:#d58cff}.tB{color:#6fb6ff}.tC{color:#7fe08a}.tD{color:#c9c9c9}
 .gGo{width:100%;background:var(--org);color:var(--k);border:3px solid var(--k);box-shadow:0 3px 0 var(--k);min-height:50px;font-size:16px}
 .gGo:disabled{background:var(--pan2);color:var(--mut);box-shadow:none}
-.gres{margin:12px 0 0;background:var(--k);padding:12px 8px;animation:gPop .35s ease-out}
+.gres{margin:12px 0 0;background:var(--k);padding:12px 8px;position:relative;overflow:hidden;animation:gPop .35s steps(4)}
+.gres>*{position:relative;z-index:1}
+.gres .ray{position:absolute;z-index:0;left:50%;top:78px;width:440px;height:440px;margin:-220px 0 0 -220px;background:repeating-conic-gradient(var(--tc) 0 9deg,transparent 9deg 22.5deg);opacity:.3;animation:gRay 8s linear infinite;pointer-events:none;-webkit-mask:radial-gradient(circle,#000 12%,transparent 62%);mask:radial-gradient(circle,#000 12%,transparent 62%)}
+.gres.gS .ray{background:repeating-conic-gradient(#ff5d5d 0 9deg,#ffd400 9deg 18deg,#7fe08a 18deg 27deg,#5dc1ff 27deg 36deg,#d58cff 36deg 45deg);opacity:.45;animation-duration:4s}
+@keyframes gRay{to{transform:rotate(360deg)}}
+.gres .wow{display:block;font-size:15px;color:var(--tc);margin:0 0 4px;text-shadow:2px 2px 0 #000}
+.gres.gS .wow{color:#ffd400}
+.gres.fx .gflash{position:absolute;z-index:3;inset:0;background:#fff;animation:gFl .6s steps(4) forwards;pointer-events:none}
+@keyframes gFl{to{opacity:0}}
+.gres.fx .big{animation:gBig .7s steps(7)}
+@keyframes gBig{0%{transform:translateY(60px) scale(.2)}55%{transform:translateY(-10px) scale(1.25)}75%{transform:scale(.92)}100%{transform:none}}
+.gres.fx .wow,.gres.fx .tier{animation:bl .25s steps(1) 6}
+.gres .sp{position:absolute;z-index:2;left:50%;top:78px;width:6px;height:6px;margin:-3px;background:var(--c);opacity:0;pointer-events:none}
+.gres.fx .sp{animation:gSp 1s steps(8) forwards}
+@keyframes gSp{0%{opacity:1;transform:none}70%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.5)}}
+.gacha.quake{animation:gQk .5s steps(6)}
+@keyframes gQk{0%,100%{transform:none}20%{transform:translate(-6px,2px)}40%{transform:translate(6px,-2px)}60%{transform:translate(-4px,-2px)}80%{transform:translate(4px,2px)}}
+@media (prefers-reduced-motion:reduce){.gm.spin,.gres,.gres .ray,.gres.fx .big,.gres.fx .gflash,.gres.fx .sp,.gacha.quake,.gres.fx .wow,.gres.fx .tier{animation:none}.gres.fx .gflash,.gres .sp{display:none}}
 @keyframes gPop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
 .gres .big{width:96px;margin:0 auto 6px}
 .gres .tier{display:inline-block;font-size:13px;border:2px solid currentColor;padding:1px 8px;margin:0 0 4px}
@@ -398,7 +413,7 @@ body.lk{position:fixed;left:0;right:0;overflow:hidden}.modal{overscroll-behavior
     <p style="margin:0 0 6px">연속으로 성공하면 <b>무지개똥</b>이 나와요. 2일째 1개, 3일째 2개, 4일째 4개, 5일째부터는 매일 8개.</p>
     <p style="margin:0 0 6px">하루라도 쉬면 연속이 끊겨 처음부터 다시 쌓여요.</p>
     <p style="margin:0 0 6px">똥 5개는 무지개똥 1개로 바꿀 수 있어요.</p>
-    <p style="margin:0 0 6px">풍선 가챠: 무지개똥을 1~5개 넣고 돌리면 아웃도어 브랜드 풍선이 하나 나와요. 높은 티어(S가 가장 귀함)일수록 잘 안 나오고, 무지개똥을 많이 넣을수록 높은 티어가 나올 확률이 올라가요. 가진 풍선을 누르면 내 공룡 꼬리에 달려요.</p>
+    <p style="margin:0 0 6px">풍선 가챠: 무지개똥을 1~5개 넣고 돌리면 아웃도어 브랜드 풍선이 하나 나와요. 높은 티어(S가 가장 귀함)일수록 잘 안 나오고, 무지개똥을 많이 넣을수록 귀한 풍선이 나올 가능성이 높아져요. 가진 풍선을 누르면 내 공룡 꼬리에 달려요.</p>
     <p style="margin:0">달리기 인증: 목표 시간·고도를 먼저 저장하고, 달린 뒤 기록 캡처를 올려요. 시간·고도 중 <b>낮은 쪽</b> 달성률로 50~100% 1개, 100~110% 2개, 110% 넘으면 3개. 하루 한 번.</p></div></details>
 </div></section>
 
@@ -1035,17 +1050,51 @@ function renderShop(){const d=uid&&docs[uid];
   renderGacha(e);
   $('#xBtn').onclick=()=>{if(poopOf(docs[uid]).poo<EXR)return;shopSave({ex:e.ex+1},'똥 5개를 무지개똥 1개로 바꿨어요!')}}
 let gN=1,gSpin=false,gRes=null;
-const CAPC=['#ff5d5d','#ffd400','#5dc1ff','#7fe08a','#d58cff','#ff9f43','#ff7eb6','#5d7bff'];
-function renderGacha(e){const n=Math.max(1,Math.min(GMAX,gN)),w=GODDS[n],can=e.rb>=n&&canWrite&&!gSpin,own=Object.keys(e.bal).length;
-  const caps=Array.from({length:11},(_,k)=>`<i style="--c:${CAPC[k%8]};left:${[8,34,60,86,104,20,48,76,98,30,64][k]}px;top:${[70,74,72,76,68,48,50,46,44,24,22][k]}px;transform:rotate(${k*37%90-45}deg)"></i>`).join('');
-  let res='';
-  if(gRes&&BRAND[gRes.id]&&!gSpin){const b=BRAND[gRes.id],c=e.bal[b.id]||0,on=e.on===b.id;
-    res=`<div class="gres"><div class="big">${balSVG(b.id,1)}</div><span class="tier t${b.t}">${b.t} 티어</span><h3>${esc(b.n)}</h3>
+const CAPC2=['#ff5d5d','#ffd400','#7fe08a','#5dc1ff','#d58cff'];let GMSHEET='';
+function gmSheet(){if(GMSHEET)return GMSHEET;const W=36,H=55,c=document.createElement('canvas');c.width=W*4;c.height=H;const g=c.getContext('2d');
+  const K='#111',BL=['#2f6fd6','#6a9cf0','#1d4c9e'],SV=['#c8ccd2','#f2f4f6','#8a9099'],YL=['#f6c51c','#ffe27a','#d39e0a'],GL='#e6f5ff';
+  const CAP=[['#ff5a4a','#ffb8ad'],['#ffcf2e','#fff0a6'],['#3f9dff','#b6dbff'],['#4fc864','#bff0c6'],['#ff933a','#ffd3a8']];
+  let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  const caps=[];for(let r=0;r<5;r++){const cy=27-r*4.6;for(let k=0;;k++){const cx=8+k*5.6+(r%2?2.8:0);if(cx>28.5)break;caps.push([cx,cy,CAP[Math.floor(rnd()*5)],rnd(),rnd()])}}
+  for(let f=0;f<4;f++){const o=f*W,p=(x,y,col,w=1,h=1)=>{g.fillStyle=col;g.fillRect(o+x,y,w,h)},R=(x,y,w,h,col)=>{p(x-1,y-1,K,w+2,h+2);p(x,y,col,w,h)};
+    // 유리통 안
+    p(5,6,GL,26,25);
+    for(let q=0;q<6;q++)p(7+q,9+q*3,'#ffffff',1,2);   // 유리 반짝임
+    // 캡슐 (돌릴 때 조금씩 들썩)
+    caps.forEach(([cx,cy,col,a,b])=>{const jx=f?Math.round((a*3+f)%3)-1:0,jy=f?-Math.round((b*2+f)%2):0,X=cx+jx,Y=cy+jy;
+      for(let y=Math.floor(Y-3);y<=Y+3;y++)for(let x=Math.floor(X-3);x<=X+3;x++){if(x<5||x>30||y<6||y>30)continue;const d=Math.hypot(x+.5-X,y+.5-Y);if(d>2.95)continue;
+        p(x,y,d>2.15?col[0]:(y+.5<Y?col[0]:col[1]))}
+      const hx=Math.round(X-1.5),hy=Math.round(Y-2);if(hx>=5&&hy>=6)p(hx,hy,'#fff')});
+    // 기둥(은색)
+    R(2,6,3,25,SV[0]);p(3,6,SV[1],1,25);R(31,6,3,25,SV[0]);p(32,6,SV[1],1,25);
+    // 노란 몸통
+    R(3,32,30,18,YL[0]);p(4,32,YL[1],1,18);p(31,32,YL[2],1,18);p(3,32,YL[2],30,1);
+    // 손잡이판
+    R(12,34,12,8,SV[0]);p(12,34,SV[1],12,1);p(12,41,SV[2],12,1);
+    const hd='#4a4f57';
+    if(f===0)p(14,37,hd,8,2);else if(f===2)p(17,35,hd,2,6);
+    else{const s=f===1?1:-1;for(let t=-3;t<=3;t++)p(17+t,37+s*t,hd,2,2)}
+    p(17,37,'#e23b3b',2,2);
+    p(16,34,K,4,1);   // 동전 넣는 곳
+    // 캡슐 나오는 곳
+    R(12,43,12,6,SV[0]);p(13,44,SV[2],10,2);p(12,48,SV[1],12,1);
+    // 뚜껑·받침(파랑)
+    R(1,1,34,4,BL[0]);p(1,1,BL[1],34,1);p(1,4,BL[2],34,1);
+    R(1,50,34,4,BL[0]);p(1,50,BL[1],34,1);p(1,53,BL[2],34,1)}
+  return GMSHEET=c.toDataURL()}
+const GTXT=['기본 뽑기','조금 더 귀한 풍선 기회','귀한 풍선이 더 잘 나와요','아주 귀한 풍선도 노려 봐요','최고로 귀한 풍선 기회!'],GBAR=['#f2c230','#36b25a','#3b7be2','#e23b3b','#ffffff'],
+  GWOW={S:'대박!! 최고로 귀한 풍선',A:'와! 아주 귀한 풍선',B:'귀한 풍선이에요',C:'좋은 풍선이에요',D:'풍선 획득!'};
+function renderGacha(e){const n=Math.max(1,Math.min(GMAX,gN)),can=e.rb>=n&&canWrite&&!gSpin,own=Object.keys(e.bal).length;
+  let res='',qk=false;
+  if(gRes&&BRAND[gRes.id]&&!gSpin){const b=BRAND[gRes.id],c=e.bal[b.id]||0,on=e.on===b.id,fx=gRes.fx;gRes.fx=0;qk=fx&&'SA'.includes(b.t);
+    const NS={S:30,A:22,B:16,C:12,D:9}[b.t],SPC=[TBAL[b.t][0],'#fff','#ffd400',TBAL[b.t][1]];
+    const sp=fx?Array.from({length:NS},(_,k)=>{const a=k/NS*Math.PI*2+(k%3)*.3,r=70+(k*37%60);return `<i class="sp" style="--c:${b.t==='S'?CAPC2[k%5]:SPC[k%4]};--dx:${Math.round(Math.cos(a)*r/4)*4}px;--dy:${Math.round(Math.sin(a)*r/4)*4}px;animation-delay:${(k%4)*.06}s"></i>`}).join(''):'';
+    res=`<div class="gres g${b.t}${fx?' fx':''}" style="--tc:${b.t==='S'?'#ffd400':TBAL[b.t][0]}"><div class="ray"></div>${sp}${fx?'<div class="gflash"></div>':''}<b class="wow">${GWOW[b.t]}</b><div class="big">${balSVG(b.id,1)}</div><span class="tier t${b.t}">${b.t}</span><h3>${esc(b.n)}</h3>
       <p>${gRes.n}개 넣어서 · ${c<=1?'새 풍선이에요!':`이미 있던 풍선 (${c}개째)`}</p>
       ${on?'<p style="color:var(--grn)">내 공룡 꼬리에 달려 있어요.</p>':`<button data-on="${b.id}">꼬리에 달기</button>`}</div>`}
-  $('#shelf').innerHTML=`<div class="gacha"><div class="gm${gSpin?' spin':''}"><div class="dome">${caps}</div><div class="body"><b></b><s></s></div></div>
+  $('#shelf').innerHTML=`<div class="gacha${qk?' quake':''}"><div class="gm${gSpin?' spin':''}" role="img" aria-label="가챠 기계" style="background-image:url(${gmSheet()})">${gSpin?'<b class="doki">두근두근…</b>':''}</div>
     <div class="gsel"><button id="gMi" aria-label="하나 덜 넣기" ${n<=1||gSpin?'disabled':''}>−</button><span class="n">${itemImg('rpoo',26)}${n}</span><button id="gPl" aria-label="하나 더 넣기" ${n>=GMAX||gSpin?'disabled':''}>+</button></div>
-    <div class="godds" aria-label="무지개똥 ${n}개일 때 나올 확률">${TIERS.map((t,i)=>`<div class="t${t}"><b>${t}</b>${w[i]}%</div>`).join('')}</div>
+    <div class="gmeter" aria-label="무지개똥 ${n}개: ${GTXT[n-1]}"><div class="bar">${GBAR.map((c,i)=>`<i style="${i<n?`background:${c}`:''}"></i>`).join('')}</div><div class="lv">${GTXT[n-1]}</div><p>무지개똥을 더 넣을수록 귀한 풍선이 나올 가능성이 높아져요.<br>S 티어 풍선이 가장 귀해요.</p></div>
     <button class="gGo" id="gGo" ${can?'':'disabled'}>${gSpin?'돌아가는 중…':e.rb>=n?`무지개똥 ${n}개 넣고 돌리기`:`무지개똥이 ${n-e.rb}개 모자라요`}</button>${res}</div>
     <h2>내 풍선 <span class="sm mut">${own}/${BR.length}${own?' · 누르면 꼬리에 달아요':''}</span></h2>
     <div class="gcol">${own?TIERS.filter(t=>BR.some(b=>b[1]===t&&e.bal[b[0]])).map(t=>`<div class="row"><b class="t${t}">${t}</b><div class="chips">${BR.filter(b=>b[1]===t&&e.bal[b[0]]).map(b=>{const c=e.bal[b[0]];
@@ -1056,7 +1105,7 @@ function renderGacha(e){const n=Math.max(1,Math.min(GMAX,gN)),w=GODDS[n],can=e.r
     const id=gachaPick(n);gSpin=true;gRes=null;renderShop();
     const t0=Date.now();
     const ok=await shopSave({gs:cur.gs+n,bal:{...cur.bal,[id]:(cur.bal[id]||0)+1},...(cur.on?{}:{on:id})},'');
-    setTimeout(()=>{gSpin=false;gRes=ok?{id,n}:null;if(!ok)shopMsg='저장하지 못했어요. 무지개똥은 그대로예요.';renderShop()},Math.max(0,1500-(Date.now()-t0)))};
+    setTimeout(()=>{gSpin=false;gRes=ok?{id,n,fx:1}:null;if(!ok)shopMsg='저장하지 못했어요. 무지개똥은 그대로예요.';renderShop()},Math.max(0,2200-(Date.now()-t0)))};
   $('#shelf').querySelectorAll('[data-on]').forEach(b=>b.onclick=()=>{const id=b.dataset.on,cur=poopOf(docs[uid]);if(!cur.bal[id]||!canWrite)return;
     const off=cur.on===id&&b.classList.contains('chip2');shopSave({on:off?null:id},off?'풍선을 뗐어요.':`${josa(BRAND[id].n,'을','를')} 꼬리에 달았어요!`)})}
 /* ---------- 달리기 인증 ---------- */
