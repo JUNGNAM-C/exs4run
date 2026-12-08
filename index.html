@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>보강기 파크</title>
 <meta http-equiv="Cache-Control" content="no-cache">
-<script>window.BUILD='20261208144120';
+<script>window.BUILD='20261208144810';
 (function(){var P=location.pathname;
 function chk(){fetch(P+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/window[.]BUILD='([0-9]+)'/);if(!m||m[1]===window.BUILD)return;
@@ -711,7 +711,7 @@ const BR=[['arc','S','아크테릭스',"ARC'TERYX",'#1c1c1c','#fff'],['odl','S',
   ['mb','B','몽벨','mont-bell','#0070b8','#fff'],['bd','B','블랙다이아몬드','Black Diamond','#111','#fff'],['sal','B','살로몬','SALOMON','#1d3c78','#fff'],['fj','B','피엘라벤','FJÄLLRÄVEN','#c8102e','#fff'],['hag','B','하글로프스','HAGLÖFS','#e2231a','#fff'],['mtn','B','몬테인','MONTANE','#f39200','#1a1a1a'],['mil','B','밀레','MILLET','#e30613','#fff'],['tb','B','티톤브로스','Teton Bros.','#2f4f4f','#fff'],
   ['tnf','C','노스페이스','THE NORTH FACE','#e4002b','#fff'],['kol','C','코오롱스포츠','KOLON SPORT','#111','#fff'],['by','C','블랙야크','BLACKYAK','#111','#ffd400'],['k2','C','K2','K2','#e60012','#fff'],['nep','C','네파','NEPA','#00498f','#fff'],['col','C','컬럼비아','Columbia','#0072ce','#fff'],['trk','C','트렉스타','TREKSTA','#004b87','#fff'],['dec','C','데카트론','DECATHLON','#0082c3','#fff'],
   ['nik','D','나이키','NIKE','#111','#fff'],['adi','D','아디다스','adidas','#111','#fff'],['nb','D','뉴발란스','New Balance','#c8102e','#fff'],['pro','D','프로스펙스','PROSPECS','#002d72','#fff'],['asi','D','아식스','ASICS','#001e62','#fff'],['fil','D','필라','FILA','#002d62','#fff'],['hok','D','호카','HOKA','#1d4fd8','#fff'],['pum','D','퓨마','PUMA','#111','#fff']];
-const LOGO={"adi": "logos/adi.svg?v=3", "arc": "logos/arc.svg?v=3", "asi": "logos/asi.svg?v=3", "bd": "logos/bd.svg?v=3", "by": "logos/by.svg?v=3", "col": "logos/col.svg?v=3", "dec": "logos/dec.svg?v=3", "fil": "logos/fil.svg?v=3", "fj": "logos/fj.svg?v=3", "hag": "logos/hag.png?v=3", "hok": "logos/hok.svg?v=3", "k2": "logos/k2.svg?v=3", "kla": "logos/kla.svg?v=3", "kol": "logos/kol.svg?v=3", "mam": "logos/mam.svg?v=3", "mb": "logos/mb.svg?v=3", "meq": "logos/meq.svg?v=3", "mhw": "logos/mhw.png?v=3", "mil": "logos/mil.svg?v=3", "mtn": "logos/mtn.png?v=3", "mtu": "logos/mtu.svg?v=3", "nb": "logos/nb.svg?v=3", "nep": "logos/nep.png?v=3", "nik": "logos/nik.svg?v=3", "odl": "logos/odl.png?v=3", "ord": "logos/ord.png?v=3", "pat": "logos/pat.svg?v=3", "pro": "logos/pro.png?v=3", "pum": "logos/pum.svg?v=3", "rab": "logos/rab.jpg?v=3", "sal": "logos/sal.svg?v=3", "tb": "logos/tb.png?v=3", "tnf": "logos/tnf.svg?v=3", "trk": "logos/trk.png?v=3"};   // 공식 홈페이지·위키백과의 로고 (없으면 글씨)
+const LOGO={"adi": "logos/adi.svg?v=3", "arc": "logos/arc.svg?v=3", "asi": "logos/asi.svg?v=3", "bd": "logos/bd.svg?v=3", "by": "logos/by.svg?v=3", "col": "logos/col.svg?v=3", "dec": "logos/dec.svg?v=3", "fil": "logos/fil.svg?v=3", "fj": "logos/fj.svg?v=3", "hag": "logos/hag.png?v=3", "hok": "logos/hok.svg?v=3", "k2": "logos/k2.svg?v=3", "kla": "logos/kla.svg?v=3", "kol": "logos/kol.svg?v=3", "mam": "logos/mam.svg?v=3", "mb": "logos/mb.svg?v=3", "meq": "logos/meq.svg?v=3", "mhw": "logos/mhw.png?v=4", "mil": "logos/mil.svg?v=3", "mtn": "logos/mtn.png?v=3", "mtu": "logos/mtu.svg?v=3", "nb": "logos/nb.svg?v=3", "nep": "logos/nep.png?v=3", "nik": "logos/nik.svg?v=3", "odl": "logos/odl.png?v=3", "ord": "logos/ord.png?v=3", "pat": "logos/pat.svg?v=3", "pro": "logos/pro.png?v=3", "pum": "logos/pum.svg?v=3", "rab": "logos/rab.jpg?v=3", "sal": "logos/sal.svg?v=3", "tb": "logos/tb.png?v=3", "tnf": "logos/tnf.svg?v=3", "trk": "logos/trk.png?v=3"};   // 공식 홈페이지·위키백과의 로고 (없으면 글씨)
 const BRAND={};BR.forEach(([id,t,n,m,bg,fg])=>BRAND[id]={id,t,n,m,bg,fg});
 const TIERS=['S','A','B','C','D'],TCOL={S:'#ffd400',A:'#d58cff',B:'#6fb6ff',C:'#7fe08a',D:'#c9c9c9'};
 // 넣은 무지개똥 수별 티어 확률(%) S·A·B·C·D
@@ -733,17 +733,27 @@ function balDraw(id,noLine){const b=BRAND[id],[bg,hi,lc]=TBAL[b.t],H=noLine?BHN:
   [[4,4],[4,5],[5,3]].forEach(([x,y])=>px(x,y,hi));
   if(!noLine)[[8,22],[9,23],[10,24],[11,25],[12,26]].forEach(([x,y])=>px(x,y,'#e8e8e8'));
   return c.toDataURL()}
-const LOGOHI={},CROP={arc:[0,0,1,.62],kla:[0,0,.21,1],mtu:[0,0,.14,1],meq:[0,0,1,.56],mhw:[.64,.3,1,1],rab:[0,0,1,.62],mtn:[0,0,.16,1],ord:[0,0,.42,1],bd:[0,0,.11,1],by:[0,0,.22,1],col:[0,0,.17,1],dec:[0,0,.18,1],nb:[0,0,1,.66],asi:[0,0,.3,1],pum:[.5,0,1,.62],fj:[0,0,.28,1],hag:[0,0,1,.56],tb:[0,0,.34,1]};
+// 글씨+기호 로고는 기호만: 기호가 있는 쪽(L 왼쪽 · T 위 · R 오른쪽)에서 처음 나오는 빈 틈까지. 배열이면 그 비율로 먼저 자름
+const LOGOHI={},CROP={arc:'T',kla:'L',mtu:'L',meq:'T',rab:'T',mtn:'L',ord:'L',bd:'L',by:'L',col:'L',dec:'L',nb:'T',asi:'L',pum:[.45,0,1,.7],fj:'L',hag:[0,0,1,.6],tb:'L'},LOGOM=72,BOLD={arc:1.6,kla:.6,tb:.6,ord:.4};   // 가는 선 로고는 줄이기 전에 굵게 (출력 점 기준 배수)
 function logoHi(id){if(LOGOHI[id])return LOGOHI[id];const im=LOGOIM[id];if(!im||!im.ok||!im.naturalWidth)return '';
-  try{const lc=TBAL[BRAND[id].t][2],col=LOGOCOL[id],cr=CROP[id]||[0,0,1,1],iw=im.naturalWidth,ih=im.naturalHeight,sx=cr[0]*iw,sy=cr[1]*ih,sw=(cr[2]-cr[0])*iw,sh=(cr[3]-cr[1])*ih,M=44,sc=Math.min(M/sw,M/sh),w=Math.max(1,Math.round(sw*sc)),h=Math.max(1,Math.round(sh*sc));
-    let c=document.createElement('canvas');c.width=w;c.height=h;let g=c.getContext('2d');g.drawImage(im,sx,sy,sw,sh,0,0,w,h);const D=g.getImageData(0,0,w,h),d=D.data,at=(x,y)=>(y*w+x)*4;
-    if(!col){const cs=[at(0,0),at(w-1,0),at(0,h-1),at(w-1,h-1)],kc=cs.every(q=>d[q+3]>200)?[0,1,2].map(n=>cs.reduce((a,q)=>a+d[q+n],0)/4):null,
-        r=parseInt(lc.slice(1,3),16)||(lc.length===4?parseInt(lc[1]+lc[1],16):0),gg=lc.length===4?parseInt(lc[2]+lc[2],16):parseInt(lc.slice(3,5),16),bb=lc.length===4?parseInt(lc[3]+lc[3],16):parseInt(lc.slice(5,7),16);
-      for(let q=0;q<d.length;q+=4){let a=d[q+3];if(kc){const dist=Math.abs(d[q]-kc[0])+Math.abs(d[q+1]-kc[1])+Math.abs(d[q+2]-kc[2]);a=Math.min(a,Math.max(0,Math.min(255,(dist-40)*3)))}d[q]=r;d[q+1]=gg;d[q+2]=bb;d[q+3]=a>100?255:0}
+  try{const lc=TBAL[BRAND[id].t][2],col=LOGOCOL[id],cr=CROP[id],iw=im.naturalWidth,ih=im.naturalHeight,fr=Array.isArray(cr)?cr:[0,0,1,1],
+      sx=fr[0]*iw,sy=fr[1]*ih,sw=(fr[2]-fr[0])*iw,sh=(fr[3]-fr[1])*ih,sc=Math.min(480/sw,480/sh),w=Math.max(1,Math.round(sw*sc)),h=Math.max(1,Math.round(sh*sc));
+    const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.drawImage(im,sx,sy,sw,sh,0,0,w,h);const D=g.getImageData(0,0,w,h),d=D.data,at=(x,y)=>(y*w+x)*4;
+    if(!col){const cs=[at(0,0),at(w-1,0),at(0,h-1),at(w-1,h-1)],kc=cs.every(q=>d[q+3]>200)?[0,1,2].map(n=>cs.reduce((a,q)=>a+d[q+n],0)/4):null,hx=k=>parseInt(lc.length===4?lc[k]+lc[k]:lc.slice(2*k-1,2*k+1),16),r=hx(1),gg=hx(2),bb=hx(3);
+      for(let q=0;q<d.length;q+=4){let a=d[q+3];if(kc){const dist=Math.abs(d[q]-kc[0])+Math.abs(d[q+1]-kc[1])+Math.abs(d[q+2]-kc[2]);a=Math.min(a,Math.max(0,Math.min(255,(dist-40)*3)))}d[q]=r;d[q+1]=gg;d[q+2]=bb;d[q+3]=a}
       g.putImageData(D,0,0)}
-    {const d2=g.getImageData(0,0,w,h).data;let x0=w,y0=h,x1=-1,y1=-1;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(d2[(y*w+x)*4+3]>40){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
-      if(x1>=x0){const t=document.createElement('canvas');t.width=x1-x0+1;t.height=y1-y0+1;t.getContext('2d').drawImage(c,x0,y0,t.width,t.height,0,0,t.width,t.height);c=t}}
-    return LOGOHI[id]=c.toDataURL()}catch(e){return ''}}
+    const A=g.getImageData(0,0,w,h).data,on=(x,y)=>A[(y*w+x)*4+3]>60;
+    let x0=0,y0=0,x1=w-1,y1=h-1;
+    if(typeof cr==='string'){const H=cr!=='T',n=H?w:h,m=H?h:w,line=i=>{for(let k=0;k<m;k++)if(H?on(i,k):on(k,i))return true;return false},gap=Math.max(3,Math.round(n*.012));
+      const idx=cr==='R'?i=>n-1-i:i=>i;let i=0;while(i<n&&!line(idx(i)))i++;let e=0,cut=n;for(;i<n;i++){if(line(idx(i)))e=0;else if(++e>=gap){cut=i-e+1;break}}
+      if(cut<n){if(cr==='L')x1=cut;else if(cr==='T')y1=cut;else x0=n-1-cut}}
+    let bx0=w,by0=h,bx1=-1,by1=-1;for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)if(on(x,y)){if(x<bx0)bx0=x;if(x>bx1)bx1=x;if(y<by0)by0=y;if(y>by1)by1=y}
+    if(bx1<bx0)return '';const cw=bx1-bx0+1,ch=by1-by0+1,s2=Math.min(1,LOGOM/Math.max(cw,ch)),tw=Math.max(1,Math.round(cw*s2)),th=Math.max(1,Math.round(ch*s2));
+    let src=c;if(BOLD[id]){const rr=Math.max(1,Math.round(BOLD[id]/s2/2)),b=document.createElement('canvas');b.width=w;b.height=h;const bg2=b.getContext('2d');
+      for(let dy=-rr;dy<=rr;dy++)for(let dx=-rr;dx<=rr;dx++)if(dx*dx+dy*dy<=rr*rr)bg2.drawImage(c,dx,dy);src=b}
+    const t=document.createElement('canvas');t.width=tw;t.height=th;const tg=t.getContext('2d');tg.imageSmoothingQuality='high';tg.drawImage(src,bx0,by0,cw,ch,0,0,tw,th);
+    const T=tg.getImageData(0,0,tw,th),td=T.data;for(let q=3;q<td.length;q+=4)td[q]=td[q]>80?255:0;tg.putImageData(T,0,0);
+    return LOGOHI[id]=t.toDataURL()}catch(e){return ''}}
 function balSVG(id,noLine){if(!BRAND[id])return '';const key=id+(noLine?'n':'');logoIm(id);
   if(!BALPX[key])BALPX[key]=balDraw(id,noLine);
   const lg=logoHi(id),H=(noLine?BHN:BH)*2;   // 로고 칸: 풍선 몸통 안 (32칸 폭 기준 x 5~27, y 11~29)
