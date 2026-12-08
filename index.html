@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>보강기 파크</title>
 <meta http-equiv="Cache-Control" content="no-cache">
-<script>window.BUILD='20261208091219';
+<script>window.BUILD='20261208091758';
 (function(){var P=location.pathname;
 function chk(){fetch(P+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/window[.]BUILD='([0-9]+)'/);if(!m||m[1]===window.BUILD)return;
@@ -898,9 +898,16 @@ async function ensureMine(){if(claiming)return;claiming=true;
 const gv=h=>{$('#gBody').innerHTML=h;const b=$('#gBack');if(b)b.onclick=gHome};
 const gm=t=>{const m=$('#gMsg');if(m)m.textContent=t};
 function gHome(){gv(`<div class="gart">${dino(Math.floor(Math.random()*40),0,'happy',110)}</div>
-  <p class="sm">처음이면 <b>알 받기</b>, 이미 공룡이 있으면 <b>내 공룡 고르기</b>.<br>한 번 들어오면 이 기기에서는 계속 로그인돼요.</p>
-  <button class="go" id="gNew">알 받기</button><button class="go alt" id="gOld">내 공룡 고르기</button><p class="sm" id="gMsg"></p>`);
-  $('#gNew').onclick=gNew;$('#gOld').onclick=gOld}
+  <p class="sm">처음이면 <b>알 받기</b>, 이미 공룡이 있으면 <b>내 공룡 고르기</b>.</p>
+  <button class="go" id="gNew">알 받기</button><button class="go alt" id="gOld">내 공룡 고르기</button><p class="sm" id="gMsg"></p>
+  <p class="sm mut">카톡·사파리·크롬·홈 화면 아이콘은 로그인이 서로 따로예요. 처음 여는 곳에서는 <b>내 공룡 고르기</b>로 한 번 더 들어오면, 그다음부터는 계속 로그인돼요.</p>`);
+  $('#gNew').onclick=gAsk;$('#gOld').onclick=gOld}
+function gAsk(){gv(`<div class="gart">${dino(Math.floor(Math.random()*40),0,'happy',110)}</div>
+  <p><b>정말 처음인가요?</b></p>
+  <p class="sm">이미 알을 받았다면 새 알을 받지 마세요. 기록이 두 공룡으로 나뉘어요.<br>비밀번호가 기억나지 않으면 운영자에게 초기화를 부탁하세요.</p>
+  <button class="go" id="gYes">처음이에요, 알 받기</button><button class="go alt" id="gHave">이미 있어요, 내 공룡 고르기</button>
+  <p class="sm" id="gMsg"></p><button class="link" id="gBack">← 처음으로</button>`);
+  $('#gYes').onclick=gNew;$('#gHave').onclick=gOld}
 async function gNew(){gm('알을 고르는 중…');let r;try{r=await FB.roster()}catch(e){gm('연결하지 못했어요. 잠시 후 다시 눌러 주세요.');return}
   const used=new Set(Object.values(r).map(x=>x&&x.dino));
   let k=-1;for(let b=0;k<0;b+=40){const f=[...Array(40)].map((_,i)=>b+i).filter(i=>!r['s'+i]&&(b>0||!used.has(i)));if(f.length)k=f[Math.floor(Math.random()*f.length)]}
@@ -936,9 +943,10 @@ function gPin(o){const login=o.mode==='login';
       location.reload()}
     catch(e){const c=e?.code||'';$('#gGo').disabled=false;
       if(c==='auth/email-already-in-use'){if(o.mode==='new'){gm('방금 다른 사람이 이 알을 가져갔어요. 새 알을 고를게요…');setTimeout(gNew,1200)}else gm('아직 초기화되지 않았어요. 운영자에게 먼저 부탁해 주세요.')}
-      else if(c==='auth/too-many-requests')gm('너무 여러 번 시도했어요. 잠시 후 다시 해 주세요.');
-      else if(login)gm('비밀번호가 맞지 않아요.');
-      else gm('만들지 못했어요. 잠시 후 다시 해 주세요.')}};
+      else if(c==='auth/too-many-requests')gm('여러 번 틀려서 잠시 잠겼어요. 10분쯤 뒤에 다시 해 주세요. 새 알은 받지 마세요.');
+      else if(c==='auth/network-request-failed'||!c)gm('인터넷 연결이 불안정해요. 비밀번호 문제는 아니에요. 잠시 후 다시 눌러 주세요.');
+      else if(login&&/invalid-credential|wrong-password|invalid-login|user-not-found/.test(c))gm('비밀번호가 맞지 않아요. 공룡을 맞게 골랐는지도 확인해 주세요. 기억나지 않으면 새 알을 받지 말고 운영자에게 초기화를 부탁하세요.');
+      else gm((login?'들어가지 못했어요':'만들지 못했어요')+'. 잠시 후 다시 해 주세요. ('+c.replace('auth/','')+')')}};
   p1.onkeydown=e=>{if(e.key==='Enter')(($('#gPin2')&&!$('#gPin2').value)?$('#gPin2').focus():$('#gGo').click())};
   if($('#gPin2'))$('#gPin2').onkeydown=e=>{if(e.key==='Enter')$('#gGo').click()}}
 
