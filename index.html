@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>보강기 파크</title>
 <meta http-equiv="Cache-Control" content="no-cache">
-<script>window.BUILD='20261208101650';
+<script>window.BUILD='20261208104635';
 (function(){var P=location.pathname;
 function chk(){fetch(P+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/window[.]BUILD='([0-9]+)'/);if(!m||m[1]===window.BUILD)return;
@@ -255,8 +255,8 @@ nav.tabs button{font-size:13.5px;padding:0 2px}
 .hill2{position:absolute;top:-2px;width:110px;height:26px;background:#2b6b3f;clip-path:polygon(0 100%,15% 60%,30% 60%,45% 15%,60% 15%,75% 55%,90% 55%,100% 100%)}
 .z-sea{background:linear-gradient(#2f7a45 0 6px,#e8d39a 6px 18px,#3aa0d8 18px,#1f6fb0 70%,#164f86);min-height:230px}
 .z-sea::before{content:"";position:absolute;left:0;right:0;top:18px;height:8px;background:repeating-linear-gradient(90deg,#e9f7ff 0 10px,#0000 10px 20px);opacity:.55}
-.mon{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;width:96px;padding:2px;position:relative;z-index:1}
-.mon .lbl{overflow-wrap:anywhere;font-size:10px;line-height:1.25;color:#fff;text-shadow:1px 1px 0 var(--k);word-break:keep-all;max-width:100%}
+.mon{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;width:calc((100% - 12px)/3);max-width:130px;padding:2px;position:relative;z-index:1}
+.mon .lbl{overflow-wrap:normal;white-space:normal;font-size:10px;line-height:1.25;color:#fff;text-shadow:1px 1px 0 var(--k);word-break:keep-all;max-width:100%}
 .mon .lbl b{display:block;font-weight:400;color:var(--yel);font-size:9.5px}
 .mon.me .lbl{background:var(--k);padding:1px 4px}
 .legend{font-size:10.5px;color:var(--mut);margin:8px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.legend b{color:var(--yel);font-weight:400}
@@ -265,7 +265,7 @@ button.mon{background:none;border:0;cursor:pointer;color:inherit;font:inherit}
 .mon .say::after{content:"";position:absolute;left:50%;top:100%;margin-left:-5px;border:5px solid transparent;border-top-color:#fff}
 .mon.talk{z-index:5}.mon.talk .say{opacity:1;transform:translate(-50%,0) scale(1)}
 #dinfo .sheet{text-align:left;max-height:88vh}
-.di-top{display:flex;gap:12px;align-items:center}.di-top h2{margin:0;font-size:20px;color:var(--yel)}.di-top .sm{color:var(--sky)}
+.di-top{display:flex;gap:12px;align-items:center}.di-top h2{margin:0;font-size:20px;color:var(--yel);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.di-top h2::before{content:none!important;display:none}.di-top>div{min-width:0;flex:1}.di-top .sm{color:var(--sky)}
 .di-x{margin-left:auto;align-self:flex-start;flex:none;width:44px;height:44px;border:3px solid var(--k);background:var(--pan2);font-size:20px}
 .di-st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0}.di-st div{background:var(--k);padding:8px;text-align:center}.di-st b{display:block;font-size:22px;font-weight:400;color:var(--grn)}.di-st span{font-size:11px;color:var(--mut)}
 .di-wk{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:11px;color:var(--mut);margin:6px 0 12px}
@@ -303,7 +303,7 @@ button.mon{background:none;border:0;cursor:pointer;color:inherit;font:inherit}
 .link{border:0;background:none;color:var(--sky);padding:8px 0;min-height:40px}
 #gate .sheet{max-width:440px}
 #gate input{width:100%;font:inherit;font-size:24px;letter-spacing:.4em;text-align:center;border:3px solid var(--k);padding:10px;background:var(--k);color:var(--ink);margin:6px 0}
-.gtown{max-height:62vh;overflow:auto;margin:8px -6px 10px;text-align:left}.gtown .zone{padding:34px 2px 10px;min-height:0;gap:10px 0}.gtown .mon{width:31%;max-width:96px}.gtown .lbl{font-size:11px}
+.gtown{max-height:62vh;overflow:auto;margin:8px -6px 10px;text-align:left}.gtown .zone{padding:34px 2px 10px;min-height:0;gap:10px 0}.gtown .mon{width:calc((100% - 8px)/3);max-width:110px}
 .gpick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-height:52vh;overflow:auto;margin:10px 0}
 .gpick button{border:3px solid var(--k);background:var(--pan2);color:var(--ink);font:inherit;font-size:12px;line-height:1.3;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;overflow-wrap:anywhere}
 .gart{width:110px;height:110px;margin:0 auto}
@@ -744,6 +744,7 @@ function zoneDeco(ids,z){const by={};ids.forEach(id=>{if(ITEM[id])(by[id]=by[id]
 function meDeco(items){const u=[...new Set(topItems(items,99))],g=u.filter(id=>!FLY[id]).slice(0,4),f=u.filter(id=>FLY[id]).slice(0,2);
   return g.map((id,i)=>`<span class="dk g${i}">${itemImg(id,46)}</span>`).join('')+f.map((id,i)=>`<span class="dk f${i}">${itemImg(id,46)}</span>`).join('')}
 const deco3=(items,px,n)=>topItems(items,n||3).map((id,i)=>`<span class="dk d${i}">${itemImg(id,px)}</span>`).join('');
+const lblFs=(nick,w)=>{const L=Math.max(1,...String(nick).split(/\s+/).map(x=>x.length));return Math.max(7,Math.min(10.5,Math.floor(w/(L+.4)*10)/10))};
 const nameTag=(d,px)=>`<span class="nm">${dino(dIdx(d),petState(d.days).stage,petState(d.days).mood,px||26)}<span>${esc(d.nick||'공룡')}</span></span>`;
 
 let db=null,uid=null,canWrite=true,isOwner=false,docs={},start='2026-12-07',loaded=false,claiming=false;
@@ -996,7 +997,7 @@ function renderTown(){
   const hsh=t=>{let h=0;for(const ch of String(t))h=(h*31+ch.charCodeAt(0))>>>0;return h};
   const mon=x=>{const off=zoneOf(x)==='sky'?(hsh(x.u)%5)*8-12:zoneOf(x)==='sea'?(hsh(x.u)%3)*6:0;
     const mm=lastMemo(x.d.days);
-    return `<button class="mon${x.u===uid?' me':''}" data-u="${esc(x.u)}" style="margin-top:${off}px" aria-label="${esc(x.d.nick)} 정보 보기">${mm?`<span class="say">${esc(mm.memo.length>40?mm.memo.slice(0,40)+'…':mm.memo)}</span>`:''}<span class="dz">${dino(dIdx(x.d),x.p.stage,x.p.mood,SZ[x.p.stage])}</span><div class="lbl"><b>${STAGE[x.p.stage]}${x.p.mood==='sleep'?' · 쿨쿨':''}</b>${esc(x.d.nick)}</div></button>`};
+    return `<button class="mon${x.u===uid?' me':''}" data-u="${esc(x.u)}" style="margin-top:${off}px" aria-label="${esc(x.d.nick)} 정보 보기">${mm?`<span class="say">${esc(mm.memo.length>40?mm.memo.slice(0,40)+'…':mm.memo)}</span>`:''}<span class="dz">${dino(dIdx(x.d),x.p.stage,x.p.mood,SZ[x.p.stage])}</span><div class="lbl" style="font-size:${lblFs(x.d.nick,100)}px"><b>${STAGE[x.p.stage]}${x.p.mood==='sleep'?' · 쿨쿨':''}</b>${esc(x.d.nick)}</div></button>`};
   const Z=[['sky','하늘'],['land','육지'],['sea','바다']];
   const deco={sky:'<div class="cloud" style="left:24px;top:62px;width:26px"></div><div class="cloud" style="left:58%;top:40px;width:34px"></div><div class="cloud" style="left:30%;top:150px;width:22px"></div>',
     land:'<div class="hill2" style="left:-10px"></div><div class="hill2" style="left:120px;transform:scaleX(1.4)"></div><div class="hill2" style="right:-20px"></div>',sea:''};
@@ -1023,7 +1024,7 @@ function openDino(u){const d=docs[u];if(!d)return;const days=d.days||{},p=petSta
   const memos=recs.filter(([k,e])=>e.memo);
   const wd=weekDates(new Date());
   const dd=k=>{const x=parse(k);return `${x.getMonth()+1}/${x.getDate()} (${DOW[x.getDay()]})`};
-  $('#dinfoBody').innerHTML=`<div class="di"><div class="di-top">${dino(dIdx(d),p.stage,p.mood,84)}<div><div class="sm">${GROUP(dIdx(d))} · ${STAGE[p.stage]} · ${moodTxt}</div><h2 id="diT">${esc(d.nick)}</h2><span class="chip c${lv}">${LV[lv]}</span></div><button class="di-x" id="diX" aria-label="닫기">✕</button></div>
+  $('#dinfoBody').innerHTML=`<div class="di"><div class="di-top">${dino(dIdx(d),p.stage,p.mood,68)}<div><div class="sm">${GROUP(dIdx(d))} · ${STAGE[p.stage]} · ${moodTxt}</div><h2 id="diT" style="font-size:${Math.max(12,Math.min(20,Math.floor(186/(String(d.nick).length+.6))))}px">${esc(d.nick)}</h2><span class="chip c${lv}">${LV[lv]}</span></div><button class="di-x" id="diX" aria-label="닫기">✕</button></div>
     <div class="di-st"><div><b>${p.succ}</b><span>누적 성공</span></div><div><b>${streakOf(days)}일</b><span>연속 성공</span></div><div><b>${recs.length}</b><span>전체 기록</span></div></div>
     ${topItems(eco.items,99).length?`<div class="di-items">${topItems(eco.items,99).map(id=>itemImg(id,34)).join('')}</div>`:''}
     <div class="sm mut">이번 주</div><div class="di-wk">${wd.map((x,i)=>`<div>${DOW[(i+1)%7]}<br><span class="dot${isOk(days[x])?' s':days[x]?' p':''}"></span></div>`).join('')}</div>
@@ -1031,7 +1032,8 @@ function openDino(u){const d=docs[u];if(!d)return;const days=d.days||{},p=petSta
     <h3>남긴 메모 ${memos.length}</h3>${memos.length?memos.map(([k,e])=>`<div class="di-memo"><small>${dd(k)}</small>${esc(e.memo)}</div>`).join(''):'<p class="sm mut">아직 남긴 메모가 없어요.</p>'}
     <h3>운동 기록</h3>${recs.length?recs.slice(0,60).map(([k,e])=>{const done=Array.isArray(e.done)?e.done:[],ex=Array.isArray(e.ex)?e.ex:done,M=menuOf(e.m),ok=isOk(e),l=lvOk(e.lv);
       return `<div class="di-rec"><div class="h"><span class="chip c${l}">${LV[l]}</span><span class="chip ${ok?'ok-b':'pt-b'}">${ok?'미션 성공':`${done.length}/${ex.length}`}</span><span class="t">${dd(k)}</span></div><div>${esc(wkC(e.wk))}주차 · ${M?M.n:'미션'} — ${esc(EX.filter(x=>done.includes(x.id)).map(x=>x.n).join(' · '))}</div></div>`}).join(''):'<p class="sm mut">아직 기록이 없어요.</p>'}</div>`;
-  $('#diX').onclick=closeDino;$('#dinfo').classList.add('on');$('#dinfoBody').scrollTop=0}
+  $('#diX').onclick=closeDino;$('#dinfo').classList.add('on');$('#dinfoBody').scrollTop=0;
+  {const h=$('#diT'),fit=()=>{let f=20;h.style.fontSize=f+'px';const r=document.createRange();r.selectNodeContents(h);while(r.getBoundingClientRect().width>h.clientWidth-3&&f>10){f-=.5;h.style.fontSize=f+'px'}};fit();requestAnimationFrame(fit)}}
 function closeDino(){$('#dinfo').classList.remove('on')}
 $('#dinfo').addEventListener('click',e=>{if(e.target.id==='dinfo')closeDino()});
 function renderBoard(){
@@ -1094,7 +1096,7 @@ async function gOld(){gm('불러오는 중…');let r;try{r=await FB.roster()}ca
     if(typeof x.la==='string'&&x.la){const g=dayDiff(td,x.la);mood=g<=0?(x.mood==='happy'?'happy':'ok'):g===1?'ok':g<=3?'sad':'sleep'}
     const G=GROUP(dIdx(x));return {sid,x,s,mood,z:G==='하늘'?'sky':G==='바다'?'sea':'land'}})
     .sort((a,b)=>b.s-a.s||a.x.nick.localeCompare(b.x.nick,'ko'));
-  const mon=o=>`<button class="mon" data-s="${esc(o.sid)}" aria-label="${esc(o.x.nick)}"><span class="dz">${dino(dIdx(o.x),o.s,o.mood,SZ[o.s])}</span><div class="lbl"><b>${STAGE[o.s]}${o.mood==='sleep'?' · 쿨쿨':''}</b>${esc(o.x.nick)}</div></button>`;
+  const mon=o=>`<button class="mon" data-s="${esc(o.sid)}" aria-label="${esc(o.x.nick)}"><span class="dz">${dino(dIdx(o.x),o.s,o.mood,SZ[o.s])}</span><div class="lbl" style="font-size:${lblFs(o.x.nick,84)}px"><b>${STAGE[o.s]}${o.mood==='sleep'?' · 쿨쿨':''}</b>${esc(o.x.nick)}</div></button>`;
   const Z=[['sky','하늘'],['land','육지'],['sea','바다']];
   gv(`<p class="sm">마을에서 내 공룡을 눌러요</p><div class="town gtown">${L.length?Z.map(([z,n])=>{const A=L.filter(o=>o.z===z);
       return A.length?`<div class="zone z-${z}${A.some(o=>Array.isArray(o.x.it)&&o.x.it.includes('sun'))?' sunon':''}">${zoneDeco(A.flatMap(o=>(Array.isArray(o.x.it)?o.x.it:[]).slice(0,60).map(id=>id==='rbow'?'plane':id)),z)}<div class="zl">${n}<small>${A.length}마리</small></div>${A.map(mon).join('')}</div>`:''}).join(''):'<p class="mut sm" style="padding:20px">아직 아무도 알을 받지 않았어요.</p>'}</div>
