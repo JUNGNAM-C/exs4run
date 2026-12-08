@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>보강기 파크</title>
 <meta http-equiv="Cache-Control" content="no-cache">
-<script>window.BUILD='20261208110712';
+<script>window.BUILD='20261208111015';
 (function(){var P=location.pathname;
 function chk(){fetch(P+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/window[.]BUILD='([0-9]+)'/);if(!m||m[1]===window.BUILD)return;
@@ -228,7 +228,7 @@ nav.tabs button{font-size:13.5px;padding:0 2px}
 .rbusy{font-size:13px;color:var(--sky);margin:6px 0}.rmsg{font-size:13px;color:var(--grn);min-height:1.2em;margin:6px 0 0}.rmsg.bad{color:#ff6b6b}
 .rtab{font-size:11.5px;color:var(--mut);margin:6px 0 0}.rtab img{display:inline-block!important;vertical-align:-2px}
 .di-run{display:flex;gap:10px;border-bottom:2px dashed var(--pan2);padding:8px 0;font-size:13px}.di-run img{width:64px;flex:none;border:2px solid var(--k);cursor:zoom-in;background:#fff;align-self:flex-start}
-.di-run img.big{width:100%;cursor:zoom-out}.di-run.bigrow{flex-direction:column}.di-run small{display:block;color:var(--mut)}.di-run i{color:var(--org);font-style:normal}
+.di-run img[data-pf]{min-height:80px}.di-run img.big{width:100%;cursor:zoom-out}.di-run.bigrow{flex-direction:column}.di-run small{display:block;color:var(--mut)}.di-run i{color:var(--org);font-style:normal}
 .shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:6px 0 10px}
 .ware{background:var(--pan);border:4px solid var(--k);box-shadow:0 4px 0 var(--k);padding:10px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
 .ware .pic{height:80px;padding-bottom:4px;display:flex;align-items:flex-end;justify-content:center;gap:2px}
@@ -420,14 +420,14 @@ button.mon{background:none;border:0;cursor:pointer;color:inherit;font:inherit}
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js';
 import {getAuth,onAuthStateChanged,signOut,createUserWithEmailAndPassword,signInWithEmailAndPassword} from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js';
-import {getFirestore,doc,getDoc,getDocs,setDoc,updateDoc,onSnapshot,collection} from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js';
+import {getFirestore,doc,getDoc,getDocs,setDoc,updateDoc,deleteDoc,onSnapshot,collection} from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js';
 const CFG={"apiKey":"AIzaSyAuv-Gb3olcKw99meatGARVM76QNjomSr8","authDomain":"exs4run.firebaseapp.com","projectId":"exs4run","storageBucket":"exs4run.firebasestorage.app","messagingSenderId":"851235218077","appId":"1:851235218077:web:8539b8e32dc6a1871aea74"};
 if(!CFG){window.FB={off:true};dispatchEvent(new Event('fb'))}else{
 const app=initializeApp(CFG),auth=getAuth(app),fs=getFirestore(app);
 const wrap=s=>({id:s.id,exists:s.exists(),data:()=>s.data()});
 const R=p=>doc(fs,p),em=k=>'s'+k+'@exs4run.app';
 const db={
-  doc:p=>({get:async()=>wrap(await getDoc(R(p))),set:(d,o)=>setDoc(R(p),d,o||{}),update:d=>updateDoc(R(p),d),
+  doc:p=>({get:async()=>wrap(await getDoc(R(p))),set:(d,o)=>setDoc(R(p),d,o||{}),update:d=>updateDoc(R(p),d),del:()=>deleteDoc(R(p)),
     onSnapshot:(f,e)=>onSnapshot(R(p),s=>f(wrap(s)),e)}),
   collection:p=>({onSnapshot:(f,e)=>onSnapshot(collection(fs,p),{includeMetadataChanges:true},s=>f({docs:s.docs.map(wrap),metadata:s.metadata}),e)})
 };
@@ -999,9 +999,9 @@ function renderRun(){const d=uid&&docs[uid];if(!db||!d){$('#runBox').innerHTML='
   const head=`<h2>달리기 인증 <span class="sm mut">무지개똥 받기</span></h2>`,tab=`<p class="rtab">시간·고도 중 낮은 쪽 달성률 · 50~100% ${itemImg('rpoo',14)}1 · 100~110% ${itemImg('rpoo',14)}2 · 110% 넘으면 ${itemImg('rpoo',14)}3 · 하루 한 번</p>`;
   const gTxt=x=>`목표 <b>${x.tm}분</b>${x.noEl?' · 고도 없음':` · <b>${x.el}m</b>`}`;
   if(r&&r.am!=null){const q=runPct(r),n=rbOfPct(q);
-    $('#runBox').innerHTML=head+`<div class="rres">${runImgOk(r.img)?`<img src="${r.img}" alt="오늘 인증 캡처">`:''}<div><div class="sm">${gTxt(r)}</div>
+    $('#runBox').innerHTML=head+`<div class="rres">${runImgOk(r.img)?`<img src="${r.img}" alt="오늘 인증 캡처">`:r.pf?`<img data-pf="${esc(uid+'_'+today)}" alt="오늘 인증 캡처">`:''}<div><div class="sm">${gTxt(r)}</div>
       <div class="sm">실제 <b>${r.am}분</b>${r.noEl?'':` · <b>${r.ae}m</b>`}${r.ed?' <span class="mut">(직접 고침)</span>':''}</div>
-      <p class="rpv">달성률 <b>${Math.floor(q*100)}%</b> → ${n?`무지개똥 <b>${n}개</b> 받았어요!`:'50%가 안 돼서 이번엔 없어요.'}</p><div class="sm mut">오늘 인증 끝. 내일 또 도전해요.</div></div></div>`+tab;return}
+      <p class="rpv">달성률 <b>${Math.floor(q*100)}%</b> → ${n?`무지개똥 <b>${n}개</b> 받았어요!`:'50%가 안 돼서 이번엔 없어요.'}</p><div class="sm mut">오늘 인증 끝. 내일 또 도전해요.</div></div></div>`+tab;proofFill($('#runBox'));return}
   if(!r||!r.tm){const g={tm:runSt.tm??last.tm??'',el:runSt.el??last.el??'',noEl:runSt.noEl??!!last.noEl};
     $('#runBox').innerHTML=head+`<p class="sm">오늘 달릴 목표를 먼저 저장하세요. 저장하면 오늘은 바꿀 수 없어요.</p>
       <div class="rg"><label>목표 시간<span><input id="rTm" type="number" inputmode="numeric" min="1" max="600" value="${esc(g.tm)}" placeholder="60">분</span></label>
@@ -1044,9 +1044,15 @@ async function runRead(f){if(!/^image\//.test(f.type)&&!/\.(png|jpe?g|webp|heic)
     runSt.msg=o.min==null&&o.elev==null?'숫자를 찾지 못했어요. 직접 적어 주세요.':o.min==null?'시간을 찾지 못했어요. 직접 적어 주세요.':'';runSt.bad=o.min==null?1:0}
   catch(e){runSt.msg='캡처를 읽지 못했어요. 숫자를 직접 적어 주세요.';runSt.bad=1;runSt.am=runSt.am||'';runSt.om=null;runSt.oe=null}
   finally{URL.revokeObjectURL(url);runSt.busy='';renderRun()}}
+// 캡처 사진: proofs/s<번호>_날짜 에 따로 (게시판을 열 때마다 받지 않도록). 정보 창에서 열 때만 받아요
+const PROOF={};
+async function proofGet(id){if(id in PROOF)return PROOF[id];try{const s=await db.doc('proofs/'+id).get(),v=s.exists?s.data().img:null;return PROOF[id]=runImgOk(v)?v:null}catch(e){return null}}
+function proofFill(root){root.querySelectorAll('img[data-pf]').forEach(async im=>{const v=await proofGet(im.dataset.pf);if(v){im.src=v;im.removeAttribute('data-pf')}else im.remove()})}
 async function runSave(v,msg,done){const today=fmt(new Date()),old=docs[uid].runs&&typeof docs[uid].runs==='object'?docs[uid].runs:{},cut=fmt(addD(new Date(),-6)),runs={};
-  for(const k in old){const x=old[k];if(!x||typeof x!=='object')continue;runs[k]=k<cut&&x.img?(({img,...y})=>y)(x):x}   // 캡처는 최근 7일만
+  for(const k in old){const x=old[k];if(!x||typeof x!=='object')continue;const {img,...y}=x;runs[k]=y;
+    if(k<cut&&y.pf){delete y.pf;db.doc('proofs/'+uid+'_'+k).del().catch(()=>{})}}   // 캡처는 최근 7일만
   if(runs[today]&&runs[today].am!=null){runSt={msg:'오늘은 이미 인증했어요.'};return renderAll()}
+  if(v.img){const img=v.img;delete v.img;try{await db.doc('proofs/'+uid+'_'+today).set({img,at:Date.now()});PROOF[uid+'_'+today]=img;v.pf=1}catch(e){msg+=' (캡처 사진은 저장하지 못했어요)'}}
   runs[today]=v;const prev=docs[uid].runs;docs[uid]={...docs[uid],runs};runSt={msg,bad:0};document.activeElement&&document.activeElement.blur();renderAll();
   try{await db.doc('logs/'+uid).update({runs})}catch(e){docs[uid]={...docs[uid],runs:prev};runSt={msg:'저장하지 못했어요. 다시 해 주세요.',bad:1};renderAll()}}
 /* 달리기 캡처에서 시간(분)·누적 상승(m)·날짜 읽기 */
@@ -1169,10 +1175,11 @@ function openDino(u){const d=docs[u];if(!d)return;const days=d.days||{},p=petSta
     <div class="sm mut">이번 주</div><div class="di-wk">${wd.map((x,i)=>`<div>${DOW[(i+1)%7]}<br><span class="dot${isOk(days[x])?' s':days[x]?' p':''}"></span></div>`).join('')}</div>
     <div class="sm mut">${p.next?`다음 단계 ${STAGE[p.stage+1]}까지 밥 ${Math.ceil((p.next-p.pts)*2)/2}그릇`:'다 자란 어른 공룡이에요.'}</div>
     ${(()=>{const R=Object.entries(d.runs&&typeof d.runs==='object'?d.runs:{}).filter(([k,r])=>r&&typeof r==='object'&&r.am!=null).sort((a,b)=>a[0]<b[0]?1:-1);
-      return R.length?`<h3>달리기 인증 ${R.length}</h3>`+R.slice(0,30).map(([k,r])=>{const q=runPct(r);return `<div class="di-run">${runImgOk(r.img)?`<img src="${r.img}" alt="${dd(k)} 인증 캡처">`:''}<div><small>${dd(k)}</small>목표 ${+r.tm}분${r.noEl?' · 고도 없음':` · ${+r.el}m`}<br>실제 ${+r.am}분${r.noEl?'':` · ${+r.ae}m`}${r.ed?' <i>(직접 고침)</i>':''}<br>달성 ${Math.floor(q*100)}% · 무지개똥 ${rbOfPct(q)}개</div></div>`}).join(''):''})()}
+      return R.length?`<h3>달리기 인증 ${R.length}</h3>`+R.slice(0,30).map(([k,r])=>{const q=runPct(r);return `<div class="di-run">${runImgOk(r.img)?`<img src="${r.img}" alt="${dd(k)} 인증 캡처">`:r.pf?`<img data-pf="${esc(u+'_'+k)}" alt="${dd(k)} 인증 캡처">`:''}<div><small>${dd(k)}</small>목표 ${+r.tm}분${r.noEl?' · 고도 없음':` · ${+r.el}m`}<br>실제 ${+r.am}분${r.noEl?'':` · ${+r.ae}m`}${r.ed?' <i>(직접 고침)</i>':''}<br>달성 ${Math.floor(q*100)}% · 무지개똥 ${rbOfPct(q)}개</div></div>`}).join(''):''})()}
     <h3>남긴 메모 ${memos.length}</h3>${memos.length?memos.map(([k,e])=>`<div class="di-memo"><small>${dd(k)}</small>${esc(e.memo)}</div>`).join(''):'<p class="sm mut">아직 남긴 메모가 없어요.</p>'}
     <h3>운동 기록</h3>${recs.length?recs.slice(0,60).map(([k,e])=>{const done=Array.isArray(e.done)?e.done:[],ex=Array.isArray(e.ex)?e.ex:done,M=menuOf(e.m),ok=isOk(e),l=lvOk(e.lv);
       return `<div class="di-rec"><div class="h"><span class="chip c${l}">${LV[l]}</span><span class="chip ${ok?'ok-b':'pt-b'}">${ok?'미션 성공':`${done.length}/${ex.length}`}</span><span class="t">${dd(k)}</span></div><div>${esc(wkC(e.wk))}주차 · ${M?M.n:'미션'} — ${esc(EX.filter(x=>done.includes(x.id)).map(x=>x.n).join(' · '))}</div></div>`}).join(''):'<p class="sm mut">아직 기록이 없어요.</p>'}</div>`;
+  proofFill($('#dinfoBody'));
   $('#dinfoBody').querySelectorAll('.di-run img').forEach(im=>im.onclick=()=>{im.classList.toggle('big');im.parentNode.classList.toggle('bigrow')});
   $('#diX').onclick=closeDino;$('#dinfo').classList.add('on');$('#dinfoBody').scrollTop=0;
   {const h=$('#diT'),fit=()=>{let f=20;h.style.fontSize=f+'px';const r=document.createRange();r.selectNodeContents(h);while(r.getBoundingClientRect().width>h.clientWidth-3&&f>10){f-=.5;h.style.fontSize=f+'px'}};fit();requestAnimationFrame(fit)}}
