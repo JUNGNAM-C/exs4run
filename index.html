@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>보강기 파크</title>
 <meta http-equiv="Cache-Control" content="no-cache">
-<script>window.BUILD='20261208152551';
+<script>window.BUILD='20261208152813';
 (function(){var P=location.pathname;
 function chk(){fetch(P+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/window[.]BUILD='([0-9]+)'/);if(!m||m[1]===window.BUILD)return;
@@ -429,7 +429,7 @@ body.lk{position:fixed;left:0;right:0;overflow:hidden}.modal{overscroll-behavior
     <p style="margin:0 0 6px">연속으로 성공하면 <b>무지개똥</b>이 나와요. 2일째 1개, 3일째 2개, 4일째 4개, 5일째부터는 매일 8개.</p>
     <p style="margin:0 0 6px">하루라도 쉬면 연속이 끊겨 처음부터 다시 쌓여요.</p>
     <p style="margin:0 0 6px">똥 3개는 무지개똥 1개로 바꿀 수 있어요.</p>
-    <p style="margin:0 0 6px">풍선 가챠: 무지개똥을 1~5개 넣고 돌리면 아웃도어 브랜드 풍선이 하나 나와요. 높은 티어(S가 가장 귀함)일수록 잘 안 나오고, 무지개똥을 많이 넣을수록 귀한 풍선이 나올 가능성이 높아져요. 가진 풍선을 누르면 내 공룡 꼬리에 달려요. 풍선은 3일 뒤 바람이 빠져 화석이 되고, 무지개똥 1개로 바람을 넣으면 3일 더 떠 있어요.</p>
+    <p style="margin:0 0 6px">풍선 가챠: 무지개똥을 1~5개 넣고 돌리면 아웃도어 브랜드 풍선이 하나 나와요. 높은 티어(S가 가장 귀함)일수록 잘 안 나오고, 무지개똥을 많이 넣을수록 귀한 풍선이 나올 가능성이 높아져요. 가진 풍선을 누르면 내 공룡 꼬리에 달려요. 풍선은 3일 뒤 바람이 빠져 화석이 되고, 무지개똥 1개로 바람을 넣으면 3일 더 떠 있어요. 화석은 무지개똥 10개로 되살릴 수 있어요.</p>
     <p style="margin:0">달리기 인증: 목표 시간·고도를 먼저 저장하고, 달린 뒤 기록 캡처를 올려요. 시간·고도 중 <b>낮은 쪽</b> 달성률로 50~100% 1개, 100~110% 2개, 110% 넘으면 3개. 하루 한 번.</p></div></details>
 </div></section>
 
@@ -786,7 +786,7 @@ function logoHi(id,lc2){const KEY=id+(lc2||'');if(LOGOHI[KEY])return LOGOHI[KEY]
     const T=tg.getImageData(0,0,tw,th),td=T.data;for(let q=3;q<td.length;q+=4)td[q]=td[q]>80?255:0;tg.putImageData(T,0,0);
     return LOGOHI[KEY]=t.toDataURL()}catch(e){return ''}}
 // 풍선은 3일 뒤 바람이 빠져 화석이 돼요. 바람 넣기(무지개똥 1개)·같은 풍선 다시 뽑기 = 3일 연장
-const BLIFE=3*864e5,BBASE=Date.parse('2026-12-08T15:00:00+09:00')+BLIFE;   // 시간 기록이 없던 풍선은 12/11 15시까지
+const BREV=10,BLIFE=3*864e5,BBASE=Date.parse('2026-12-08T15:00:00+09:00')+BLIFE;   // 시간 기록이 없던 풍선은 12/11 15시까지
 const balExp=(e,id)=>(e.exp&&e.exp[id])||BBASE,balAlive=(e,id)=>balExp(e,id)>Date.now();
 const balLeft=(e,id)=>{const ms=balExp(e,id)-Date.now();if(ms<=0)return '화석';const h=ms/36e5;return h<24?`${Math.max(1,Math.ceil(h))}시간 남음`:`${Math.floor(h/24)}일 ${Math.floor(h%24)}시간 남음`};
 let FOSPX='';
@@ -1141,11 +1141,11 @@ function renderGacha(e){const n=Math.max(1,Math.min(GMAX,gN)),can=e.rb>=n&&canWr
     <div class="gsel"><button id="gMi" aria-label="하나 덜 넣기" ${n<=1||gSpin?'disabled':''}>−</button><span class="n">${itemImg('rpoo',26)}${n}</span><button id="gPl" aria-label="하나 더 넣기" ${n>=GMAX||gSpin?'disabled':''}>+</button></div>
     <div class="gmeter" aria-label="무지개똥 ${n}개: ${GTXT[n-1]}"><div class="bar">${GBAR.map((c,i)=>`<i style="${i<n?`background:${c}`:''}"></i>`).join('')}</div><div class="lv">${GTXT[n-1]}</div><p>무지개똥을 더 넣을수록 더 귀한 풍선이 나와요.</p></div>
     <button class="gGo" id="gGo" ${can?'':'disabled'}>${gSpin?'돌아가는 중…':e.rb>=n?`무지개똥 ${n}개 넣고 돌리기`:`무지개똥이 ${n-e.rb}개 모자라요`}</button>${res}</div>
-    <h2>내 풍선 <span class="sm mut">${own}/${BR.length}${own?' · 누르면 꼬리에 달아요':''}</span></h2>${own?'<p class="gnote">풍선은 3일 뒤 바람이 빠져 화석이 돼요. 무지개똥 1개로 바람을 넣으면 3일 더 가요.</p>':''}
+    <h2>내 풍선 <span class="sm mut">${own}/${BR.length}${own?' · 누르면 꼬리에 달아요':''}</span></h2>${own?'<p class="gnote">풍선은 3일 뒤 바람이 빠져 화석이 돼요. 무지개똥 1개로 바람을 넣으면 3일 더 가요. 화석은 무지개똥 10개로 되살릴 수 있어요.</p>':''}
     <div class="gcol">${own?TIERS.filter(t=>BR.some(b=>b[1]===t&&vb[b[0]])).map(t=>`<div class="row"><b class="t${t}">${t}</b><div class="chips">${BR.filter(b=>b[1]===t&&vb[b[0]]).map(b=>{const c=vb[b[0]];
       const al=balAlive(e,b[0])||gPend===b[0],sv=al?balSVG(b[0],1):fosSVG(b[0]);
       return `<div class="chip2${e.on===b[0]?' on':''}${al?'':' fz'}"><button class="cb" data-on="${b[0]}" aria-pressed="${e.on===b[0]}" aria-label="${esc(b[2])}${al?'':' 화석'}"><span class="bb">${c>2?`<span class="bk bk2">${sv}</span>`:''}${c>1?`<span class="bk bk1">${sv}</span>`:''}${sv}</span>${esc(b[2])}<small class="lf${al?'':' fz'}">${balLeft(e,b[0])}</small></button>${c>1?`<i>×${c}</i>`:''}
-        <button class="inf${gInf===b[0]?' sure':''}" data-inf="${b[0]}" ${e.rb>=1&&canWrite&&!gSpin?'':'disabled'}>${gInf===b[0]?'한 번 더 누르면 +3일':`${itemImg('rpoo',12)}1 바람 넣기`}</button></div>`}).join('')}</div></div>`).join(''):'<p class="sm mut">아직 풍선이 없어요. 가챠를 돌려 보세요!</p>'}</div>`;
+        <button class="inf${gInf===b[0]?' sure':''}" data-inf="${b[0]}" ${e.rb>=(al?1:BREV)&&canWrite&&!gSpin?'':'disabled'}>${gInf===b[0]?(al?'한 번 더 누르면 +3일':'한 번 더 누르면 되살려요'):al?`${itemImg('rpoo',12)}1 바람 넣기`:`${itemImg('rpoo',12)}${BREV} 되살리기`}</button></div>`}).join('')}</div></div>`).join(''):'<p class="sm mut">아직 풍선이 없어요. 가챠를 돌려 보세요!</p>'}</div>`;
   $('#gMi').onclick=()=>{gN=Math.max(1,n-1);gRes=null;renderShop()};
   $('#gPl').onclick=()=>{gN=Math.min(GMAX,n+1);gRes=null;renderShop()};
   $('#gGo').onclick=async()=>{const cur=poopOf(docs[uid]);if(gSpin||cur.rb<n||!canWrite)return;
@@ -1153,11 +1153,11 @@ function renderGacha(e){const n=Math.max(1,Math.min(GMAX,gN)),can=e.rb>=n&&canWr
     const t0=Date.now();
     const ok=await shopSave({gs:cur.gs+n,bal:{...cur.bal,[id]:(cur.bal[id]||0)+1},exp:{...cur.exp,[id]:Math.max(Date.now(),cur.bal[id]?balExp(cur,id):0)+BLIFE},...(cur.on?{}:{on:id})},'');
     setTimeout(()=>{gSpin=false;gPend=null;gRes=ok?{id,n,fx:1}:null;if(!ok)shopMsg='저장하지 못했어요. 무지개똥은 그대로예요.';renderShop()},Math.max(0,2200-(Date.now()-t0)))};
-  $('#shelf').querySelectorAll('[data-inf]').forEach(b=>b.onclick=()=>{const id=b.dataset.inf,cur=poopOf(docs[uid]);if(!cur.bal[id]||!canWrite||cur.rb<1)return;
-    if(gInf!==id){gInf=id;return renderShop()}gInf=null;const was=balAlive(cur,id);
-    shopSave({inf:cur.inf+1,exp:{...cur.exp,[id]:Math.max(Date.now(),balExp(cur,id))+BLIFE},...(!was&&!cur.on?{on:id}:{})},was?`${BRAND[id].n}에 바람을 넣었어요! 3일 더 떠 있어요.`:`화석이 된 ${BRAND[id].n} 풍선이 다시 부풀었어요!`)});
+  $('#shelf').querySelectorAll('[data-inf]').forEach(b=>b.onclick=()=>{const id=b.dataset.inf,cur=poopOf(docs[uid]),was=balAlive(cur,id),cost=was?1:BREV;if(!cur.bal[id]||!canWrite||cur.rb<cost)return;
+    if(gInf!==id){gInf=id;return renderShop()}gInf=null;
+    shopSave({inf:cur.inf+cost,exp:{...cur.exp,[id]:Math.max(Date.now(),balExp(cur,id))+BLIFE},...(!was&&!cur.on?{on:id}:{})},was?`${BRAND[id].n}에 바람을 넣었어요! 3일 더 떠 있어요.`:`화석이 된 ${BRAND[id].n} 풍선을 되살렸어요! 3일 동안 떠 있어요.`)});
   $('#shelf').querySelectorAll('[data-on]').forEach(b=>b.onclick=()=>{const id=b.dataset.on,cur=poopOf(docs[uid]);if(!cur.bal[id]||!canWrite)return;gInf=null;
-    if(!balAlive(cur,id)){shopMsg='화석이 된 풍선은 바람을 넣어야 꼬리에 달 수 있어요.';return renderShop()}
+    if(!balAlive(cur,id)){shopMsg='화석이 된 풍선은 되살려야 꼬리에 달 수 있어요.';return renderShop()}
     const off=cur.on===id&&b.classList.contains('cb');shopSave({on:off?null:id},off?'풍선을 뗐어요.':`${josa(BRAND[id].n,'을','를')} 꼬리에 달았어요!`)})}
 /* ---------- 달리기 인증 ---------- */
 let runSt={};
