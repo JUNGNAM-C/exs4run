@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>보강기 파크</title>
 <meta http-equiv="Cache-Control" content="no-cache">
-<script>window.BUILD='20261208092503';
+<script>window.BUILD='20261208094920';
 (function(){var P=location.pathname;
 function chk(){fetch(P+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/window[.]BUILD='([0-9]+)'/);if(!m||m[1]===window.BUILD)return;
@@ -134,7 +134,7 @@ input[type=date]{flex:1;width:auto}
 .go:active{transform:translateY(4px);box-shadow:0 1px 0 var(--k)}
 .go.alt{background:var(--pan2);color:var(--ink)}.go:disabled{opacity:.45}
 .go.win{background:var(--yel)}
-nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--k);display:grid;grid-template-columns:repeat(3,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom));gap:6px;z-index:10}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--k);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom));gap:6px;z-index:10}
 nav.tabs button{background:var(--pan);border:3px solid #000;min-height:52px;font-size:14px;color:var(--mut)}
 nav.tabs button.on{background:var(--yel);color:var(--k)}
 section.v{display:none}section.v.on{display:block}
@@ -204,6 +204,40 @@ button{touch-action:manipulation}
 .wo-hl.l{left:15%;color:#9fe6ff}.wo-hl.r{left:51%;color:#ffc79a}
 #wo .wo-egg .wo-cd{font-size:34cqh;top:45%}
 html.wo-open,html.wo-open body{overflow:hidden;height:100%;overscroll-behavior:none}
+/* 마트 */
+nav.tabs button{font-size:13.5px;padding:0 2px}
+.wallet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.wallet div{background:var(--pan);border:4px solid var(--k);box-shadow:0 4px 0 var(--k);padding:8px;font-size:11px;color:var(--mut);text-align:center}
+.wallet b{display:flex;align-items:center;justify-content:center;gap:4px;font-size:24px;line-height:1.2;color:var(--yel);font-weight:400;text-shadow:2px 2px 0 var(--k)}
+.xchg{display:flex;gap:8px;align-items:center;background:var(--pan2);border:3px solid var(--k);padding:8px 10px;margin:0 0 6px;font-size:13px}
+.xchg span{flex:1}.xchg button{flex:none;background:var(--grn);color:var(--k);border:3px solid var(--k);box-shadow:0 3px 0 var(--k);min-height:44px;padding:0 12px;font-size:13.5px}
+.xchg button:disabled{background:var(--pan);color:var(--mut)}
+.shopmsg{min-height:1.5em;font-size:13px;color:var(--grn);margin:4px 0 8px}
+.shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:6px 0 10px}
+.ware{background:var(--pan);border:4px solid var(--k);box-shadow:0 4px 0 var(--k);padding:10px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
+.ware .pic{height:80px;padding-bottom:4px;display:flex;align-items:flex-end;justify-content:center;gap:2px}
+.ware .nm2{font-size:15px;color:var(--ink)}.ware .pr{display:flex;align-items:center;gap:3px;font-size:13px;color:var(--yel)}
+.ware .own{font-size:11px;color:var(--mut)}
+.ware button{width:100%;margin-top:4px;background:var(--org);color:var(--k);border:3px solid var(--k);box-shadow:0 3px 0 var(--k);min-height:44px;font-size:14px}
+.ware button.sure{background:var(--yel)}.ware button:disabled{background:var(--pan2);color:var(--mut);box-shadow:none}
+.ware .pic{width:100%;border-bottom:3px solid var(--k);margin-bottom:2px}
+.ware.g-land .pic{background:linear-gradient(transparent 82%,#2f7a45 82%)}.ware.g-sea .pic{background:linear-gradient(#3aa0d833,#1f6fb0)}.ware.g-sky .pic{background:linear-gradient(#3657b8,#6f9be6)}
+/* 무지개똥 탑 · 공룡 둘레 물건 */
+.pile{display:flex;flex-direction:column-reverse;align-items:center;line-height:0;pointer-events:none}
+.pile img{margin-top:-6px}.pile img:first-child{margin-top:0}
+.pile i{font-style:normal;font-size:10px;line-height:1.1;color:#fff;background:var(--k);padding:0 3px;margin-bottom:1px}
+.dz{position:relative;display:block;isolation:isolate}
+.xchg img,.pr img,.di-eco img,.wallet img{display:inline-block}.xchg span img{vertical-align:middle;display:inline-block}
+.dz .dk{position:absolute;bottom:0;line-height:0;z-index:-1}
+.dz .dk.d0{left:-38%}.dz .dk.d1{right:-38%}.dz .dk.d2{left:-14%;bottom:18%;z-index:-2}
+.pet .art{position:relative}.pet .art.hp{margin-top:84px!important}.pet .art .pile img{margin-top:-9px}
+.pet .art .dk{position:absolute;bottom:8%;line-height:0}.pet .art .dk.d0{left:0}.pet .art .dk.d1{right:0}.pet .art .dk.d2{left:13%;bottom:22%}
+.garden{border:4px solid var(--k);box-shadow:0 4px 0 var(--k);margin:10px 0;padding:10px 6px 6px;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:2px 6px;position:relative}
+.garden.g-land{background:linear-gradient(#6f9be6 0 30%,#3e8f55 30% 36%,#2f7a45 36%)}.garden.g-sea{background:linear-gradient(#3aa0d8,#164f86)}.garden.g-sky{background:linear-gradient(#3657b8,#6f9be6)}
+.garden .gt{width:100%;font-size:11px;color:#fff;text-shadow:1px 1px 0 var(--k)}
+.di-eco{display:flex;gap:12px;align-items:center;font-size:13px;margin:-4px 0 10px;flex-wrap:wrap}.di-eco b{color:var(--yel);font-weight:400}
+.di-eco span{display:inline-flex;align-items:center;gap:3px}
+.di-items{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 10px;background:var(--k);padding:6px}
 /* 공룡 마을: 하늘 · 육지 · 바다 */
 .town{border:4px solid var(--k);box-shadow:0 4px 0 var(--k);position:relative;overflow:hidden;margin:0 -4px}
 .zone{position:relative;padding:50px 6px 14px;min-height:190px;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;align-items:flex-end;gap:14px 6px}
@@ -304,8 +338,21 @@ button.mon{background:none;border:0;cursor:pointer;color:inherit;font:inherit}
   <div class="scroll"><table class="grid7" id="grid7"></table></div>
 </div></section>
 
+<section class="v" id="v-shop"><div class="wrap">
+  <h1>공룡 마트</h1>
+  <div class="wallet" id="wallet"></div>
+  <div id="shopNote"></div>
+  <div class="shelf" id="shelf"></div>
+  <details class="sw"><summary>똥은 어떻게 모아요?</summary><div class="card sm">
+    <p style="margin:0 0 6px">미션에 성공한 날마다 공룡이 밥을 먹고 <b>똥 1개</b>를 눠요.</p>
+    <p style="margin:0 0 6px">연속으로 성공하면 <b>무지개똥</b>이 나와요. 2일째 1개, 3일째 2개, 4일째 4개, 5일째부터는 매일 8개.</p>
+    <p style="margin:0 0 6px">하루라도 쉬면 연속이 끊겨 처음부터 다시 쌓여요.</p>
+    <p style="margin:0">똥 5개는 무지개똥 1개로 바꿀 수 있어요. 물건은 종류마다 3개까지 살 수 있어요.</p></div></details>
+</div></section>
+
 <section class="v" id="v-me"><div class="wrap">
   <div class="pet" id="pet"></div>
+  <div class="garden" id="garden" hidden></div>
   <div class="stats" id="meStats"></div>
   <h2>성장 단계</h2>
   <p class="sm mut" style="margin-top:-4px">미션 성공 1번 = 밥 1그릇, 일부 완료는 반 그릇. 밥을 먹을수록 알이 공룡으로 자랍니다. 며칠 굶으면 시무룩해지고, 오래 굶으면 잠들어요. 다시 미션을 하면 깨어납니다.</p>
@@ -332,7 +379,7 @@ button.mon{background:none;border:0;cursor:pointer;color:inherit;font:inherit}
   <p class="sm mut" style="margin-top:24px"><span id="who"></span> <button class="link" id="logoutBtn" hidden>로그아웃</button></p>
 </div></section>
 
-<nav class="tabs" aria-label="메뉴"><button data-v="mission">오늘 미션</button><button data-v="board">게시판</button><button data-v="me">내 정보</button></nav>
+<nav class="tabs" aria-label="메뉴"><button data-v="mission">오늘 미션</button><button data-v="board">게시판</button><button data-v="shop">마트</button><button data-v="me">내 정보</button></nav>
 
 <div class="modal" id="wo" role="dialog" aria-modal="true" aria-labelledby="woT"><div class="sheet" id="woBody"></div></div>
 <div class="modal" id="dinfo" role="dialog" aria-modal="true" aria-labelledby="diT"><div class="sheet" id="dinfoBody"></div></div>
@@ -603,6 +650,67 @@ function petState(days){
   const mood=!keys.length?'ok':isOk(te)?'happy':te||gap===1?'ok':gap<=3?'sad':'sleep';
   return{pts,succ,stage,food,mood,gap,next:TH[stage+1]};
 }
+/* ---------- 똥 · 무지개똥 · 마트 ---------- */
+const SHOP={land:[['flower','꽃',1],['bush','낮은 나무',2],['mush','버섯',4],['rock','바위',8],['palm','야자수',16],['hut','오두막',32]],
+  sea:[['coral','산호초',1],['weed','해조류',2],['shell','조개',4],['sstar','불가사리',8],['chest','보물상자',16],['ship','난파선',32]],
+  sky:[['cloud','구름',1],['tall','높은 나무',2],['rbow','무지개',4],['balloon','열기구',8],['twinkle','별',16],['sun','해님',32]]};
+const ITEM={};Object.entries(SHOP).forEach(([z,L])=>L.forEach(([id,n,p])=>ITEM[id]={id,n,p,z}));
+const MAXEA=3,EXR=5,RBCAP=8;
+const zoneOfIdx=i=>{const g=GROUP(i);return g==='하늘'?'sky':g==='바다'?'sea':'land'};
+const rbFor=run=>run>=2?Math.min(RBCAP,2**(run-2)):0;
+// 미션 성공한 날마다 똥 1, 연속 2일째부터 무지개똥 1·2·4·8(상한). 남은 개수 = 번 것 - 교환·구매
+function poopOf(d){const days=(d&&d.days)||{},ks=Object.keys(days).filter(k=>isOk(days[k])).sort();
+  let poo=0,rb=0,run=0,prev=null;ks.forEach(k=>{run=prev&&dayDiff(k,prev)===1?run+1:1;prev=k;poo++;rb+=rbFor(run)});
+  const sh=d&&d.shop&&typeof d.shop==='object'?d.shop:{},items={},ex=Math.max(0,Math.floor(+sh.ex||0));
+  if(sh.items&&typeof sh.items==='object')for(const id in sh.items){const c=Math.min(MAXEA,Math.max(0,Math.floor(+sh.items[id]||0)));if(ITEM[id]&&c)items[id]=c}
+  let spent=0;for(const id in items)spent+=ITEM[id].p*items[id];
+  const today=fmt(new Date()),y=fmt(addD(new Date(),-1)),liveRun=prev===today||prev===y?run:0;
+  return {poo:Math.max(0,poo-ex*EXR),rb:Math.max(0,rb+ex-spent),items,ex,run:liveRun,doneToday:prev===today,todayRb:prev===today?rbFor(run):rbFor(prev===y?run+1:1)}}
+// 비싼 물건부터 n개 (같은 물건 여러 개 포함)
+const topItems=(items,n)=>Object.keys(items||{}).filter(id=>ITEM[id]).sort((a,b)=>ITEM[b].p-ITEM[a].p).flatMap(id=>Array(Math.min(MAXEA,items[id]|0)).fill(id)).slice(0,n);
+const K='#07091a',SW='stroke="#07091a" stroke-width="2.5" stroke-linejoin="round"';
+const starPts=(cx,cy,R,r)=>[...Array(10)].map((_,i)=>{const a=-Math.PI/2+i*Math.PI/5,q=i%2?r:R;return (cx+q*Math.cos(a)).toFixed(1)+','+(cy+q*Math.sin(a)).toFixed(1)}).join(' ');
+// 겹친 동그라미 덩어리(구름·덤불): 바깥 테두리만 남기기
+const blob=(cs,f)=>cs.map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${SW}/>`).join('')+cs.map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r-1.4}" fill="${f}"/>`).join('');
+const line2=(d,c,w)=>`<path d="${d}" fill="none" stroke="${K}" stroke-width="${w+3}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const ISVG={
+  flower:()=>line2('M24 46V24','#2f8a3e',3)+`<ellipse cx="16" cy="37" rx="6.5" ry="3.5" fill="#3ddc84" ${SW} transform="rotate(-25 16 37)"/><ellipse cx="32" cy="38" rx="6.5" ry="3.5" fill="#3ddc84" ${SW} transform="rotate(25 32 38)"/>`+[0,1,2,3,4].map(i=>{const a=-Math.PI/2+i*Math.PI*2/5;return `<circle cx="${(24+8*Math.cos(a)).toFixed(1)}" cy="${(17+8*Math.sin(a)).toFixed(1)}" r="6.5" fill="#ff7eb6" ${SW}/>`}).join('')+`<circle cx="24" cy="17" r="5" fill="#ffd23f" ${SW}/>`,
+  bush:()=>`<rect x="20.5" y="30" width="7" height="16" fill="#8a5a2b" ${SW}/>`+blob([[14,30,10],[34,30,10],[24,20,12]],'#3fa65a')+`<circle cx="19" cy="19" r="3" fill="#7fd68f"/>`,
+  mush:()=>`<rect x="17" y="27" width="14" height="18" rx="5" fill="#f3e6c8" ${SW}/><path d="M5 30Q5 9 24 9Q43 9 43 30z" fill="#e8433a" ${SW}/><circle cx="15" cy="21" r="3.5" fill="#fff"/><circle cx="28" cy="15" r="4" fill="#fff"/><circle cx="35" cy="24" r="3" fill="#fff"/>`,
+  rock:()=>`<polygon points="4,45 8,29 19,17 32,19 43,31 45,45" fill="#8b93a8" ${SW}/><polygon points="13,31 19,22 28,23 21,31" fill="#c3c9d8"/><path d="M28 36l6 -4" stroke="#5d647a" stroke-width="2.5"/>`,
+  palm:()=>line2('M21 46Q18 32 26 17','#a8743a',5)+[[16,13,-18],[36,13,18],[19,7,-52],[33,7,52],[26,5,-90]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="11" ry="4" fill="#2fa84f" ${SW} transform="rotate(${r} ${x} ${y})"/>`).join('')+`<circle cx="23" cy="17" r="3" fill="#6b3d1d" ${SW}/><circle cx="29" cy="17" r="3" fill="#6b3d1d" ${SW}/>`,
+  hut:()=>`<rect x="9" y="24" width="30" height="21" fill="#e9c98f" ${SW}/><polygon points="3,27 24,6 45,27" fill="#b5562e" ${SW}/><rect x="19" y="31" width="9" height="14" fill="#6b3d1d" ${SW}/><rect x="31" y="29" width="5" height="5" fill="#5ad1ff" ${SW}/>`,
+  coral:()=>line2('M24 46V30M24 34L13 22V12M24 30L35 18L38 9M30 23V13M13 26L7 19','#ff6f91',5)+`<circle cx="13" cy="11" r="2.5" fill="#ffd0dc"/><circle cx="38" cy="9" r="2.5" fill="#ffd0dc"/>`,
+  weed:()=>line2('M14 46Q8 36 14 28Q20 20 14 10','#2fbf6a',4)+line2('M25 46Q31 36 25 26Q19 16 25 5','#1f9d55',4)+line2('M35 46Q30 38 35 30Q40 22 36 15','#2fbf6a',4),
+  shell:()=>`<path d="M24 43L7 22Q9 7 24 7Q39 7 41 22z" fill="#ffb3c7" ${SW}/>`+[[12,14],[18,9],[24,8],[30,9],[36,14]].map(([x,y])=>`<path d="M24 41L${x} ${y}" stroke="#d9668a" stroke-width="2"/>`).join('')+`<rect x="19" y="40" width="10" height="6" fill="#ffb3c7" ${SW}/>`,
+  sstar:()=>`<polygon points="${starPts(24,26,20,8.5)}" fill="#ff8c42" ${SW}/><circle cx="24" cy="26" r="2.5" fill="#ffd0a8"/><circle cx="24" cy="15" r="1.8" fill="#ffd0a8"/><circle cx="33" cy="23" r="1.8" fill="#ffd0a8"/><circle cx="15" cy="23" r="1.8" fill="#ffd0a8"/>`,
+  chest:()=>`<circle cx="15" cy="11" r="4" fill="#ffd23f" ${SW}/><circle cx="31" cy="9" r="4" fill="#ffd23f" ${SW}/><rect x="6" y="22" width="36" height="21" fill="#9a5b2a" ${SW}/><path d="M6 22Q6 10 24 10Q42 10 42 22z" fill="#b8702f" ${SW}/><rect x="6" y="20" width="36" height="4" fill="#ffd23f" ${SW}/><rect x="20.5" y="20" width="7" height="9" fill="#ffd23f" ${SW}/>`,
+  ship:()=>`<g transform="rotate(-12 24 32)"><rect x="21" y="8" width="5" height="22" fill="#6b3d1d" ${SW}/><path d="M26 10L39 15L31 20L37 25L26 25z" fill="#e9e2cf" ${SW}/><path d="M3 29H45L38 42H10z" fill="#8a5a2b" ${SW}/><path d="M8 35H41" stroke="#5c3a19" stroke-width="2"/></g><circle cx="41" cy="9" r="2.5" fill="none" stroke="#e9f7ff" stroke-width="1.6"/><circle cx="45" cy="16" r="1.6" fill="none" stroke="#e9f7ff" stroke-width="1.4"/>`,
+  cloud:()=>blob([[14,30,9],[26,25,12],[36,31,8]],'#ffffff')+`<rect x="12" y="31" width="25" height="7" fill="#fff"/><path d="M8 38H40" stroke="${K}" stroke-width="2.5"/><path d="M14 38H34" stroke="#fff" stroke-width="1"/>`,
+  tall:()=>`<rect x="20.5" y="28" width="7" height="18" fill="#8a5a2b" ${SW}/><ellipse cx="24" cy="18" rx="12" ry="17" fill="#2a8f4a" ${SW}/><ellipse cx="20" cy="13" rx="4" ry="7" fill="#57c27a"/>`,
+  rbow:()=>`<path d="M5 42A19 19 0 0 1 43 42" fill="none" stroke="${K}" stroke-width="18"/>`+[['#ff5d5d',17.5],['#ffd23f',13.8],['#3ddc84',10.1],['#5ad1ff',6.4]].map(([c,r])=>`<path d="M${24-r} 42A${r} ${r} 0 0 1 ${24+r} 42" fill="none" stroke="${c}" stroke-width="3.7"/>`).join('')+blob([[7,42,5],[41,42,5]],'#fff'),
+  balloon:()=>`<path d="M17 33L20 39M31 33L28 39" stroke="${K}" stroke-width="2"/><path d="M24 3C38 3 43 15 38 24L29 33H19L10 24C5 15 10 3 24 3z" fill="#ff5d5d" ${SW}/><path d="M24 3C30 3 31 18 28.5 33H19.5C17 18 18 3 24 3z" fill="#ffd23f" ${SW}/><rect x="18" y="38" width="12" height="8" fill="#a8743a" ${SW}/>`,
+  twinkle:()=>`<polygon points="${starPts(24,26,21,9)}" fill="#ffd23f" ${SW}/><path d="M40 6v8M36 10h8" stroke="#fff" stroke-width="2.5"/><circle cx="20" cy="25" r="1.8" fill="${K}"/><circle cx="28" cy="25" r="1.8" fill="${K}"/>`,
+  sun:()=>[...Array(8)].map((_,i)=>{const a=i*Math.PI/4,c=Math.cos(a),s=Math.sin(a);return line2(`M${(24+16*c).toFixed(1)} ${(24+16*s).toFixed(1)}L${(24+21*c).toFixed(1)} ${(24+21*s).toFixed(1)}`,'#ffb020',3)}).join('')+`<circle cx="24" cy="24" r="12" fill="#ffd23f" ${SW}/><circle cx="20" cy="22" r="1.8" fill="${K}"/><circle cx="28" cy="22" r="1.8" fill="${K}"/><path d="M20 28q4 3 8 0" stroke="${K}" stroke-width="2" fill="none"/>`,
+  poo:()=>`<ellipse cx="24" cy="39" rx="17" ry="7" fill="#8a5a2b" ${SW}/><ellipse cx="24" cy="30" rx="13" ry="6" fill="#9b6634" ${SW}/><ellipse cx="24" cy="22" rx="9" ry="5" fill="#8a5a2b" ${SW}/><path d="M22 17Q24 9 30 11Q26 13 27 17z" fill="#9b6634" ${SW}/><circle cx="20" cy="30" r="1.8" fill="${K}"/><circle cx="28" cy="30" r="1.8" fill="${K}"/>`,
+  rpoo:()=>`<ellipse cx="24" cy="39" rx="17" ry="7" fill="#9b7bff" ${SW}/><ellipse cx="24" cy="30" rx="13" ry="6" fill="#5ad1ff" ${SW}/><ellipse cx="24" cy="22" rx="9" ry="5" fill="#3ddc84" ${SW}/><path d="M22 17Q24 9 30 11Q26 13 27 17z" fill="#ffd23f" ${SW}/><circle cx="20" cy="30" r="1.8" fill="${K}"/><circle cx="28" cy="30" r="1.8" fill="${K}"/><path d="M40 8v6M37 11h6" stroke="#ff5d5d" stroke-width="2.4"/>`
+};
+// 공룡처럼 작은 격자로 줄여 픽셀 그림으로 (한 번 만든 그림은 기억)
+function pxi(key,svg,R){const raw='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="96" height="96">${svg}</svg>`);
+  if(!PIX[key]&&!PIXING[key]){PIXING[key]=1;const im=new Image();
+    im.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=R;const g=c.getContext('2d');g.drawImage(im,0,0,R,R);const d=g.getImageData(0,0,R,R),a=d.data;for(let i=3;i<a.length;i+=4)a[i]=a[i]>110?255:0;g.putImageData(d,0,0);PIX[key]=c.toDataURL()}catch(e){PIX[key]=raw}
+      clearTimeout(pixT);pixT=setTimeout(renderAll,40)};
+    im.onerror=()=>{PIX[key]=raw};im.src=raw}
+  return PIX[key]||raw}
+const itemImg=(id,px,cls)=>ISVG[id]?`<img class="px it-i${cls?' '+cls:''}" src="${pxi('i-'+id,ISVG[id](),id==='poo'||id==='rpoo'?18:28)}" width="${px}" height="${px}" alt="">`:'';
+// 공룡 그림 안에서 머리 꼭대기 위치(%): 단계별 크기와 종류(목 긴 공룡, 바다·하늘)에 맞춤
+function headPos(idx,stage){const k=KIND[idx]||'t',L=k==='l',fly='eimowxyq'.includes(k),sc=[0,0,0,.6,.8,1.1][stage]||0;
+  const top=stage<=2?[52,52,58][stage]||52:106+((L?14:fly?32:34)-106)*sc,x=stage<=2||fly?60:60+((L?88:80)-60)*sc;
+  return {b:Math.min(94,(120-top)/1.2-3),l:x/1.2}}
+// 머리 위 무지개똥 탑: 5개까지 쌓고 넘치면 숫자 (idx·stage를 주면 그 공룡 머리 위에 올림)
+const pile=(rb,px,idx,stage)=>rb>0?`<span class="pile"${idx==null?'':` style="position:absolute;left:${headPos(idx,stage).l.toFixed(0)}%;bottom:${headPos(idx,stage).b.toFixed(0)}%;transform:translateX(-50%);z-index:3"`} aria-label="무지개똥 ${rb}개">${Array(Math.min(5,rb)).fill(itemImg('rpoo',px||14)).join('')}${rb>5?`<i>×${rb}</i>`:''}</span>`:'';
+// 공룡 둘레 물건 (최대 n개)
+const deco3=(items,px,n)=>topItems(items,n||3).map((id,i)=>`<span class="dk d${i}">${itemImg(id,px)}</span>`).join('');
 const nameTag=(d,px)=>`<span class="nm">${dino(dIdx(d),petState(d.days).stage,petState(d.days).mood,px||26)}<span>${esc(d.nick||'공룡')}</span></span>`;
 
 let db=null,uid=null,canWrite=true,isOwner=false,docs={},start='2026-12-07',loaded=false,claiming=false;
@@ -635,7 +743,7 @@ function petSay(p,short){
 }
 
 /* ---------- nav ---------- */
-function show(v){if(!['mission','board','me'].includes(v))v='mission';document.querySelectorAll('section.v').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(v==='board')renderBoard();if(v==='me')renderMe()}
+function show(v){if(!['mission','board','shop','me'].includes(v))v='mission';document.querySelectorAll('section.v').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(v==='board')renderBoard();if(v==='shop')renderShop();if(v==='me')renderMe()}
 const go=v=>{try{location.hash=v}catch(e){}show(v);scrollTo(0,0)};
 document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.v));
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
@@ -793,11 +901,38 @@ function lvChosen(){try{if(JSON.parse(localStorage.getItem('dg')||'{}').set)retu
 function setLevel(l){me.level=l;st.lv=0;try{localStorage.setItem('dg',JSON.stringify({level:l,set:1}))}catch(e){}
   if(db&&uid&&canWrite)db.doc('logs/'+uid).update({level:l,lvSet:true}).catch(()=>{});renderMission()}
 /* ---------- 내 정보 ---------- */
+/* ---------- 마트 ---------- */
+let buyArm=null,buyT=0,shopMsg='';
+const josa=(w,a,b)=>{const c=w.charCodeAt(w.length-1)-0xAC00;return w+(c>=0&&c<11172&&c%28?a:b)};
+const ZN={land:'육지',sea:'바다',sky:'하늘'};
+function renderShop(){const d=uid&&docs[uid];
+  if(!db||!d){$('#wallet').innerHTML='';$('#shelf').innerHTML='';$('#shopNote').innerHTML='<div class="card sm">로그인하면 똥을 모아 물건을 살 수 있어요.</div>';return}
+  const e=poopOf(d),z=zoneOfIdx(me.dino);
+  $('#wallet').innerHTML=`<div>무지개똥<b>${itemImg('rpoo',24)}${e.rb}</b></div><div>똥<b>${itemImg('poo',24)}${e.poo}</b></div><div>연속 성공<b>${e.run}일</b></div>`;
+  const tip=e.doneToday?`오늘 받은 것: 똥 1개${e.todayRb?` · 무지개똥 ${e.todayRb}개`:''}. 내일도 성공하면 무지개똥 ${rbFor(e.run+1)}개!`:`오늘 미션에 성공하면 똥 1개${e.todayRb?` + 무지개똥 ${e.todayRb}개`:''}를 받아요.`;
+  $('#shopNote').innerHTML=`<p class="sm" style="margin:0 0 8px;color:var(--sky)">${tip}</p>
+    <div class="xchg"><span>${itemImg('poo',18)} 똥 ${EXR}개 → ${itemImg('rpoo',18)} 무지개똥 1개</span><button id="xBtn" ${e.poo>=EXR&&canWrite?'':'disabled'}>바꾸기</button></div>
+    <p class="shopmsg" id="shopMsg" role="status">${esc(shopMsg)}</p>
+    <h2 style="margin-top:4px">${ZN[z]} 물건 <span class="sm mut">내 공룡이 사는 곳</span></h2>`;
+  $('#shelf').innerHTML=SHOP[z].map(([id,n,p])=>{const own=e.items[id]||0,full=own>=MAXEA,can=e.rb>=p&&!full&&canWrite;
+    return `<div class="ware g-${z}"><div class="pic">${itemImg(id,64)}</div><div class="nm2">${n}</div><div class="pr">${itemImg('rpoo',16)}${p}</div><div class="own">${own?`가진 것 ${own}/${MAXEA}`:'아직 없어요'}</div>
+      <button data-b="${id}" class="${buyArm===id&&can?'sure':''}" ${can?'':'disabled'}>${full?'다 샀어요':!can?`${p-e.rb}개 더 필요`:buyArm===id?'정말 살까요?':'사기'}</button></div>`}).join('');
+  $('#xBtn').onclick=()=>{if(poopOf(docs[uid]).poo<EXR)return;shopWrite(e.items,e.ex+1,'똥 5개를 무지개똥 1개로 바꿨어요!')};
+  $('#shelf').querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{const id=b.dataset.b,cur=poopOf(docs[uid]);
+    if(cur.rb<ITEM[id].p||(cur.items[id]||0)>=MAXEA)return;
+    if(buyArm!==id){buyArm=id;clearTimeout(buyT);buyT=setTimeout(()=>{buyArm=null;renderShop()},4000);renderShop();return}
+    buyArm=null;shopWrite({...cur.items,[id]:(cur.items[id]||0)+1},cur.ex,`${josa(ITEM[id].n,'을','를')} 샀어요! 내 공룡 둘레와 게시판 마을에 나타나요.`)})}
+async function shopWrite(items,ex,msg){const shop={items,ex},prev=docs[uid].shop;docs[uid]={...docs[uid],shop};shopMsg=msg;renderAll();
+  try{await db.doc('logs/'+uid).update({shop})}catch(e){docs[uid]={...docs[uid],shop:prev};shopMsg='저장하지 못했어요. 다시 해 주세요.';renderAll()}
+  clearTimeout(buyT);buyT=setTimeout(()=>{shopMsg='';if($('#shopMsg'))$('#shopMsg').textContent=''},5000)}
 function renderMe(){
   const p=petState(myDays()),hearts=n=>'♥'.repeat(n)+`<i>${'♥'.repeat(4-n)}</i>`;
   const moodTxt={happy:'신나요',ok:'괜찮아요',sad:'시무룩',sleep:'쿨쿨 잠듦'}[p.mood];
+  const eco=uid&&docs[uid]?poopOf(docs[uid]):{rb:0,poo:0,items:{}},gAll=topItems(eco.items,99),gz=zoneOfIdx(me.dino);
+  $('#garden').hidden=!gAll.length;$('#garden').className='garden g-'+gz;
+  $('#garden').innerHTML=`<div class="gt">내 ${ZN[gz]} 정원 · 물건 ${gAll.length}개 · 무지개똥 ${eco.rb} · 똥 ${eco.poo}</div>`+gAll.map(id=>itemImg(id,44)).join('');
   $('#pet').innerHTML=`<div class="stage">${STAGE[p.stage]}</div><h1>${esc(me.nick||'손님')}</h1>
-    <button class="art" id="petArt" aria-label="쓰다듬기">${dino(me.dino,p.stage,p.mood,240)}</button>
+    <button class="art${eco.rb>0?' hp':''}" id="petArt" aria-label="쓰다듬기">${deco3(eco.items,58)}${dino(me.dino,p.stage,p.mood,240)}${pile(eco.rb,22,me.dino,p.stage)}</button>
     <div class="say">${petSay(p)}</div>
     <div class="meters"><div>배부름<b>${hearts(p.food)}</b></div><div>기분<b style="letter-spacing:0;font-size:18px;color:var(--ink)">${moodTxt}</b></div></div>
     <div class="grow">${p.next?`다음 단계 <b style="color:var(--ink)">${STAGE[p.stage+1]}</b>까지 밥 ${Math.ceil((p.next-p.pts)*2)/2}그릇`:'다 자랐어요! 이제 어른 공룡으로 계속 함께 달려요.'}<div class="gb"><b style="width:${p.next?Math.min(100,(p.pts-TH[p.stage])/(p.next-TH[p.stage])*100):100}%"></b></div></div>
@@ -822,13 +957,13 @@ $('#startSave').onclick=async()=>{const v=$('#startIn').value;if(!v||!db)return;
 
 /* ---------- board ---------- */
 function renderTown(){
-  const ps=Object.entries(docs).filter(([u,d])=>d.nick).map(([u,d])=>({u,d,p:petState(d.days)})).sort((a,b)=>b.p.pts-a.p.pts||String(a.d.nick).localeCompare(String(b.d.nick)));
+  const ps=Object.entries(docs).filter(([u,d])=>d.nick).map(([u,d])=>({u,d,p:petState(d.days),e:poopOf(d)})).sort((a,b)=>b.p.pts-a.p.pts||String(a.d.nick).localeCompare(String(b.d.nick)));
   const SZ=[52,52,60,64,84,104],cnt=STAGE.map((_,i)=>ps.filter(x=>x.p.stage===i).length);
   const zoneOf=x=>{const g=GROUP(dIdx(x.d));return g==='하늘'?'sky':g==='바다'?'sea':'land'};
   const hsh=t=>{let h=0;for(const ch of String(t))h=(h*31+ch.charCodeAt(0))>>>0;return h};
   const mon=x=>{const off=zoneOf(x)==='sky'?(hsh(x.u)%5)*8-12:zoneOf(x)==='sea'?(hsh(x.u)%3)*6:0;
     const mm=lastMemo(x.d.days);
-    return `<button class="mon${x.u===uid?' me':''}" data-u="${esc(x.u)}" style="margin-top:${off}px" aria-label="${esc(x.d.nick)} 정보 보기">${mm?`<span class="say">${esc(mm.memo.length>40?mm.memo.slice(0,40)+'…':mm.memo)}</span>`:''}${dino(dIdx(x.d),x.p.stage,x.p.mood,SZ[x.p.stage])}<div class="lbl"><b>${STAGE[x.p.stage]}${x.p.mood==='sleep'?' · 쿨쿨':''}</b>${esc(x.d.nick)}</div></button>`};
+    return `<button class="mon${x.u===uid?' me':''}" data-u="${esc(x.u)}" style="margin-top:${off}px" aria-label="${esc(x.d.nick)} 정보 보기">${mm?`<span class="say">${esc(mm.memo.length>40?mm.memo.slice(0,40)+'…':mm.memo)}</span>`:''}<span class="dz">${deco3(x.e.items,Math.max(24,Math.round(SZ[x.p.stage]*.46)))}${dino(dIdx(x.d),x.p.stage,x.p.mood,SZ[x.p.stage])}${pile(x.e.rb,15,dIdx(x.d),x.p.stage)}</span><div class="lbl"><b>${STAGE[x.p.stage]}${x.p.mood==='sleep'?' · 쿨쿨':''}</b>${esc(x.d.nick)}</div></button>`};
   const Z=[['sky','하늘'],['land','육지'],['sea','바다']];
   const deco={sky:'<div class="cloud" style="left:24px;top:62px;width:26px"></div><div class="cloud" style="left:58%;top:40px;width:34px"></div><div class="cloud" style="left:30%;top:150px;width:22px"></div>',
     land:'<div class="hill2" style="left:-10px"></div><div class="hill2" style="left:120px;transform:scaleX(1.4)"></div><div class="hill2" style="right:-20px"></div>',sea:''};
@@ -844,12 +979,12 @@ function renderTown(){
 let talkT=0;
 // 로그인 전 '내 공룡 고르기' 마을에 보일 성장 단계를 공룡 목록(roster)에 적어 두기 (바뀔 때만)
 function syncRoster(m){const p=petState(m.days),la=Object.keys(m.days||{}).filter(k=>m.days[k]&&typeof m.days[k]==='object').sort().pop()||'';
-  const v={stage:p.stage,mood:p.mood,la},key='rs_'+uid,s=JSON.stringify(v);try{if(localStorage.getItem(key)===s)return}catch(e){}
+  const e=poopOf(m),v={stage:p.stage,mood:p.mood,la,rb:e.rb,it:topItems(e.items,3)},key='rs_'+uid,s=JSON.stringify(v);try{if(localStorage.getItem(key)===s)return}catch(e){}
   db.doc('roster/'+uid).set(v,{merge:true}).then(()=>{try{localStorage.setItem(key,s)}catch(e){}}).catch(()=>{})}
 // 최근 14일 안에 남긴 마지막 메모
 function lastMemo(days){const lim=fmt(addD(new Date(),-14));return Object.entries(days||{}).filter(([k,e])=>e&&typeof e==='object'&&e.memo&&k>=lim).sort((a,b)=>a[0]<b[0]?1:-1).map(([k,e])=>({date:k,memo:String(e.memo)}))[0]||null}
 function streakOf(ds){let d=new Date();if(!isOk(ds[fmt(d)]))d=addD(d,-1);let n=0;while(isOk(ds[fmt(d)])){n++;d=addD(d,-1)}return n}
-function openDino(u){const d=docs[u];if(!d)return;const days=d.days||{},p=petState(days),lv=lvOk(d.level);
+function openDino(u){const d=docs[u];if(!d)return;const days=d.days||{},p=petState(days),lv=lvOk(d.level),eco=poopOf(d);
   const moodTxt={happy:'신나요',ok:'괜찮아요',sad:'시무룩',sleep:'쿨쿨 잠듦'}[p.mood];
   const recs=Object.entries(days).filter(([k,e])=>e&&typeof e==='object').sort((a,b)=>a[0]<b[0]?1:-1);
   const memos=recs.filter(([k,e])=>e.memo);
@@ -857,6 +992,8 @@ function openDino(u){const d=docs[u];if(!d)return;const days=d.days||{},p=petSta
   const dd=k=>{const x=parse(k);return `${x.getMonth()+1}/${x.getDate()} (${DOW[x.getDay()]})`};
   $('#dinfoBody').innerHTML=`<div class="di"><div class="di-top">${dino(dIdx(d),p.stage,p.mood,84)}<div><div class="sm">${GROUP(dIdx(d))} · ${STAGE[p.stage]} · ${moodTxt}</div><h2 id="diT">${esc(d.nick)}</h2><span class="chip c${lv}">${LV[lv]}</span></div><button class="di-x" id="diX" aria-label="닫기">✕</button></div>
     <div class="di-st"><div><b>${p.succ}</b><span>누적 성공</span></div><div><b>${streakOf(days)}일</b><span>연속 성공</span></div><div><b>${recs.length}</b><span>전체 기록</span></div></div>
+    <div class="di-eco"><span>${itemImg('rpoo',18)} 무지개똥 <b>${eco.rb}</b></span><span>${itemImg('poo',18)} 똥 <b>${eco.poo}</b></span><span>물건 <b>${topItems(eco.items,99).length}</b></span></div>
+    ${topItems(eco.items,99).length?`<div class="di-items">${topItems(eco.items,99).map(id=>itemImg(id,34)).join('')}</div>`:''}
     <div class="sm mut">이번 주</div><div class="di-wk">${wd.map((x,i)=>`<div>${DOW[(i+1)%7]}<br><span class="dot${isOk(days[x])?' s':days[x]?' p':''}"></span></div>`).join('')}</div>
     <div class="sm mut">${p.next?`다음 단계 ${STAGE[p.stage+1]}까지 밥 ${Math.ceil((p.next-p.pts)*2)/2}그릇`:'다 자란 어른 공룡이에요.'}</div>
     <h3>남긴 메모 ${memos.length}</h3>${memos.length?memos.map(([k,e])=>`<div class="di-memo"><small>${dd(k)}</small>${esc(e.memo)}</div>`).join(''):'<p class="sm mut">아직 남긴 메모가 없어요.</p>'}
@@ -875,7 +1012,7 @@ function renderBoard(){
   $('#grid7').innerHTML=`<thead><tr><th>공룡</th>${wd.map((x,i)=>`<th style="text-align:center">${DOW[(i+1)%7]}</th>`).join('')}<th style="text-align:center">성공</th></tr></thead><tbody>${people.length?people.map(p=>`<tr><td>${nameTag(p.d,28)}</td>${wd.map(x=>{const e=p.es.find(y=>y.date===x);return `<td><span class="dot${isOk(e)?' s':e?' p':''}"></span></td>`}).join('')}<td style="text-align:center"><b>${p.s}</b></td></tr>`).join(''):`<tr><td colspan="9" class="mut">아직 아무도 기록하지 않았어요. 첫 미션을 인증해 보세요.</td></tr>`}</tbody>`;
 }
 
-function renderAll(){renderMission();if($('#v-board').classList.contains('on'))renderBoard();if($('#v-me').classList.contains('on'))renderMe()}
+function renderAll(){renderMission();if($('#v-board').classList.contains('on'))renderBoard();if($('#v-me').classList.contains('on'))renderMe();if($('#v-shop').classList.contains('on'))renderShop()}
 
 /* ---------- 공룡 이름 배정: 한 번 정해지면 고정 ---------- */
 async function claimDino(){
@@ -925,7 +1062,7 @@ async function gOld(){gm('불러오는 중…');let r;try{r=await FB.roster()}ca
     if(typeof x.la==='string'&&x.la){const g=dayDiff(td,x.la);mood=g<=0?(x.mood==='happy'?'happy':'ok'):g===1?'ok':g<=3?'sad':'sleep'}
     const G=GROUP(dIdx(x));return {sid,x,s,mood,z:G==='하늘'?'sky':G==='바다'?'sea':'land'}})
     .sort((a,b)=>b.s-a.s||a.x.nick.localeCompare(b.x.nick,'ko'));
-  const mon=o=>`<button class="mon" data-s="${esc(o.sid)}" aria-label="${esc(o.x.nick)}">${dino(dIdx(o.x),o.s,o.mood,SZ[o.s])}<div class="lbl"><b>${STAGE[o.s]}${o.mood==='sleep'?' · 쿨쿨':''}</b>${esc(o.x.nick)}</div></button>`;
+  const mon=o=>`<button class="mon" data-s="${esc(o.sid)}" aria-label="${esc(o.x.nick)}"><span class="dz">${(Array.isArray(o.x.it)?o.x.it:[]).filter(id=>ITEM[id]).slice(0,3).map((id,i)=>`<span class="dk d${i}">${itemImg(id,Math.max(22,Math.round(SZ[o.s]*.46)))}</span>`).join('')}${dino(dIdx(o.x),o.s,o.mood,SZ[o.s])}${pile(Math.max(0,Math.min(9999,o.x.rb|0)),15,dIdx(o.x),o.s)}</span><div class="lbl"><b>${STAGE[o.s]}${o.mood==='sleep'?' · 쿨쿨':''}</b>${esc(o.x.nick)}</div></button>`;
   const Z=[['sky','하늘'],['land','육지'],['sea','바다']];
   gv(`<p class="sm">마을에서 내 공룡을 눌러요</p><div class="town gtown">${L.length?Z.map(([z,n])=>{const A=L.filter(o=>o.z===z);
       return A.length?`<div class="zone z-${z}"><div class="zl">${n}<small>${A.length}마리</small></div>${A.map(mon).join('')}</div>`:''}).join(''):'<p class="mut sm" style="padding:20px">아직 아무도 알을 받지 않았어요.</p>'}</div>
