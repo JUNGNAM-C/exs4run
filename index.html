@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>보강기 파크</title>
 <meta http-equiv="Cache-Control" content="no-cache">
-<script>window.BUILD='20261208094920';
+<script>window.BUILD='20261208095149';
 (function(){var P=location.pathname;
 function chk(){fetch(P+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/window[.]BUILD='([0-9]+)'/);if(!m||m[1]===window.BUILD)return;
@@ -223,14 +223,14 @@ nav.tabs button{font-size:13.5px;padding:0 2px}
 .ware .pic{width:100%;border-bottom:3px solid var(--k);margin-bottom:2px}
 .ware.g-land .pic{background:linear-gradient(transparent 82%,#2f7a45 82%)}.ware.g-sea .pic{background:linear-gradient(#3aa0d833,#1f6fb0)}.ware.g-sky .pic{background:linear-gradient(#3657b8,#6f9be6)}
 /* 무지개똥 탑 · 공룡 둘레 물건 */
-.pile{display:flex;flex-direction:column-reverse;align-items:center;line-height:0;pointer-events:none}
-.pile img{margin-top:-6px}.pile img:first-child{margin-top:0}
-.pile i{font-style:normal;font-size:10px;line-height:1.1;color:#fff;background:var(--k);padding:0 3px;margin-bottom:1px}
+.pile{display:flex;flex-direction:column;align-items:center;line-height:0;pointer-events:none}
+
+.pile i{font-style:normal;font-size:11px;line-height:1.2;color:var(--yel);background:var(--k);padding:0 4px;margin-bottom:1px;border:1px solid #ffd23f66}
 .dz{position:relative;display:block;isolation:isolate}
 .xchg img,.pr img,.di-eco img,.wallet img{display:inline-block}.xchg span img{vertical-align:middle;display:inline-block}
 .dz .dk{position:absolute;bottom:0;line-height:0;z-index:-1}
 .dz .dk.d0{left:-38%}.dz .dk.d1{right:-38%}.dz .dk.d2{left:-14%;bottom:18%;z-index:-2}
-.pet .art{position:relative}.pet .art.hp{margin-top:84px!important}.pet .art .pile img{margin-top:-9px}
+.pet .art{position:relative}.pet .art.hp{margin-top:52px!important}.pet .art .pile i{font-size:16px;padding:0 6px}
 .pet .art .dk{position:absolute;bottom:8%;line-height:0}.pet .art .dk.d0{left:0}.pet .art .dk.d1{right:0}.pet .art .dk.d2{left:13%;bottom:22%}
 .garden{border:4px solid var(--k);box-shadow:0 4px 0 var(--k);margin:10px 0;padding:10px 6px 6px;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:2px 6px;position:relative}
 .garden.g-land{background:linear-gradient(#6f9be6 0 30%,#3e8f55 30% 36%,#2f7a45 36%)}.garden.g-sea{background:linear-gradient(#3aa0d8,#164f86)}.garden.g-sky{background:linear-gradient(#3657b8,#6f9be6)}
@@ -693,7 +693,7 @@ const ISVG={
   twinkle:()=>`<polygon points="${starPts(24,26,21,9)}" fill="#ffd23f" ${SW}/><path d="M40 6v8M36 10h8" stroke="#fff" stroke-width="2.5"/><circle cx="20" cy="25" r="1.8" fill="${K}"/><circle cx="28" cy="25" r="1.8" fill="${K}"/>`,
   sun:()=>[...Array(8)].map((_,i)=>{const a=i*Math.PI/4,c=Math.cos(a),s=Math.sin(a);return line2(`M${(24+16*c).toFixed(1)} ${(24+16*s).toFixed(1)}L${(24+21*c).toFixed(1)} ${(24+21*s).toFixed(1)}`,'#ffb020',3)}).join('')+`<circle cx="24" cy="24" r="12" fill="#ffd23f" ${SW}/><circle cx="20" cy="22" r="1.8" fill="${K}"/><circle cx="28" cy="22" r="1.8" fill="${K}"/><path d="M20 28q4 3 8 0" stroke="${K}" stroke-width="2" fill="none"/>`,
   poo:()=>`<ellipse cx="24" cy="39" rx="17" ry="7" fill="#8a5a2b" ${SW}/><ellipse cx="24" cy="30" rx="13" ry="6" fill="#9b6634" ${SW}/><ellipse cx="24" cy="22" rx="9" ry="5" fill="#8a5a2b" ${SW}/><path d="M22 17Q24 9 30 11Q26 13 27 17z" fill="#9b6634" ${SW}/><circle cx="20" cy="30" r="1.8" fill="${K}"/><circle cx="28" cy="30" r="1.8" fill="${K}"/>`,
-  rpoo:()=>`<ellipse cx="24" cy="39" rx="17" ry="7" fill="#9b7bff" ${SW}/><ellipse cx="24" cy="30" rx="13" ry="6" fill="#5ad1ff" ${SW}/><ellipse cx="24" cy="22" rx="9" ry="5" fill="#3ddc84" ${SW}/><path d="M22 17Q24 9 30 11Q26 13 27 17z" fill="#ffd23f" ${SW}/><circle cx="20" cy="30" r="1.8" fill="${K}"/><circle cx="28" cy="30" r="1.8" fill="${K}"/><path d="M40 8v6M37 11h6" stroke="#ff5d5d" stroke-width="2.4"/>`
+  rpoo:()=>`<defs><linearGradient id="rg" gradientUnits="userSpaceOnUse" x1="0" y1="9" x2="0" y2="47"><stop offset=".16" stop-color="#ff4d4d"/><stop offset=".16" stop-color="#ff9a3c"/><stop offset=".33" stop-color="#ff9a3c"/><stop offset=".33" stop-color="#ffe14d"/><stop offset=".5" stop-color="#ffe14d"/><stop offset=".5" stop-color="#3ddc84"/><stop offset=".66" stop-color="#3ddc84"/><stop offset=".66" stop-color="#4aa8ff"/><stop offset=".83" stop-color="#4aa8ff"/><stop offset=".83" stop-color="#9b6bff"/></linearGradient></defs><ellipse cx="24" cy="40" rx="20" ry="7" fill="url(#rg)" ${SW}/><ellipse cx="24" cy="31" rx="15.5" ry="6.5" fill="url(#rg)" ${SW}/><ellipse cx="24" cy="22.5" rx="10.5" ry="6" fill="url(#rg)" ${SW}/><path d="M21 17Q23 7 31 9Q26 12 27 17z" fill="url(#rg)" ${SW}/><path d="M15 38q3 -2 6 0M14 29q2 -2 5 0" stroke="#fff" stroke-width="2" fill="none" opacity=".8"/>`
 };
 // 공룡처럼 작은 격자로 줄여 픽셀 그림으로 (한 번 만든 그림은 기억)
 function pxi(key,svg,R){const raw='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="96" height="96">${svg}</svg>`);
@@ -702,13 +702,14 @@ function pxi(key,svg,R){const raw='data:image/svg+xml;charset=utf-8,'+encodeURIC
       clearTimeout(pixT);pixT=setTimeout(renderAll,40)};
     im.onerror=()=>{PIX[key]=raw};im.src=raw}
   return PIX[key]||raw}
-const itemImg=(id,px,cls)=>ISVG[id]?`<img class="px it-i${cls?' '+cls:''}" src="${pxi('i-'+id,ISVG[id](),id==='poo'||id==='rpoo'?18:28)}" width="${px}" height="${px}" alt="">`:'';
+const itemImg=(id,px,cls)=>ISVG[id]?`<img class="px it-i${cls?' '+cls:''}" src="${pxi('i-'+id,ISVG[id](),id==='poo'?18:id==='rpoo'?32:28)}" width="${px}" height="${px}" style="width:${px}px;height:${px}px" alt="">`:'';
 // 공룡 그림 안에서 머리 꼭대기 위치(%): 단계별 크기와 종류(목 긴 공룡, 바다·하늘)에 맞춤
 function headPos(idx,stage){const k=KIND[idx]||'t',L=k==='l',fly='eimowxyq'.includes(k),sc=[0,0,0,.6,.8,1.1][stage]||0;
   const top=stage<=2?[52,52,58][stage]||52:106+((L?14:fly?32:34)-106)*sc,x=stage<=2||fly?60:60+((L?88:80)-60)*sc;
   return {b:Math.min(94,(120-top)/1.2-3),l:x/1.2}}
 // 머리 위 무지개똥 탑: 5개까지 쌓고 넘치면 숫자 (idx·stage를 주면 그 공룡 머리 위에 올림)
-const pile=(rb,px,idx,stage)=>rb>0?`<span class="pile"${idx==null?'':` style="position:absolute;left:${headPos(idx,stage).l.toFixed(0)}%;bottom:${headPos(idx,stage).b.toFixed(0)}%;transform:translateX(-50%);z-index:3"`} aria-label="무지개똥 ${rb}개">${Array(Math.min(5,rb)).fill(itemImg('rpoo',px||14)).join('')}${rb>5?`<i>×${rb}</i>`:''}</span>`:'';
+const pile=(rb,px,idx,stage)=>{if(!(rb>0))return '';const h=idx==null?null:headPos(idx,stage);
+  return `<span class="pile"${h?` style="position:absolute;left:${h.l.toFixed(0)}%;bottom:${Math.max(0,h.b-9).toFixed(0)}%;transform:translateX(-50%);z-index:3"`:''} aria-label="무지개똥 ${rb}개"><i>${rb}</i>${itemImg('rpoo',px||16)}</span>`}
 // 공룡 둘레 물건 (최대 n개)
 const deco3=(items,px,n)=>topItems(items,n||3).map((id,i)=>`<span class="dk d${i}">${itemImg(id,px)}</span>`).join('');
 const nameTag=(d,px)=>`<span class="nm">${dino(dIdx(d),petState(d.days).stage,petState(d.days).mood,px||26)}<span>${esc(d.nick||'공룡')}</span></span>`;
@@ -932,7 +933,7 @@ function renderMe(){
   $('#garden').hidden=!gAll.length;$('#garden').className='garden g-'+gz;
   $('#garden').innerHTML=`<div class="gt">내 ${ZN[gz]} 정원 · 물건 ${gAll.length}개 · 무지개똥 ${eco.rb} · 똥 ${eco.poo}</div>`+gAll.map(id=>itemImg(id,44)).join('');
   $('#pet').innerHTML=`<div class="stage">${STAGE[p.stage]}</div><h1>${esc(me.nick||'손님')}</h1>
-    <button class="art${eco.rb>0?' hp':''}" id="petArt" aria-label="쓰다듬기">${deco3(eco.items,58)}${dino(me.dino,p.stage,p.mood,240)}${pile(eco.rb,22,me.dino,p.stage)}</button>
+    <button class="art${eco.rb>0?' hp':''}" id="petArt" aria-label="쓰다듬기">${deco3(eco.items,58)}${dino(me.dino,p.stage,p.mood,240)}${pile(eco.rb,92,me.dino,p.stage)}</button>
     <div class="say">${petSay(p)}</div>
     <div class="meters"><div>배부름<b>${hearts(p.food)}</b></div><div>기분<b style="letter-spacing:0;font-size:18px;color:var(--ink)">${moodTxt}</b></div></div>
     <div class="grow">${p.next?`다음 단계 <b style="color:var(--ink)">${STAGE[p.stage+1]}</b>까지 밥 ${Math.ceil((p.next-p.pts)*2)/2}그릇`:'다 자랐어요! 이제 어른 공룡으로 계속 함께 달려요.'}<div class="gb"><b style="width:${p.next?Math.min(100,(p.pts-TH[p.stage])/(p.next-TH[p.stage])*100):100}%"></b></div></div>
@@ -963,7 +964,7 @@ function renderTown(){
   const hsh=t=>{let h=0;for(const ch of String(t))h=(h*31+ch.charCodeAt(0))>>>0;return h};
   const mon=x=>{const off=zoneOf(x)==='sky'?(hsh(x.u)%5)*8-12:zoneOf(x)==='sea'?(hsh(x.u)%3)*6:0;
     const mm=lastMemo(x.d.days);
-    return `<button class="mon${x.u===uid?' me':''}" data-u="${esc(x.u)}" style="margin-top:${off}px" aria-label="${esc(x.d.nick)} 정보 보기">${mm?`<span class="say">${esc(mm.memo.length>40?mm.memo.slice(0,40)+'…':mm.memo)}</span>`:''}<span class="dz">${deco3(x.e.items,Math.max(24,Math.round(SZ[x.p.stage]*.46)))}${dino(dIdx(x.d),x.p.stage,x.p.mood,SZ[x.p.stage])}${pile(x.e.rb,15,dIdx(x.d),x.p.stage)}</span><div class="lbl"><b>${STAGE[x.p.stage]}${x.p.mood==='sleep'?' · 쿨쿨':''}</b>${esc(x.d.nick)}</div></button>`};
+    return `<button class="mon${x.u===uid?' me':''}" data-u="${esc(x.u)}" style="margin-top:${off}px" aria-label="${esc(x.d.nick)} 정보 보기">${mm?`<span class="say">${esc(mm.memo.length>40?mm.memo.slice(0,40)+'…':mm.memo)}</span>`:''}<span class="dz">${deco3(x.e.items,Math.max(24,Math.round(SZ[x.p.stage]*.46)))}${dino(dIdx(x.d),x.p.stage,x.p.mood,SZ[x.p.stage])}${pile(x.e.rb,Math.round(SZ[x.p.stage]*.42),dIdx(x.d),x.p.stage)}</span><div class="lbl"><b>${STAGE[x.p.stage]}${x.p.mood==='sleep'?' · 쿨쿨':''}</b>${esc(x.d.nick)}</div></button>`};
   const Z=[['sky','하늘'],['land','육지'],['sea','바다']];
   const deco={sky:'<div class="cloud" style="left:24px;top:62px;width:26px"></div><div class="cloud" style="left:58%;top:40px;width:34px"></div><div class="cloud" style="left:30%;top:150px;width:22px"></div>',
     land:'<div class="hill2" style="left:-10px"></div><div class="hill2" style="left:120px;transform:scaleX(1.4)"></div><div class="hill2" style="right:-20px"></div>',sea:''};
@@ -1062,7 +1063,7 @@ async function gOld(){gm('불러오는 중…');let r;try{r=await FB.roster()}ca
     if(typeof x.la==='string'&&x.la){const g=dayDiff(td,x.la);mood=g<=0?(x.mood==='happy'?'happy':'ok'):g===1?'ok':g<=3?'sad':'sleep'}
     const G=GROUP(dIdx(x));return {sid,x,s,mood,z:G==='하늘'?'sky':G==='바다'?'sea':'land'}})
     .sort((a,b)=>b.s-a.s||a.x.nick.localeCompare(b.x.nick,'ko'));
-  const mon=o=>`<button class="mon" data-s="${esc(o.sid)}" aria-label="${esc(o.x.nick)}"><span class="dz">${(Array.isArray(o.x.it)?o.x.it:[]).filter(id=>ITEM[id]).slice(0,3).map((id,i)=>`<span class="dk d${i}">${itemImg(id,Math.max(22,Math.round(SZ[o.s]*.46)))}</span>`).join('')}${dino(dIdx(o.x),o.s,o.mood,SZ[o.s])}${pile(Math.max(0,Math.min(9999,o.x.rb|0)),15,dIdx(o.x),o.s)}</span><div class="lbl"><b>${STAGE[o.s]}${o.mood==='sleep'?' · 쿨쿨':''}</b>${esc(o.x.nick)}</div></button>`;
+  const mon=o=>`<button class="mon" data-s="${esc(o.sid)}" aria-label="${esc(o.x.nick)}"><span class="dz">${(Array.isArray(o.x.it)?o.x.it:[]).filter(id=>ITEM[id]).slice(0,3).map((id,i)=>`<span class="dk d${i}">${itemImg(id,Math.max(22,Math.round(SZ[o.s]*.46)))}</span>`).join('')}${dino(dIdx(o.x),o.s,o.mood,SZ[o.s])}${pile(Math.max(0,Math.min(9999,o.x.rb|0)),Math.round(SZ[o.s]*.42),dIdx(o.x),o.s)}</span><div class="lbl"><b>${STAGE[o.s]}${o.mood==='sleep'?' · 쿨쿨':''}</b>${esc(o.x.nick)}</div></button>`;
   const Z=[['sky','하늘'],['land','육지'],['sea','바다']];
   gv(`<p class="sm">마을에서 내 공룡을 눌러요</p><div class="town gtown">${L.length?Z.map(([z,n])=>{const A=L.filter(o=>o.z===z);
       return A.length?`<div class="zone z-${z}"><div class="zl">${n}<small>${A.length}마리</small></div>${A.map(mon).join('')}</div>`:''}).join(''):'<p class="mut sm" style="padding:20px">아직 아무도 알을 받지 않았어요.</p>'}</div>
