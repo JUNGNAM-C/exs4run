@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>보강기 파크</title>
 <meta http-equiv="Cache-Control" content="no-cache">
-<script>window.BUILD='20261208145404';
+<script>window.BUILD='20261208145537';
 (function(){var P=location.pathname;
 function chk(){fetch(P+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/window[.]BUILD='([0-9]+)'/);if(!m||m[1]===window.BUILD)return;
@@ -1094,7 +1094,7 @@ function renderGacha(e){const n=Math.max(1,Math.min(GMAX,gN)),can=e.rb>=n&&canWr
       ${on?'<p style="color:var(--grn)">내 공룡 꼬리에 달려 있어요.</p>':`<button data-on="${b.id}">꼬리에 달기</button>`}</div>`}
   $('#shelf').innerHTML=`<div class="gacha${qk?' quake':''}"><div class="gm${gSpin?' spin':''}" role="img" aria-label="가챠 기계" style="background-image:url(${gmSheet()})">${gSpin?'<b class="doki">두근두근…</b>':''}</div>
     <div class="gsel"><button id="gMi" aria-label="하나 덜 넣기" ${n<=1||gSpin?'disabled':''}>−</button><span class="n">${itemImg('rpoo',26)}${n}</span><button id="gPl" aria-label="하나 더 넣기" ${n>=GMAX||gSpin?'disabled':''}>+</button></div>
-    <div class="gmeter" aria-label="무지개똥 ${n}개: ${GTXT[n-1]}"><div class="bar">${GBAR.map((c,i)=>`<i style="${i<n?`background:${c}`:''}"></i>`).join('')}</div><div class="lv">${GTXT[n-1]}</div><p>무지개똥을 더 넣을수록 귀한 풍선이 나올 가능성이 높아져요.<br>S 티어 풍선이 가장 귀해요.</p></div>
+    <div class="gmeter" aria-label="무지개똥 ${n}개: ${GTXT[n-1]}"><div class="bar">${GBAR.map((c,i)=>`<i style="${i<n?`background:${c}`:''}"></i>`).join('')}</div><div class="lv">${GTXT[n-1]}</div><p>무지개똥을 더 넣을수록 더 귀한 풍선이 나와요.</p></div>
     <button class="gGo" id="gGo" ${can?'':'disabled'}>${gSpin?'돌아가는 중…':e.rb>=n?`무지개똥 ${n}개 넣고 돌리기`:`무지개똥이 ${n-e.rb}개 모자라요`}</button>${res}</div>
     <h2>내 풍선 <span class="sm mut">${own}/${BR.length}${own?' · 누르면 꼬리에 달아요':''}</span></h2>
     <div class="gcol">${own?TIERS.filter(t=>BR.some(b=>b[1]===t&&e.bal[b[0]])).map(t=>`<div class="row"><b class="t${t}">${t}</b><div class="chips">${BR.filter(b=>b[1]===t&&e.bal[b[0]]).map(b=>{const c=e.bal[b[0]];
