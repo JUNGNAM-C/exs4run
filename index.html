@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>보강기 파크</title>
 <meta http-equiv="Cache-Control" content="no-cache">
-<script>window.BUILD='20261208155101';
+<script>window.BUILD='20261208155203';
 (function(){var P=location.pathname;
 function chk(){fetch(P+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/window[.]BUILD='([0-9]+)'/);if(!m||m[1]===window.BUILD)return;
@@ -1146,7 +1146,7 @@ function renderGacha(e){const n=Math.max(1,Math.min(GMAX,gN)),can=e.rb>=n&&canWr
     pan=`<div class="gpan${al?'':' fz'}"><div class="gp-top"><span class="gp-b">${al?balSVG(sel,1):fosSVG(sel)}</span><div class="gp-t"><b>${esc(b.n)}</b> <span class="t${b.t}">${b.t}</span>${vb[sel]>1?` <span class="mut">×${vb[sel]}</span>`:''}
       <div class="gp-left${al?'':' fz'}">${al?`바람 빠지기까지 <b>${balLeft(e,sel).replace(' 남음','')}</b>`:'바람이 빠져 화석이 됐어요'}</div>${on?'<div class="gp-on">내 공룡 꼬리에 달려 있어요</div>':''}</div></div>
       <div class="gp-btns">${al?`<button class="gp-a" id="gpOn" ${canWrite?'':'disabled'}>${on?'꼬리에서 떼기':'꼬리에 달기'}</button>`:''}
-      <button class="gp-i${gInf===sel?' sure':''}" id="gpInf" ${ok?'':'disabled'}>${done?'오늘은 바람을 넣었어요':gInf===sel?`${itemImg('rpoo',16)} ${cost}개 사용`:`${itemImg('rpoo',16)} ${al?'바람 넣기 (+3일)':'되살리기'}`}</button></div>
+      <button class="gp-i${gInf===sel?' sure':''}" id="gpInf" ${ok?'':'disabled'}>${done?'오늘은 바람을 넣었어요':gInf===sel?`${itemImg('rpoo',16)} ${cost}개 사용`:`${itemImg('rpoo',16)} ${al?'바람 넣기 (+3일)':'되살리기 (+3일)'}`}</button></div>
       ${done?'<p class="gp-msg">바람 넣기는 풍선마다 하루 한 번이에요. 내일 또 넣어 주세요.</p>':e.rb<cost?`<p class="gp-msg">무지개똥이 ${cost-e.rb}개 모자라요</p>`:gInf===sel?'<p class="gp-msg">한 번 더 누르면 무지개똥을 써요.</p>':''}</div>`}
   let res='',qk=false;
   if(gRes&&BRAND[gRes.id]&&!gSpin){const b=BRAND[gRes.id],c=e.bal[b.id]||0,on=e.on===b.id,fx=gRes.fx;gRes.fx=0;qk=fx&&'SA'.includes(b.t);
