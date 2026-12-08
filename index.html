@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>보강기 파크</title>
 <meta http-equiv="Cache-Control" content="no-cache">
-<script>window.BUILD='20261208145537';
+<script>window.BUILD='20261208150044';
 (function(){var P=location.pathname;
 function chk(){fetch(P+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/window[.]BUILD='([0-9]+)'/);if(!m||m[1]===window.BUILD)return;
@@ -322,7 +322,7 @@ nav.tabs button{font-size:13.5px;padding:0 2px}
 .legend{font-size:10.5px;color:var(--mut);margin:8px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.legend b{color:var(--yel);font-weight:400}
 button.mon{background:none;border:0;cursor:pointer;color:inherit;font:inherit}
 .mon .say{position:absolute;bottom:calc(100% - 6px);left:50%;transform:translate(-50%,6px) scale(.85);width:max-content;max-width:150px;background:#fff;color:#111;font-size:11px;line-height:1.35;padding:5px 7px;border:2px solid var(--k);box-shadow:2px 2px 0 var(--k);opacity:0;transition:opacity .35s,transform .35s;pointer-events:none;z-index:6;word-break:keep-all;overflow-wrap:anywhere}
-.mon .say::after{content:"";position:absolute;left:50%;top:100%;margin-left:-5px;border:5px solid transparent;border-top-color:#fff}
+.mon .say::after{content:"";position:absolute;left:calc(50% - var(--ax,0px));top:100%;margin-left:-5px;border:5px solid transparent;border-top-color:#fff}
 .mon.talk{z-index:5}.mon.talk .say{opacity:1;transform:translate(-50%,0) scale(1)}
 #dinfo .sheet{text-align:left;max-height:88vh}
 .di-top{display:flex;gap:12px;align-items:center}.di-top h2{margin:0;font-size:20px;color:var(--yel);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.di-top h2::before{content:none!important;display:none}.di-top>div{min-width:0;flex:1}.di-top .sm{color:var(--sky)}
@@ -831,7 +831,17 @@ const pile=(rb,px,idx,stage,dpx)=>{if(!(rb>0))return '';const h=idx==null?null:h
   return `<span class="pile"${h?` style="position:absolute;left:${h.l.toFixed(0)}%;bottom:${Math.min(97,h.b).toFixed(0)}%;transform:translateX(-50%);z-index:3"`:''} aria-label="무지개똥 ${rb}개"><i>${rb}</i>${itemImg('rpoo',px||16,0,idx==null?0:Math.max(6,Math.round((px||16)*40/(dpx||240))))}</span>`}
 // 이름이 한 줄에 다 들어가도록 글자 크기 줄이기 (보이는 화면에서만 잴 수 있음)
 function fitNames(root){root&&root.querySelectorAll('.lbl .nk').forEach(n=>{const w=n.clientWidth;if(!w)return;let f=11;n.style.fontSize=f+'px';while(n.scrollWidth>w&&f>6.5){f-=.25;n.style.fontSize=f+'px'}})}
-addEventListener('resize',()=>{fitNames(document.querySelector('#town'));fitNames(document.querySelector('.gtown'))});
+// 마을 가장자리 공룡의 풍선·말풍선이 화면 밖으로 잘리지 않게 안쪽으로 밀기
+function fitTown(T){if(!T||!T.offsetParent)return;const tr=T.getBoundingClientRect(),P=6;
+  T.querySelectorAll('.mon').forEach(m=>{const mr=m.getBoundingClientRect(),s=m.querySelector('.say'),b=m.querySelector('.bln');
+    if(s){const w=s.offsetWidth,h=s.offsetHeight,l=mr.left+m.clientWidth/2-w/2,t=mr.top+6-h;let dx=0,dy=0;
+      if(l<tr.left+P)dx=tr.left+P-l;else if(l+w>tr.right-P)dx=tr.right-P-(l+w);if(t<tr.top+P)dy=tr.top+P-t;
+      s.style.translate=dx||dy?`${Math.round(dx)}px ${Math.round(dy)}px`:'';const ax=Math.max(-(w/2-10),Math.min(w/2-10,dx));s.style.setProperty('--ax',Math.round(ax)+'px')}
+    if(b){b.style.translate='';const r=b.getBoundingClientRect();let dx=0,dy=0;
+      if(r.left<tr.left+P)dx=tr.left+P-r.left;else if(r.right>tr.right-P)dx=tr.right-P-r.right;if(r.top<tr.top+P)dy=tr.top+P-r.top;
+      if(dx||dy)b.style.translate=`${Math.round(dx)}px ${Math.round(dy)}px`}})}
+const fitTowns=()=>{fitTown(document.querySelector('#town'));fitTown(document.querySelector('.gtown'))};
+addEventListener('resize',()=>{fitNames(document.querySelector('#town'));fitNames(document.querySelector('.gtown'));fitTowns()});
 const lblFs=(nick,w)=>{const L=Math.max(1,...String(nick).split(/\s+/).map(x=>x.length));return Math.max(7,Math.min(10.5,Math.floor(w/(L+.4)*10)/10))};
 const nameTag=(d,px)=>`<span class="nm">${dino(dIdx(d),petState(d.days).stage,petState(d.days).mood,px||26)}<span>${esc(d.nick||'공룡')}</span></span>`;
 
@@ -1265,7 +1275,7 @@ function renderTown(){
   $('#town').innerHTML=Z.map(([z,n])=>{const L=ps.filter(x=>zoneOf(x)===z);
     return `<div class="zone z-${z}">${deco[z]}<div class="zl">${n}<small>${L.length}마리</small></div>${L.length?L.map(mon).join(''):`<div class="empty">${loaded?`아직 ${n} 공룡이 없어요`:'불러오는 중…'}</div>`}</div>`}).join('');
   $('#legend').innerHTML=`${ps.length}마리 · `+STAGE.map((n,i)=>`${n.replace(' 공룡','')} <b>${cnt[i]}</b>`).join(' · ');
-  $('#town').querySelectorAll('.mon').forEach(b=>b.onclick=()=>openDino(b.dataset.u));fitNames($('#town'));
+  $('#town').querySelectorAll('.mon').forEach(b=>b.onclick=()=>openDino(b.dataset.u));fitNames($('#town'));requestAnimationFrame(fitTowns);setTimeout(fitTowns,400);
   clearInterval(talkT);talkT=setInterval(()=>{
     if(!$('#v-board').classList.contains('on'))return;
     const ms=[...$('#town').querySelectorAll('.mon')].filter(m=>m.querySelector('.say')&&!m.classList.contains('talk'));if(!ms.length)return;
