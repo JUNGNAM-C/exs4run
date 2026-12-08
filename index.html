@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>보강기 파크</title>
 <meta http-equiv="Cache-Control" content="no-cache">
-<script>window.BUILD='20261208150044';
+<script>window.BUILD='20261208150403';
 (function(){var P=location.pathname;
 function chk(){fetch(P+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/window[.]BUILD='([0-9]+)'/);if(!m||m[1]===window.BUILD)return;
@@ -283,7 +283,10 @@ nav.tabs button{font-size:13.5px;padding:0 2px}
 .gcol .row>b{flex:none;width:26px;height:26px;line-height:22px;text-align:center;border:3px solid currentColor;background:var(--k);font-size:14px;font-weight:400;margin-top:6px}
 .gcol .chips{flex:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:5px}
 .gcol .chip2{background:var(--pan);border:3px solid var(--k);padding:4px 2px 3px;font-size:10.5px;line-height:1.2;color:var(--ink);text-align:center;word-break:keep-all;min-height:100px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;position:relative}
-.gcol .chip2 .bb{width:44px}
+.gcol .chip2 .bb{width:44px;position:relative}
+.gcol .chip2 .bb .bk{position:absolute;left:0;top:0;width:100%;filter:brightness(.72);pointer-events:none}
+.gcol .chip2 .bb .bk1{transform:translate(-9px,3px) rotate(-12deg)}.gcol .chip2 .bb .bk2{transform:translate(9px,3px) rotate(12deg)}
+.gcol .chip2 .bb>.bal{position:relative}
 .gcol .chip2.no{color:var(--mut);background:var(--pan2)}
 .gcol .chip2.on{background:#3b2f00;border-color:var(--yel);box-shadow:0 0 0 2px var(--k)}
 .gcol .chip2 i{position:absolute;top:2px;right:3px;font-style:normal;color:var(--yel);font-size:10px}
@@ -412,7 +415,7 @@ body.lk{position:fixed;left:0;right:0;overflow:hidden}.modal{overscroll-behavior
     <p style="margin:0 0 6px">미션에 성공한 날마다 공룡이 밥을 먹고 <b>똥 1개</b>를 눠요.</p>
     <p style="margin:0 0 6px">연속으로 성공하면 <b>무지개똥</b>이 나와요. 2일째 1개, 3일째 2개, 4일째 4개, 5일째부터는 매일 8개.</p>
     <p style="margin:0 0 6px">하루라도 쉬면 연속이 끊겨 처음부터 다시 쌓여요.</p>
-    <p style="margin:0 0 6px">똥 5개는 무지개똥 1개로 바꿀 수 있어요.</p>
+    <p style="margin:0 0 6px">똥 3개는 무지개똥 1개로 바꿀 수 있어요.</p>
     <p style="margin:0 0 6px">풍선 가챠: 무지개똥을 1~5개 넣고 돌리면 아웃도어 브랜드 풍선이 하나 나와요. 높은 티어(S가 가장 귀함)일수록 잘 안 나오고, 무지개똥을 많이 넣을수록 귀한 풍선이 나올 가능성이 높아져요. 가진 풍선을 누르면 내 공룡 꼬리에 달려요.</p>
     <p style="margin:0">달리기 인증: 목표 시간·고도를 먼저 저장하고, 달린 뒤 기록 캡처를 올려요. 시간·고도 중 <b>낮은 쪽</b> 달성률로 50~100% 1개, 100~110% 2개, 110% 넘으면 3개. 하루 한 번.</p></div></details>
 </div></section>
@@ -719,7 +722,7 @@ function petState(days){
   return{pts,succ,stage,food,mood,gap,next:TH[stage+1]};
 }
 /* ---------- 똥 · 무지개똥 · 풍선 ---------- */
-const EXR=5,RBCAP=8;
+const EXR=3,RBCAP=8;
 // 풍선 가챠: 아웃도어 브랜드 티어표 (전문 제품군 기준). [아이디, 티어, 이름, 풍선 글씨, 풍선 색, 글씨 색]
 const BR=[['arc','S','아크테릭스',"ARC'TERYX",'#1c1c1c','#fff'],['odl','S','오들로','odlo','#111','#fff'],['kla','S','클라터뮤젠','KLÄTTERMUSEN','#0f7c74','#fff'],['mam','S','마무트','MAMMUT','#d6001c','#fff'],
   ['pat','A','파타고니아','patagonia','#1b2a4a','#ffb347'],['rab','A','랩','Rab','#b3122e','#fff'],['meq','A','마운틴 이큅먼트','MOUNTAIN EQUIPMENT','#26282b','#fff'],['mhw','A','마운틴 하드웨어','MOUNTAIN HARDWEAR','#111','#e9e9e9'],['mtu','A','몬츄라','MONTURA','#c4161c','#fff'],['ord','A','아웃도어 리서치','OUTDOOR RESEARCH','#3a3a3a','#fff'],
@@ -1058,8 +1061,8 @@ function renderShop(){const d=uid&&docs[uid];
     <h2 style="margin-top:4px">풍선 가챠 <span class="sm mut">무지개똥을 넣고 돌려요</span></h2>`;
   {const a=document.activeElement;if(!(a&&a.tagName==='INPUT'&&a.type==='number'&&$('#runBox').contains(a)))renderRun()}
   renderGacha(e);
-  $('#xBtn').onclick=()=>{if(poopOf(docs[uid]).poo<EXR)return;shopSave({ex:e.ex+1},'똥 5개를 무지개똥 1개로 바꿨어요!')}}
-let gN=1,gSpin=false,gRes=null;
+  $('#xBtn').onclick=()=>{if(poopOf(docs[uid]).poo<EXR)return;shopSave({ex:e.ex+1},`똥 ${EXR}개를 무지개똥 1개로 바꿨어요!`)}}
+let gN=1,gSpin=false,gRes=null,gPend=null;
 const CAPC2=['#ff5d5d','#ffd400','#7fe08a','#5dc1ff','#d58cff'];let GMSHEET='';
 function gmSheet(){if(GMSHEET)return GMSHEET;const W=36,H=55,c=document.createElement('canvas');c.width=W*4;c.height=H;const g=c.getContext('2d');
   const K='#111',BL=['#2f6fd6','#6a9cf0','#1d4c9e'],SV=['#c8ccd2','#f2f4f6','#8a9099'],YL=['#f6c51c','#ffe27a','#d39e0a'],GL='#e6f5ff';
@@ -1094,7 +1097,9 @@ function gmSheet(){if(GMSHEET)return GMSHEET;const W=36,H=55,c=document.createEl
   return GMSHEET=c.toDataURL()}
 const GTXT=['기본 뽑기','조금 더 귀한 풍선 기회','귀한 풍선이 더 잘 나와요','아주 귀한 풍선도 노려 봐요','최고로 귀한 풍선 기회!'],GBAR=['#f2c230','#36b25a','#3b7be2','#e23b3b','#ffffff'],
   GWOW={S:'대박!! 최고로 귀한 풍선',A:'와! 아주 귀한 풍선',B:'귀한 풍선이에요',C:'좋은 풍선이에요',D:'풍선 획득!'};
-function renderGacha(e){const n=Math.max(1,Math.min(GMAX,gN)),can=e.rb>=n&&canWrite&&!gSpin,own=Object.keys(e.bal).length;
+function renderGacha(e){const n=Math.max(1,Math.min(GMAX,gN)),can=e.rb>=n&&canWrite&&!gSpin,vb={...e.bal};
+  if(gSpin&&gPend&&vb[gPend]){if(--vb[gPend]<=0)delete vb[gPend]}   // 결과가 나오기 전엔 내 풍선에 안 보이게
+  const own=Object.keys(vb).length;
   let res='',qk=false;
   if(gRes&&BRAND[gRes.id]&&!gSpin){const b=BRAND[gRes.id],c=e.bal[b.id]||0,on=e.on===b.id,fx=gRes.fx;gRes.fx=0;qk=fx&&'SA'.includes(b.t);
     const NS={S:30,A:22,B:16,C:12,D:9}[b.t],SPC=[TBAL[b.t][0],'#fff','#ffd400',TBAL[b.t][1]];
@@ -1107,15 +1112,15 @@ function renderGacha(e){const n=Math.max(1,Math.min(GMAX,gN)),can=e.rb>=n&&canWr
     <div class="gmeter" aria-label="무지개똥 ${n}개: ${GTXT[n-1]}"><div class="bar">${GBAR.map((c,i)=>`<i style="${i<n?`background:${c}`:''}"></i>`).join('')}</div><div class="lv">${GTXT[n-1]}</div><p>무지개똥을 더 넣을수록 더 귀한 풍선이 나와요.</p></div>
     <button class="gGo" id="gGo" ${can?'':'disabled'}>${gSpin?'돌아가는 중…':e.rb>=n?`무지개똥 ${n}개 넣고 돌리기`:`무지개똥이 ${n-e.rb}개 모자라요`}</button>${res}</div>
     <h2>내 풍선 <span class="sm mut">${own}/${BR.length}${own?' · 누르면 꼬리에 달아요':''}</span></h2>
-    <div class="gcol">${own?TIERS.filter(t=>BR.some(b=>b[1]===t&&e.bal[b[0]])).map(t=>`<div class="row"><b class="t${t}">${t}</b><div class="chips">${BR.filter(b=>b[1]===t&&e.bal[b[0]]).map(b=>{const c=e.bal[b[0]];
-      return `<button class="chip2${e.on===b[0]?' on':''}" data-on="${b[0]}" aria-pressed="${e.on===b[0]}"><span class="bb">${balSVG(b[0],1)}</span>${esc(b[2])}${c>1?`<i>×${c}</i>`:''}</button>`}).join('')}</div></div>`).join(''):'<p class="sm mut">아직 풍선이 없어요. 가챠를 돌려 보세요!</p>'}</div>`;
+    <div class="gcol">${own?TIERS.filter(t=>BR.some(b=>b[1]===t&&vb[b[0]])).map(t=>`<div class="row"><b class="t${t}">${t}</b><div class="chips">${BR.filter(b=>b[1]===t&&vb[b[0]]).map(b=>{const c=vb[b[0]];
+      return `<button class="chip2${e.on===b[0]?' on':''}" data-on="${b[0]}" aria-pressed="${e.on===b[0]}"><span class="bb">${c>2?`<span class="bk bk2">${balSVG(b[0],1)}</span>`:''}${c>1?`<span class="bk bk1">${balSVG(b[0],1)}</span>`:''}${balSVG(b[0],1)}</span>${esc(b[2])}${c>1?`<i>×${c}</i>`:''}</button>`}).join('')}</div></div>`).join(''):'<p class="sm mut">아직 풍선이 없어요. 가챠를 돌려 보세요!</p>'}</div>`;
   $('#gMi').onclick=()=>{gN=Math.max(1,n-1);gRes=null;renderShop()};
   $('#gPl').onclick=()=>{gN=Math.min(GMAX,n+1);gRes=null;renderShop()};
   $('#gGo').onclick=async()=>{const cur=poopOf(docs[uid]);if(gSpin||cur.rb<n||!canWrite)return;
-    const id=gachaPick(n);gSpin=true;gRes=null;renderShop();
+    const id=gachaPick(n);gSpin=true;gPend=id;gRes=null;renderShop();
     const t0=Date.now();
     const ok=await shopSave({gs:cur.gs+n,bal:{...cur.bal,[id]:(cur.bal[id]||0)+1},...(cur.on?{}:{on:id})},'');
-    setTimeout(()=>{gSpin=false;gRes=ok?{id,n,fx:1}:null;if(!ok)shopMsg='저장하지 못했어요. 무지개똥은 그대로예요.';renderShop()},Math.max(0,2200-(Date.now()-t0)))};
+    setTimeout(()=>{gSpin=false;gPend=null;gRes=ok?{id,n,fx:1}:null;if(!ok)shopMsg='저장하지 못했어요. 무지개똥은 그대로예요.';renderShop()},Math.max(0,2200-(Date.now()-t0)))};
   $('#shelf').querySelectorAll('[data-on]').forEach(b=>b.onclick=()=>{const id=b.dataset.on,cur=poopOf(docs[uid]);if(!cur.bal[id]||!canWrite)return;
     const off=cur.on===id&&b.classList.contains('chip2');shopSave({on:off?null:id},off?'풍선을 뗐어요.':`${josa(BRAND[id].n,'을','를')} 꼬리에 달았어요!`)})}
 /* ---------- 달리기 인증 ---------- */
