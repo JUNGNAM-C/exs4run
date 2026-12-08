@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>보강기 파크</title>
 <meta http-equiv="Cache-Control" content="no-cache">
-<script>window.BUILD='20261207174815';
+<script>window.BUILD='20261208091219';
 (function(){var P=location.pathname;
 function chk(){fetch(P+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/window[.]BUILD='([0-9]+)'/);if(!m||m[1]===window.BUILD)return;
@@ -706,15 +706,47 @@ function loadJS(src){return new Promise((ok,no)=>{if(document.querySelector(`scr
 function planKey(t){const n=t.replace(/\s/g,'');
   if(/전체루틴|영상따라/.test(n))return 'all';if(/워킹/.test(n))return 'walklunge';if(/스탠딩|스텐딩/.test(n))return 'standlunge';
   if(/터미/.test(n))return 'tummy';if(/베어/.test(n))return 'bear';if(/데드/.test(n))return 'deadbug';if(/파머|파마스/.test(n))return 'farmer';if(/[슈수]트케|케이스/.test(n))return 'suitcase';return ''}
-function parsePlan(texts){const out={},sy=+start.slice(0,4),sm=+start.slice(5,7);
-  let wait=null; // 날짜만 있고 운동 이름이 다음 줄로 밀린 경우
-  texts.join('\n').split('\n').forEach(line=>{if(!line.trim())return;const ds=[...line.matchAll(/(\d{1,2})\s*[.,]\s*(\d{1,2})(?!\d)/g)].map(m=>[+m[1],+m[2]]).filter(([m,d])=>m>=1&&m<=12&&d>=1&&d<=31);
-    const k=planKey(line);
-    if(ds.length!==1){if(!ds.length&&k&&wait&&!out[wait])out[wait]=k;wait=null;return}
-    const [m,d]=ds[0],key=`${m<sm?sy+1:sy}-${pad(m)}-${pad(d)}`;
-    if(k){out[key]=k;wait=null}else wait=key});
-  const ks=Object.keys(out).sort();if(!ks.length)return null;
-  const rows=[];for(let x=parse(ks[0]);fmt(x)<=ks[ks.length-1]&&rows.length<70;x=addD(x,1))rows.push([fmt(x),out[fmt(x)]||'']);return rows}
+// 글자 한 줄에 날짜(월.일)가 딱 하나 있으면 'YYYY-MM-DD'
+function dateKey(t){const ds=[...String(t).matchAll(/(?<!\d)(\d{1,2})\s*[.,:·]\s*(\d{1,2})(?!\d)/g)].map(m=>[+m[1],+m[2]]).filter(([m,d])=>m>=1&&m<=12&&d>=1&&d<=31);
+  if(ds.length!==1)return null;const sy=+start.slice(0,4),sm=+start.slice(5,7),[m,d]=ds[0];return `${m<sm?sy+1:sy}-${pad(m)}-${pad(d)}`}
+// 예비 방법: 쪽 전체를 줄 단위로 읽어 같은 줄의 날짜와 운동 이름을 짝짓기
+function parseLines(texts){const out={};let wait=null;
+  texts.join('\n').split('\n').forEach(line=>{if(!line.trim())return;const key=dateKey(line),k=planKey(line);
+    if(!key){if(k&&wait&&!out[wait])out[wait]=k;wait=null;return}
+    if(k){out[key]=k;wait=null}else wait=key});return out}
+function planRows(out,extra){const ks=Object.keys(out).sort();if(!ks.length)return null;
+  let a=ks[0],b=ks[ks.length-1];(extra||[]).forEach(k=>{if(k<a&&dayDiff(a,k)<=3)a=k;if(k>b&&dayDiff(k,b)<=3)b=k});
+  const rows=[];for(let x=parse(a);fmt(x)<=b&&rows.length<70;x=addD(x,1))rows.push([fmt(x),out[fmt(x)]||'']);return rows}
+// 표 양식(마인드풀 4주 스케줄): 날짜 칸과 보강운동 칸만 잘라 읽고, 같은 높이끼리 짝짓기
+async function readCols(w,c){const W=c.width,H=c.height;
+  const lines=async(a,b)=>{const r=await w.recognize(c,{rectangle:{left:Math.round(W*a),top:0,width:Math.round(W*(b-a)),height:H}},{blocks:true});
+    return (r.data.blocks||[]).flatMap(x=>x.paragraphs||[]).flatMap(p=>p.lines||[]).map(l=>({t:l.text,y:(l.bbox.y0+l.bbox.y1)/2}))};
+  const D0=(await lines(.11,.235)).map(l=>({...l,k:dateKey(l.t),wd:(l.t.trim().match(/^[일월화수목금토]/)||[])[0]}));
+  // 줄 높이: 이웃한 날짜 줄 사이 간격의 중간값 (양식마다 다름)
+  const gaps=D0.filter(l=>l.k).map(l=>l.y).sort((a,b)=>a-b).map((y,i,a)=>i?y-a[i-1]:0).filter(g=>g>W*.025&&g<W*.08).sort((a,b)=>a-b);
+  const rowH=gaps.length?gaps[gaps.length>>1]:W*.05;
+  // 점이 빠진 날짜("1230", "12:20" 등)는 위아래 줄 날짜와 요일로 맞춰 본다
+  D0.forEach(l=>{if(l.k||!l.wd)return;const p=D0.filter(q=>q.k&&Math.abs(q.y-l.y)<rowH*1.6).sort((a,b)=>Math.abs(a.y-l.y)-Math.abs(b.y-l.y))[0];if(!p)return;
+    const c=addD(parse(p.k),Math.round((l.y-p.y)/rowH));if(DOW[c.getDay()]===l.wd)l.k=fmt(c)});
+  const D=D0.filter(l=>l.k&&l.wd);
+  if(D.length<5)return null;
+  const E=(await lines(.715,.95)).map(l=>({...l,x:planKey(l.t)})).filter(l=>l.x);
+  const out={};
+  for(const d of D){let best=null,bd=rowH*.5;E.forEach(e=>{const dy=Math.abs(e.y-d.y);if(dy<bd){bd=dy;best=e}});
+    if(best){out[d.k]=best.x;continue}
+    // 못 읽은 칸은 그 칸만 키워서(필요하면 흑백을 뒤집어) 다시 읽기
+    const h=Math.round(rowH*.9),x0=Math.round(W*.715),cw=Math.round(W*.235);
+    for(const [s,inv] of [[3,0],[3,1],[2,1],[4,1]]){const cc=document.createElement('canvas');cc.width=cw*s;cc.height=h*s;
+      const g=cc.getContext('2d');g.imageSmoothingEnabled=true;g.drawImage(c,x0,Math.round(d.y-h/2),cw,h,0,0,cc.width,cc.height);
+      if(inv){const im=g.getImageData(0,0,cc.width,cc.height),a=im.data;for(let i=0;i<a.length;i+=4){const v=(a[i]+a[i+1]+a[i+2])/3>110?0:255;a[i]=a[i+1]=a[i+2]=v}g.putImageData(im,0,0)}
+      const k=planKey((await w.recognize(cc)).data.text);if(k){out[d.k]=k;break}}}
+  // 운동 이름은 읽었는데 그 줄 날짜를 못 읽은 경우: 위아래 날짜 줄에서 몇 줄 떨어졌는지로 날짜 추정
+  const dates=D.map(d=>d.k);
+  E.forEach(e=>{if(D.some(d=>Math.abs(d.y-e.y)<rowH*.5))return;
+    const p=D.slice().sort((a,b)=>Math.abs(a.y-e.y)-Math.abs(b.y-e.y))[0];if(!p)return;
+    const n=Math.round((e.y-p.y)/rowH);if(!n||Math.abs(n)>2||Math.abs(e.y-p.y-n*rowH)>rowH*.3)return;
+    const k=fmt(addD(parse(p.k),n));if(!out[k]){out[k]=e.x;dates.push(k)}});
+  return {out,dates}}
 async function readPlanFile(f){
   planBusy='글자 읽는 도구를 불러오는 중… (처음 한 번은 조금 걸려요)';renderPlan();
   await loadJS('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js');
@@ -725,10 +757,14 @@ async function readPlanFile(f){
     const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;
     for(let i=1;i<=Math.min(pdf.numPages,12);i++){const pg=await pdf.getPage(i),v0=pg.getViewport({scale:1}),v=pg.getViewport({scale:Math.max(1,1200/v0.width)});
       const c=document.createElement('canvas');c.width=v.width;c.height=v.height;await pg.render({canvasContext:c.getContext('2d'),viewport:v}).promise;imgs.push(c)}
-  }else imgs.push(f);
-  const w=await Tesseract.createWorker('kor');const texts=[];
-  for(let i=0;i<imgs.length;i++){planBusy=`스케줄 읽는 중… ${i+1} / ${imgs.length}쪽`;renderPlan();texts.push((await w.recognize(imgs[i])).data.text)}
-  await w.terminate();planBusy='';planDraft=parsePlan(texts);
+  }else{const bm=await createImageBitmap(f),s=Math.max(1,1200/bm.width),c=document.createElement('canvas');c.width=Math.round(bm.width*s);c.height=Math.round(bm.height*s);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);imgs.push(c)}
+  const w=await Tesseract.createWorker('kor');let out={},dates=[];
+  for(let i=0;i<imgs.length;i++){planBusy=`스케줄 읽는 중… ${i+1} / ${imgs.length}쪽`;renderPlan();
+    const r=await readCols(w,imgs[i]);if(r){Object.assign(out,r.out);dates.push(...r.dates)}}
+  if(Object.keys(out).length<7){ // 양식이 다르면 쪽 전체를 줄 단위로 다시 읽기
+    const texts=[];for(let i=0;i<imgs.length;i++){planBusy=`다른 방법으로 다시 읽는 중… ${i+1} / ${imgs.length}쪽`;renderPlan();texts.push((await w.recognize(imgs[i])).data.text)}
+    out={...parseLines(texts),...out}}
+  await w.terminate();planBusy='';planDraft=planRows(out,dates);
   if(!planDraft){planBusy='';renderPlan('날짜별 보강운동을 찾지 못했어요. 스케줄 표가 있는 PDF(또는 4·5쪽 사진)인지 확인해 주세요.');return}
   renderPlan()}
 function renderPlan(msg){const box=$('#planBox');if(!box)return;const p=myPlan();
