@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>보강기 파크</title>
 <meta http-equiv="Cache-Control" content="no-cache">
-<script>window.BUILD='20261208104748';
+<script>window.BUILD='20261208104928';
 (function(){var P=location.pathname;
 function chk(){fetch(P+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/window[.]BUILD='([0-9]+)'/);if(!m||m[1]===window.BUILD)return;
@@ -233,7 +233,7 @@ nav.tabs button{font-size:13.5px;padding:0 2px}
 .pet .art{position:relative}.pet .art.hp{margin-top:72px!important}.pet .art .pile i{font-size:16px;padding:0 6px}
 .pet .art .dk{position:absolute;line-height:0;z-index:0}.pet .art .dk.g0{left:-2%;bottom:6%}.pet .art .dk.g1{right:-2%;bottom:6%}.pet .art .dk.g2{left:-6%;bottom:30%}.pet .art .dk.g3{right:-6%;bottom:30%}.pet .art .dk.f0{left:-4%;top:4%}.pet .art .dk.f1{right:-4%;top:4%}
 .z-sky.sunon::before{display:none}
-.zdeco{position:absolute;inset:0;pointer-events:none;z-index:0}.zdeco span{position:absolute;transform:translateX(-50%);line-height:0}.zdeco span.bk{transform:translate(-50%,-100%)}.zdeco span.tl{z-index:-1}
+.zdeco{position:absolute;inset:0;pointer-events:none;z-index:0}.zdeco span{position:absolute;transform:translateX(-50%);line-height:0}.zdeco span.bk{transform:translate(-50%,-100%)}.zdeco span.stub{top:0;height:27px;width:3px;background:#8a5a2b;border:2px solid #07091a;border-top:0}.zdeco span.tl{z-index:-1;display:flex;flex-direction:column;align-items:center}.zdeco span.tl i{flex:1;width:3px;margin-top:-8px;background:#8a5a2b;border:2px solid #07091a;border-top:0;border-bottom:0}
 .zone .mon{z-index:1}
 .garden{border:4px solid var(--k);box-shadow:0 4px 0 var(--k);margin:10px 0;padding:10px 6px 6px;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:2px 6px;position:relative}
 .garden.g-land{background:linear-gradient(#6f9be6 0 30%,#3e8f55 30% 36%,#2f7a45 36%)}.garden.g-sea{background:linear-gradient(#3aa0d8,#164f86)}.garden.g-sky{background:linear-gradient(#3657b8,#6f9be6)}
@@ -725,7 +725,9 @@ const pile=(rb,px,idx,stage)=>{if(!(rb>0))return '';const h=idx==null?null:headP
 // 공룡 둘레 물건 (최대 n개)
 const FLY={cloud:1,balloon:1,twinkle:1,sun:1,plane:1},ISZ={1:24,2:28,4:32,8:36,16:42,32:50};
 // 한 구역에 모인 물건 전체로 배경을 꾸밈: 큰 물건은 지평선 뒤, 작은 물건은 땅 가장자리·바닥, 하늘 물건은 공중
-const BACK={hut:1,palm:1,bush:1};
+const BACK={hut:1,palm:1,bush:1},TALLX=[3,97,11,89,19,81];
+// 하늘의 높은 나무 줄기를 육지 풀밭 선까지 이어 밑둥이 땅에 붙게
+const tallStubs=n=>n?`<div class="zdeco">${TALLX.slice(0,Math.min(n,TALLX.length)).map(x=>`<span class="stub" style="left:${x}%"></span>`).join('')}</div>`:'';
 const TALL_SVG=`<path d="M24 196V70" stroke="${K}" stroke-width="11"/><path d="M24 196V70" stroke="#8a5a2b" stroke-width="7"/><path d="M24 150L10 132M24 120L38 102M24 175L36 160" stroke="${K}" stroke-width="6" stroke-linecap="round"/><path d="M24 150L10 132M24 120L38 102M24 175L36 160" stroke="#8a5a2b" stroke-width="3" stroke-linecap="round"/>`
   +blob([[10,130,9],[38,100,9],[37,158,7]],'#2f9a52')
   +[[24,74,21,26],[24,46,17,22],[24,22,12,18]].map(([x,y,rx,ry])=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#2a8f4a" ${SW}/>`).join('')
@@ -742,7 +744,7 @@ function zoneDeco(ids,z){const by={};ids.forEach(id=>{if(ITEM[id])(by[id]=by[id]
   if(order.includes('sun')){out.push(`<span style="left:auto;right:6px;top:4px;transform:none">${itemImg('sun',52)}</span>`);for(let k=order.length-1;k>=0;k--)if(order[k]==='sun')order.splice(k,1)}
   const tall=z==='sky'?order.filter(id=>id==='tall'):[],back=z==='land'?order.filter(id=>BACK[id]):[],air=order.filter(id=>FLY[id]),floor=order.filter(id=>!FLY[id]&&!(z==='land'&&BACK[id])&&!(z==='sky'&&id==='tall'));
   // 높은 나무: 하늘 구역 바닥에서 거의 꼭대기까지, 양쪽 가장자리부터 번갈아
-  [3,97,11,89,19,81].slice(0,tall.length).forEach((x,k)=>out.push(`<span class="tl" style="left:${x}%;bottom:0;height:${[92,86,80,76,72,68][k]}%">${tallImg()}</span>`));
+  TALLX.slice(0,tall.length).forEach((x,k)=>out.push(`<span class="tl" style="left:${x}%;bottom:0;height:${[46,43,40,38,36,34][k]}%">${itemImg('tall',36)}<i></i></span>`));
   back.slice(0,SLOT.back.length).forEach((id,k)=>out.push(`<span class="bk" style="left:${SLOT.back[k]}%;top:34px">${itemImg(id,Math.round(sz(id)*.72))}</span>`));
   floor.slice(0,SLOT.floor.length).forEach((id,k)=>{const [x,y]=SLOT.floor[k];out.push(`<span style="left:${x}%;bottom:${y}%">${itemImg(id,sz(id))}</span>`)});
   air.slice(0,SLOT.air.length).forEach((id,k)=>{const [x,y]=SLOT.air[k];out.push(`<span style="left:${x}%;top:${y}%">${itemImg(id,sz(id))}</span>`)});
@@ -1009,7 +1011,7 @@ function renderTown(){
   const deco={sky:'<div class="cloud" style="left:24px;top:62px;width:26px"></div><div class="cloud" style="left:58%;top:40px;width:34px"></div><div class="cloud" style="left:30%;top:150px;width:22px"></div>',
     land:'<div class="hill2" style="left:-10px"></div><div class="hill2" style="left:120px;transform:scaleX(1.4)"></div><div class="hill2" style="right:-20px"></div>',sea:''};
   $('#town').innerHTML=Z.map(([z,n])=>{const L=ps.filter(x=>zoneOf(x)===z);
-    return `<div class="zone z-${z}${L.some(x=>x.e.items.sun)?' sunon':''}">${deco[z]}${zoneDeco(L.flatMap(x=>topItems(x.e.items,99)),z)}<div class="zl">${n}<small>${L.length}마리</small></div>${L.length?L.map(mon).join(''):`<div class="empty">${loaded?`아직 ${n} 공룡이 없어요`:'불러오는 중…'}</div>`}</div>`}).join('');
+    return `<div class="zone z-${z}${L.some(x=>x.e.items.sun)?' sunon':''}">${deco[z]}${zoneDeco(L.flatMap(x=>topItems(x.e.items,99)),z)}${z==='land'?tallStubs(ps.filter(x=>zoneOf(x)==='sky').reduce((a,x)=>a+(x.e.items.tall||0),0)):''}<div class="zl">${n}<small>${L.length}마리</small></div>${L.length?L.map(mon).join(''):`<div class="empty">${loaded?`아직 ${n} 공룡이 없어요`:'불러오는 중…'}</div>`}</div>`}).join('');
   $('#legend').innerHTML=`${ps.length}마리 · `+STAGE.map((n,i)=>`${n.replace(' 공룡','')} <b>${cnt[i]}</b>`).join(' · ');
   $('#town').querySelectorAll('.mon').forEach(b=>b.onclick=()=>openDino(b.dataset.u));
   clearInterval(talkT);talkT=setInterval(()=>{
@@ -1106,7 +1108,7 @@ async function gOld(){gm('불러오는 중…');let r;try{r=await FB.roster()}ca
   const mon=o=>`<button class="mon" data-s="${esc(o.sid)}" aria-label="${esc(o.x.nick)}"><span class="dz">${dino(dIdx(o.x),o.s,o.mood,SZ[o.s])}</span><div class="lbl" style="font-size:${lblFs(o.x.nick,84)}px"><b>${STAGE[o.s]}${o.mood==='sleep'?' · 쿨쿨':''}</b>${esc(o.x.nick)}</div></button>`;
   const Z=[['sky','하늘'],['land','육지'],['sea','바다']];
   gv(`<p class="sm">마을에서 내 공룡을 눌러요</p><div class="town gtown">${L.length?Z.map(([z,n])=>{const A=L.filter(o=>o.z===z);
-      return A.length?`<div class="zone z-${z}${A.some(o=>Array.isArray(o.x.it)&&o.x.it.includes('sun'))?' sunon':''}">${zoneDeco(A.flatMap(o=>(Array.isArray(o.x.it)?o.x.it:[]).slice(0,60).map(id=>id==='rbow'?'plane':id)),z)}<div class="zl">${n}<small>${A.length}마리</small></div>${A.map(mon).join('')}</div>`:''}).join(''):'<p class="mut sm" style="padding:20px">아직 아무도 알을 받지 않았어요.</p>'}</div>
+      return A.length?`<div class="zone z-${z}${A.some(o=>Array.isArray(o.x.it)&&o.x.it.includes('sun'))?' sunon':''}">${zoneDeco(A.flatMap(o=>(Array.isArray(o.x.it)?o.x.it:[]).slice(0,60).map(id=>id==='rbow'?'plane':id)),z)}${z==='land'?tallStubs(L.filter(o=>o.z==='sky').reduce((a,o)=>a+(Array.isArray(o.x.it)?o.x.it.filter(i=>i==='tall').length:0),0)):''}<div class="zl">${n}<small>${A.length}마리</small></div>${A.map(mon).join('')}</div>`:''}).join(''):'<p class="mut sm" style="padding:20px">아직 아무도 알을 받지 않았어요.</p>'}</div>
     <button class="link" id="gBack">← 처음으로</button>`);
   document.querySelectorAll('.gtown [data-s]').forEach(b=>b.onclick=()=>{const sid=b.dataset.s,x=r[sid];gPin({k:+sid.slice(1),d:dIdx(x),nick:x.nick,mode:'login'})})}
 function gPin(o){const login=o.mode==='login';
