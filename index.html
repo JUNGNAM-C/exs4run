@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>보강기 파크</title>
 <meta http-equiv="Cache-Control" content="no-cache">
-<script>window.BUILD='20261208113332';
+<script>window.BUILD='20261208113537';
 (function(){var P=location.pathname;
 function chk(){fetch(P+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/window[.]BUILD='([0-9]+)'/);if(!m||m[1]===window.BUILD)return;
@@ -318,6 +318,7 @@ button.mon{background:none;border:0;cursor:pointer;color:inherit;font:inherit}
 @media(prefers-reduced-motion:reduce){.wob,.bob,.heart,.blink{animation:none}}
 .modal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:30;padding:16px}
 .modal.on{display:flex}
+body.lk{position:fixed;left:0;right:0;overflow:hidden}.modal{overscroll-behavior:contain}#dinfo .sheet{overflow-y:auto;overscroll-behavior:contain}
 .sheet{width:100%;max-width:420px;padding:18px 16px;max-height:92vh;overflow:auto;text-align:center}
 .link{border:0;background:none;color:var(--sky);padding:8px 0;min-height:40px}
 #gate .sheet{max-width:440px}
@@ -1187,9 +1188,14 @@ function openDino(u){const d=docs[u];if(!d)return;const days=d.days||{},p=petSta
       return `<div class="di-rec"><div class="h"><span class="chip c${l}">${LV[l]}</span><span class="chip ${ok?'ok-b':'pt-b'}">${ok?'미션 성공':`${done.length}/${ex.length}`}</span><span class="t">${dd(k)}</span></div><div>${esc(wkC(e.wk))}주차 · ${M?M.n:'미션'} — ${esc(EX.filter(x=>done.includes(x.id)).map(x=>x.n).join(' · '))}</div></div>`}).join(''):'<p class="sm mut">아직 기록이 없어요.</p>'}</div>`;
   proofFill($('#dinfoBody'));
   $('#dinfoBody').querySelectorAll('.di-run img').forEach(im=>im.onclick=()=>{im.classList.toggle('big');im.parentNode.classList.toggle('bigrow')});
-  $('#diX').onclick=closeDino;$('#dinfo').classList.add('on');$('#dinfoBody').scrollTop=0;
+  $('#diX').onclick=closeDino;$('#dinfo').classList.add('on');pageLock(1);$('#dinfoBody').scrollTop=0;
   {const h=$('#diT'),fit=()=>{let f=20;h.style.fontSize=f+'px';const r=document.createRange();r.selectNodeContents(h);while(r.getBoundingClientRect().width>h.clientWidth-3&&f>10){f-=.5;h.style.fontSize=f+'px'}};fit();requestAnimationFrame(fit)}}
-function closeDino(){$('#dinfo').classList.remove('on')}
+function closeDino(){$('#dinfo').classList.remove('on');pageLock(0)}
+// 팝업이 떠 있는 동안 뒤 화면 스크롤 막기 (아이폰 포함)
+let lockY=0;
+function pageLock(on){const b=document.body;if(on){if(b.classList.contains('lk'))return;lockY=scrollY;b.style.top=-lockY+'px';b.classList.add('lk')}
+  else{if(!b.classList.contains('lk'))return;b.classList.remove('lk');b.style.top='';scrollTo(0,lockY)}}
+$('#dinfo').addEventListener('touchmove',e=>{if(e.target.id==='dinfo')e.preventDefault()},{passive:false});
 $('#dinfo').addEventListener('click',e=>{if(e.target.id==='dinfo')closeDino()});
 function renderBoard(){
   renderTown();
