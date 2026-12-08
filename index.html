@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>보강기 파크</title>
 <meta http-equiv="Cache-Control" content="no-cache">
-<script>window.BUILD='20261208112720';
+<script>window.BUILD='20261208112904';
 (function(){var P=location.pathname;
 function chk(){fetch(P+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/window[.]BUILD='([0-9]+)'/);if(!m||m[1]===window.BUILD)return;
@@ -226,7 +226,7 @@ nav.tabs button{font-size:13.5px;padding:0 2px}
 .rres{display:flex;gap:10px;align-items:flex-start}.rres>img{width:96px;flex:none;border:3px solid var(--k);background:#fff}.rres>div{flex:1;min-width:0}
 .rres .rg{grid-template-columns:1fr}.rpv{font-size:14px;color:var(--sky);margin:0 0 8px}.rpv b{color:var(--ink)}
 .rbusy{font-size:13px;color:var(--sky);margin:6px 0}.rmsg{font-size:13px;color:var(--grn);min-height:1.2em;margin:6px 0 0}.rmsg.bad{color:#ff6b6b}
-.rfr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;font-size:13px;margin:0 0 6px}.rfr small{flex-basis:100%;font-size:11px;color:var(--mut)}
+.rfr{display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px;font-size:14px;margin:0 0 6px}.rfr b{color:var(--ink)}.rfr small{flex-basis:100%;font-size:11px;color:var(--mut)}
 .frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 3px;font-size:15px}.frac b{border-bottom:2px solid currentColor;padding:0 4px;color:var(--ink)}.frac i,.di-run .frac i{font-style:normal;padding:0 4px;color:inherit}
 .rtab{font-size:11.5px;color:var(--mut);margin:6px 0 0}.rtab img{display:inline-block!important;vertical-align:-2px}
 .di-run{display:flex;gap:10px;border-bottom:2px dashed var(--pan2);padding:8px 0;font-size:13px}.di-run img{width:64px;flex:none;border:2px solid var(--k);cursor:zoom-in;background:#fff;align-self:flex-start}
@@ -695,7 +695,7 @@ function poopOf(d){const days=(d&&d.days)||{},ks=Object.keys(days).filter(k=>isO
 // 달리기 인증: 시간·고도 달성률 중 낮은 쪽. 50~100% 1 · 100~110% 2 · 110% 초과 3
 function runPct(r){if(!r||typeof r!=='object'||r.am==null||!(+r.tm>0))return null;const pt=+r.am/+r.tm,pe=r.noEl?Infinity:+r.el>0?(+r.ae||0)/+r.el:0;return Math.min(pt,pe)}
 // 실제/목표 를 분수로
-const runFr=r=>{const f=(a,b,u)=>`<span class="frac"><b>${+a}</b><i>${+b}</i></span>${u}`;return `<div class="rfr"><span>시간 ${f(r.am,r.tm,'분')}</span>${r.noEl?'<span class="mut">고도 없음</span>':`<span>고도 ${f(r.ae,r.el,'m')}</span>`}<small>실제 / 목표</small></div>`};
+const runFr=r=>{const f=(a,b,u)=>`<b>${+a}</b>/${+b}${u}`;return `<div class="rfr"><span>시간 ${f(r.am,r.tm,'분')}</span>${r.noEl?'<span class="mut">고도 없음</span>':`<span>고도 ${f(r.ae,r.el,'m')}</span>`}<small>실제 / 목표</small></div>`};
 const rbOfPct=q=>q==null||q<.5?0:q<1?1:q<=1.1?2:3;
 const runRb=r=>rbOfPct(runPct(r));
 const topItems=(items,n)=>Object.keys(items||{}).filter(id=>ITEM[id]).sort((a,b)=>ITEM[b].p-ITEM[a].p).flatMap(id=>Array(Math.min(MAXEA,items[id]|0)).fill(id)).slice(0,n);
