@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>보강기 파크</title>
 <meta http-equiv="Cache-Control" content="no-cache">
-<script>window.BUILD='20261208152813';
+<script>window.BUILD='20261208153243';
 (function(){var P=location.pathname;
 function chk(){fetch(P+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/window[.]BUILD='([0-9]+)'/);if(!m||m[1]===window.BUILD)return;
@@ -287,11 +287,18 @@ nav.tabs button{font-size:13.5px;padding:0 2px}
 .gcol .chip2 .bb .bk{position:absolute;left:0;top:0;width:100%;filter:brightness(.72);pointer-events:none}
 .gcol .chip2 .bb .bk1{transform:translate(-9px,3px) rotate(-12deg)}.gcol .chip2 .bb .bk2{transform:translate(9px,3px) rotate(12deg)}
 .gcol .chip2 .bb>.bal{position:relative}
-.gcol .chip2{padding:0}.gcol .chip2 .cb{background:none;border:0;color:inherit;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;width:100%;flex:1;padding:4px 2px 2px;min-height:76px}
-.gcol .chip2 .lf{font-size:9.5px;color:var(--grn);line-height:1.2}.gcol .chip2 .lf.fz{color:#c8b48a}
-.gcol .chip2 .inf{width:100%;background:var(--k);color:var(--yel);border:0;border-top:2px solid var(--k);font:inherit;font-size:10px;padding:4px 1px;min-height:28px;display:flex;align-items:center;justify-content:center;gap:2px;cursor:pointer}
-.gcol .chip2 .inf img{display:inline-block}.gcol .chip2 .inf.sure{background:var(--yel);color:var(--k)}.gcol .chip2 .inf:disabled{color:var(--mut);cursor:default}
-.gcol .chip2.fz{background:#2a2418}.gcol .chip2.fz .cb{color:#c8b48a}
+.gcol .chip2 .lf{font-size:9.5px;line-height:1.2}.gcol .chip2 .lf.fz{color:#c8b48a}
+.gcol .chip2.fz{background:#2a2418;color:#c8b48a}
+.gcol .chip2.sel,.gcol .chip2.on.sel{border-color:#fff;box-shadow:0 0 0 2px var(--k),0 0 0 4px #fff}
+.gpan{position:sticky;bottom:78px;z-index:5;background:var(--pan2);border:4px solid var(--k);box-shadow:0 4px 0 var(--k);padding:10px;margin:4px 0 12px}
+.gpan.fz{background:#2a2418}
+.gp-top{display:flex;gap:10px;align-items:center;margin:0 0 8px}.gp-b{width:44px;flex:none}
+.gp-t{font-size:14px;line-height:1.35}.gp-t b{font-weight:400;color:#fff;font-size:16px}
+.gp-left{font-size:13px;color:var(--grn)}.gp-left b{font-weight:400;font-size:15px}.gp-left.fz{color:#c8b48a}.gp-on{font-size:12px;color:var(--yel)}
+.gp-btns{display:flex;gap:6px}.gp-btns button{flex:1;min-height:46px;border:3px solid var(--k);box-shadow:0 3px 0 var(--k);font-size:14px;display:flex;align-items:center;justify-content:center;gap:4px}
+.gp-a{background:var(--grn);color:var(--k)}.gp-i{background:var(--org);color:var(--k)}.gp-i.sure{background:var(--yel)}.gp-i img{display:inline-block}
+.gp-btns button:disabled{background:var(--pan);color:var(--mut);box-shadow:none}
+.gp-msg{margin:6px 0 0;font-size:12px;color:var(--mut)}
 .bal.fos .blg{opacity:.9}
 .gnote{margin:-6px 0 8px;font-size:12px;color:var(--mut)}
 .gcol .chip2.no{color:var(--mut);background:var(--pan2)}
@@ -1092,7 +1099,7 @@ function renderShop(){const d=uid&&docs[uid];
   {const a=document.activeElement;if(!(a&&a.tagName==='INPUT'&&a.type==='number'&&$('#runBox').contains(a)))renderRun()}
   renderGacha(e);
   $('#xBtn').onclick=()=>{if(poopOf(docs[uid]).poo<EXR)return;shopSave({ex:e.ex+1},`똥 ${EXR}개를 무지개똥 1개로 바꿨어요!`)}}
-let gN=1,gSpin=false,gRes=null,gPend=null,gInf=null;
+let gN=1,gSpin=false,gRes=null,gPend=null,gInf=null,gSel=null;
 const CAPC2=['#ff5d5d','#ffd400','#7fe08a','#5dc1ff','#d58cff'];let GMSHEET='';
 function gmSheet(){if(GMSHEET)return GMSHEET;const W=36,H=55,c=document.createElement('canvas');c.width=W*4;c.height=H;const g=c.getContext('2d');
   const K='#111',BL=['#2f6fd6','#6a9cf0','#1d4c9e'],SV=['#c8ccd2','#f2f4f6','#8a9099'],YL=['#f6c51c','#ffe27a','#d39e0a'],GL='#e6f5ff';
@@ -1130,6 +1137,13 @@ const GTXT=['기본 뽑기','조금 더 귀한 풍선 기회','귀한 풍선이 
 function renderGacha(e){const n=Math.max(1,Math.min(GMAX,gN)),can=e.rb>=n&&canWrite&&!gSpin,vb={...e.bal};
   if(gSpin&&gPend&&vb[gPend]){if(--vb[gPend]<=0)delete vb[gPend]}   // 결과가 나오기 전엔 내 풍선에 안 보이게
   const own=Object.keys(vb).length;
+  const sel=vb[gSel]?gSel:vb[e.on]?e.on:(BR.find(b=>vb[b[0]])||[])[0];let pan='';
+  if(sel){const b=BRAND[sel],al=balAlive(e,sel)||gPend===sel,on=e.on===sel,cost=al?1:BREV,ok=e.rb>=cost&&canWrite&&!gSpin;
+    pan=`<div class="gpan${al?'':' fz'}"><div class="gp-top"><span class="gp-b">${al?balSVG(sel,1):fosSVG(sel)}</span><div class="gp-t"><b>${esc(b.n)}</b> <span class="t${b.t}">${b.t}</span>${vb[sel]>1?` <span class="mut">×${vb[sel]}</span>`:''}
+      <div class="gp-left${al?'':' fz'}">${al?`바람 빠지기까지 <b>${balLeft(e,sel).replace(' 남음','')}</b>`:'바람이 빠져 화석이 됐어요'}</div>${on?'<div class="gp-on">내 공룡 꼬리에 달려 있어요</div>':''}</div></div>
+      <div class="gp-btns">${al?`<button class="gp-a" id="gpOn" ${canWrite?'':'disabled'}>${on?'꼬리에서 떼기':'꼬리에 달기'}</button>`:''}
+      <button class="gp-i${gInf===sel?' sure':''}" id="gpInf" ${ok?'':'disabled'}>${gInf===sel?(al?'한 번 더 누르면 +3일':'한 번 더 누르면 되살려요'):`${itemImg('rpoo',16)}${cost} ${al?'바람 넣기 (+3일)':'되살리기'}`}</button></div>
+      ${e.rb<cost?`<p class="gp-msg">무지개똥이 ${cost-e.rb}개 모자라요</p>`:''}</div>`}
   let res='',qk=false;
   if(gRes&&BRAND[gRes.id]&&!gSpin){const b=BRAND[gRes.id],c=e.bal[b.id]||0,on=e.on===b.id,fx=gRes.fx;gRes.fx=0;qk=fx&&'SA'.includes(b.t);
     const NS={S:30,A:22,B:16,C:12,D:9}[b.t],SPC=[TBAL[b.t][0],'#fff','#ffd400',TBAL[b.t][1]];
@@ -1141,24 +1155,25 @@ function renderGacha(e){const n=Math.max(1,Math.min(GMAX,gN)),can=e.rb>=n&&canWr
     <div class="gsel"><button id="gMi" aria-label="하나 덜 넣기" ${n<=1||gSpin?'disabled':''}>−</button><span class="n">${itemImg('rpoo',26)}${n}</span><button id="gPl" aria-label="하나 더 넣기" ${n>=GMAX||gSpin?'disabled':''}>+</button></div>
     <div class="gmeter" aria-label="무지개똥 ${n}개: ${GTXT[n-1]}"><div class="bar">${GBAR.map((c,i)=>`<i style="${i<n?`background:${c}`:''}"></i>`).join('')}</div><div class="lv">${GTXT[n-1]}</div><p>무지개똥을 더 넣을수록 더 귀한 풍선이 나와요.</p></div>
     <button class="gGo" id="gGo" ${can?'':'disabled'}>${gSpin?'돌아가는 중…':e.rb>=n?`무지개똥 ${n}개 넣고 돌리기`:`무지개똥이 ${n-e.rb}개 모자라요`}</button>${res}</div>
-    <h2>내 풍선 <span class="sm mut">${own}/${BR.length}${own?' · 누르면 꼬리에 달아요':''}</span></h2>${own?'<p class="gnote">풍선은 3일 뒤 바람이 빠져 화석이 돼요. 무지개똥 1개로 바람을 넣으면 3일 더 가요. 화석은 무지개똥 10개로 되살릴 수 있어요.</p>':''}
+    <h2>내 풍선 <span class="sm mut">${own}/${BR.length}${own?' · 풍선을 눌러 골라요':''}</span></h2>${own?'<p class="gnote">풍선은 3일 뒤 바람이 빠져 화석이 돼요. 무지개똥 1개로 바람을 넣으면 3일 더 가요. 화석은 무지개똥 10개로 되살릴 수 있어요.</p>':''}
     <div class="gcol">${own?TIERS.filter(t=>BR.some(b=>b[1]===t&&vb[b[0]])).map(t=>`<div class="row"><b class="t${t}">${t}</b><div class="chips">${BR.filter(b=>b[1]===t&&vb[b[0]]).map(b=>{const c=vb[b[0]];
       const al=balAlive(e,b[0])||gPend===b[0],sv=al?balSVG(b[0],1):fosSVG(b[0]);
-      return `<div class="chip2${e.on===b[0]?' on':''}${al?'':' fz'}"><button class="cb" data-on="${b[0]}" aria-pressed="${e.on===b[0]}" aria-label="${esc(b[2])}${al?'':' 화석'}"><span class="bb">${c>2?`<span class="bk bk2">${sv}</span>`:''}${c>1?`<span class="bk bk1">${sv}</span>`:''}${sv}</span>${esc(b[2])}<small class="lf${al?'':' fz'}">${balLeft(e,b[0])}</small></button>${c>1?`<i>×${c}</i>`:''}
-        <button class="inf${gInf===b[0]?' sure':''}" data-inf="${b[0]}" ${e.rb>=(al?1:BREV)&&canWrite&&!gSpin?'':'disabled'}>${gInf===b[0]?(al?'한 번 더 누르면 +3일':'한 번 더 누르면 되살려요'):al?`${itemImg('rpoo',12)}1 바람 넣기`:`${itemImg('rpoo',12)}${BREV} 되살리기`}</button></div>`}).join('')}</div></div>`).join(''):'<p class="sm mut">아직 풍선이 없어요. 가챠를 돌려 보세요!</p>'}</div>`;
+      return `<button class="chip2${e.on===b[0]?' on':''}${al?'':' fz'}${sel===b[0]?' sel':''}" data-sel="${b[0]}" aria-pressed="${sel===b[0]}" aria-label="${esc(b[2])}${al?'':' 화석'}"><span class="bb">${c>2?`<span class="bk bk2">${sv}</span>`:''}${c>1?`<span class="bk bk1">${sv}</span>`:''}${sv}</span>${esc(b[2])}${al?'':'<small class="lf fz">화석</small>'}${c>1?`<i>×${c}</i>`:''}</button>`}).join('')}</div></div>`).join(''):'<p class="sm mut">아직 풍선이 없어요. 가챠를 돌려 보세요!</p>'}</div>${pan}`;
   $('#gMi').onclick=()=>{gN=Math.max(1,n-1);gRes=null;renderShop()};
   $('#gPl').onclick=()=>{gN=Math.min(GMAX,n+1);gRes=null;renderShop()};
   $('#gGo').onclick=async()=>{const cur=poopOf(docs[uid]);if(gSpin||cur.rb<n||!canWrite)return;
     const id=gachaPick(n);gSpin=true;gPend=id;gRes=null;renderShop();
     const t0=Date.now();
     const ok=await shopSave({gs:cur.gs+n,bal:{...cur.bal,[id]:(cur.bal[id]||0)+1},exp:{...cur.exp,[id]:Math.max(Date.now(),cur.bal[id]?balExp(cur,id):0)+BLIFE},...(cur.on?{}:{on:id})},'');
-    setTimeout(()=>{gSpin=false;gPend=null;gRes=ok?{id,n,fx:1}:null;if(!ok)shopMsg='저장하지 못했어요. 무지개똥은 그대로예요.';renderShop()},Math.max(0,2200-(Date.now()-t0)))};
-  $('#shelf').querySelectorAll('[data-inf]').forEach(b=>b.onclick=()=>{const id=b.dataset.inf,cur=poopOf(docs[uid]),was=balAlive(cur,id),cost=was?1:BREV;if(!cur.bal[id]||!canWrite||cur.rb<cost)return;
+    setTimeout(()=>{gSpin=false;gPend=null;if(ok)gSel=id;gRes=ok?{id,n,fx:1}:null;if(!ok)shopMsg='저장하지 못했어요. 무지개똥은 그대로예요.';renderShop()},Math.max(0,2200-(Date.now()-t0)))};
+  $('#shelf').querySelectorAll('[data-sel]').forEach(b=>b.onclick=()=>{gSel=b.dataset.sel;gInf=null;shopMsg='';renderShop()});
+  if($('#gpInf'))$('#gpInf').onclick=()=>{const id=sel,cur=poopOf(docs[uid]),was=balAlive(cur,id),cost=was?1:BREV;if(!cur.bal[id]||!canWrite||cur.rb<cost)return;
     if(gInf!==id){gInf=id;return renderShop()}gInf=null;
-    shopSave({inf:cur.inf+cost,exp:{...cur.exp,[id]:Math.max(Date.now(),balExp(cur,id))+BLIFE},...(!was&&!cur.on?{on:id}:{})},was?`${BRAND[id].n}에 바람을 넣었어요! 3일 더 떠 있어요.`:`화석이 된 ${BRAND[id].n} 풍선을 되살렸어요! 3일 동안 떠 있어요.`)});
-  $('#shelf').querySelectorAll('[data-on]').forEach(b=>b.onclick=()=>{const id=b.dataset.on,cur=poopOf(docs[uid]);if(!cur.bal[id]||!canWrite)return;gInf=null;
-    if(!balAlive(cur,id)){shopMsg='화석이 된 풍선은 되살려야 꼬리에 달 수 있어요.';return renderShop()}
-    const off=cur.on===id&&b.classList.contains('cb');shopSave({on:off?null:id},off?'풍선을 뗐어요.':`${josa(BRAND[id].n,'을','를')} 꼬리에 달았어요!`)})}
+    shopSave({inf:cur.inf+cost,exp:{...cur.exp,[id]:Math.max(Date.now(),balExp(cur,id))+BLIFE},...(!was&&!cur.on?{on:id}:{})},was?`${BRAND[id].n}에 바람을 넣었어요! 3일 더 떠 있어요.`:`화석이 된 ${BRAND[id].n} 풍선을 되살렸어요! 3일 동안 떠 있어요.`)};
+  if($('#gpOn'))$('#gpOn').onclick=()=>{const id=sel,cur=poopOf(docs[uid]);if(!cur.bal[id]||!canWrite||!balAlive(cur,id))return;gInf=null;const off=cur.on===id;
+    shopSave({on:off?null:id},off?'풍선을 뗐어요.':`${josa(BRAND[id].n,'을','를')} 꼬리에 달았어요!`)};
+  $('#shelf').querySelectorAll('.gres [data-on]').forEach(b=>b.onclick=()=>{const id=b.dataset.on,cur=poopOf(docs[uid]);if(!cur.bal[id]||!canWrite||!balAlive(cur,id))return;gSel=id;
+    shopSave({on:id},`${josa(BRAND[id].n,'을','를')} 꼬리에 달았어요!`)})}
 /* ---------- 달리기 인증 ---------- */
 let runSt={};
 const rClamp=(v,a,b)=>{v=Math.round(+v);return isFinite(v)?Math.max(a,Math.min(b,v)):null};
