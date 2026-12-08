@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>보강기 파크</title>
 <meta http-equiv="Cache-Control" content="no-cache">
-<script>window.BUILD='20261208115518';
+<script>window.BUILD='20261208115839';
 (function(){var P=location.pathname;
 function chk(){fetch(P+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/window[.]BUILD='([0-9]+)'/);if(!m||m[1]===window.BUILD)return;
@@ -825,13 +825,25 @@ addEventListener('hashchange',()=>show(location.hash.slice(1)));
 $('#whoBtn').onclick=()=>go('me');
 
 /* ---------- mission ---------- */
-function loadExisting(){const e=myDays()[st.date];if(e&&!st.menu)st.menu=e.m;st.done=new Set(e&&e.m===st.menu?e.done||[]:[]);st.feel=e?.feel||0;st.lv=e?lvOk(e.lv):0;$('#memo').value=e?.memo||'';st.dirty=false}
+// 오늘 진행 상황을 휴대폰에 바로 저장 (인증 전에 앱이 다시 열려도 그날 안에는 유지)
+const pgKey=()=>'pg_'+(uid||'x')+'_'+st.date;
+function pgGet(){try{const v=JSON.parse(localStorage.getItem(pgKey())||'null');return v&&typeof v==='object'?v:null}catch(e){return null}}
+function pgSave(){try{const wo={};for(const k in WO)if(k.startsWith(st.date+':')){const S=WO[k];if(S.reps||S.sets.some(Boolean))wo[k]={sets:S.sets,reps:S.reps}}
+  localStorage.setItem(pgKey(),JSON.stringify({m:st.menu,done:[...st.done],memo:$('#memo').value,wo}));
+  for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k&&k.startsWith('pg_')&&!k.endsWith('_'+st.date))localStorage.removeItem(k)}}catch(e){}}
+// 저장된 기록 + 휴대폰에 남은 진행 상황 합치기
+function doneFor(m){const e=myDays()[st.date],L=pgGet(),d=new Set(e&&e.m===m?e.done||[]:[]);let extra=false;
+  if(L&&L.m===m&&Array.isArray(L.done))L.done.forEach(i=>{if(!d.has(i)){d.add(i);extra=true}});
+  if(L&&L.wo)for(const k in L.wo)if(!WO[k]&&Array.isArray(L.wo[k].sets))WO[k]={sets:L.wo[k].sets,reps:+L.wo[k].reps||0,left:0,run:false,t0:0,lastSec:-1};
+  return {d,extra}}
+function loadExisting(){const e=myDays()[st.date],L=pgGet();if(!st.menu)st.menu=e?e.m:L&&L.m||null;const r=doneFor(st.menu);st.done=r.d;st.feel=e?.feel||0;st.lv=e?lvOk(e.lv):0;
+  $('#memo').value=L&&L.memo&&L.memo!==(e?.memo||'')?L.memo:e?.memo||'';st.dirty=r.extra||!!(L&&L.memo&&L.memo!==(e?.memo||''))}
 function renderHead(){const p=petState(myDays());$('#whoBtn').innerHTML=`${dino(me.dino,p.stage,p.mood,38)}<span>${esc(me.nick||'손님')}</span>`}
 function renderMission(){
   renderHead();
   const wRaw=weekOf(st.date),wk=wkC(wRaw),lv=me.level||1,rec=recMenu(st.date),lvSet=lvChosen();
   const pid=planId(st.date);
-  if(pid&&st.menu!==pid){st.menu=pid;const e0=myDays()[st.date];st.done=new Set(e0&&e0.m===pid?e0.done||[]:[])}
+  if(pid&&st.menu!==pid){st.menu=pid;const r=doneFor(pid);st.done=r.d;if(r.extra)st.dirty=true}
   if(!st.menu||(!pid&&!menuOf(st.menu)))st.menu=myDays()[st.date]?.m||rec;
   const M=menuOf(st.menu)||MENU[0],ids=menuEx(M,st.date),dn=ids.filter(i=>st.done.has(i)).length,ok=dn===ids.length;
   $('#wkName').textContent=wRaw===0?'시작 전 · 미리 해 보기':wRaw>4?'4주 완주 · 4주차 유지':`${wk}주차 ${PH[wk]}`;
@@ -863,7 +875,7 @@ function renderMission(){
   if(!db&&loaded)$('#saveMsg').textContent='저장하려면 먼저 알을 받거나 내 공룡으로 들어와 주세요.';
   else if(db&&!canWrite)$('#saveMsg').textContent='기록할 권한이 없어요. 운영자에게 알려 주세요.';
 }
-$('#memo').oninput=()=>{st.dirty=true};
+$('#memo').oninput=()=>{st.dirty=true;pgSave()};
 function rollDay(){const t=fmt(new Date());if(st.date!==t){st.date=t;st.menu=null;loadExisting();renderAll();return true}return false}
 setInterval(rollDay,60000);addEventListener('visibilitychange',()=>{if(!document.hidden)rollDay()});
 $('#saveBtn').onclick=async()=>{
@@ -1338,6 +1350,7 @@ function openWo(id,rxT,light){const e=exOf(id),P=woParse(rxT,light),k=woKey(id);
   const dur=(P.sec||3)*1000,perRep=P.rep>0,goal=perRep?P.rep:P.side?2:1;
   const S=WO[k]||(WO[k]={sets:Array(P.set).fill(false),reps:0,left:dur,run:false,t0:0,lastSec:-1});
   if(S.sets.length!==P.set)S.sets=Array(P.set).fill(false);
+  if(!(S.left>0&&S.left<=dur))S.left=dur;
   const el=$('#woBody'),sheet=el;
   const rem=()=>Math.max(0,S.left-(S.run?Date.now()-S.t0:0));
   const show=ms=>{const sec=Math.ceil(ms/1000);return sec>=60?`${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`:String(sec)};
@@ -1348,7 +1361,7 @@ function openWo(id,rxT,light){const e=exOf(id),P=woParse(rxT,light),k=woKey(id);
     if(setDone){const i=S.sets.indexOf(false);if(i>=0)S.sets[i]=true;S.reps=0;S.left=dur;S.run=false;lock(false);
       if(S.sets.every(Boolean)){woBeep('all');flash('all')}else{woBeep('set');flash('set')}}
     else{woBeep('rep');flash('rep');S.left=dur;S.t0=Date.now()}
-    S.lastSec=-1;draw()}
+    S.lastSec=-1;draw();pgSave()}
   const PRE=5000;
   // 다시 그릴 때 게이지가 0에서 튀어 오르지 않도록 지금 위치·색으로 바로 그리기
   const preLeft=()=>S.preP||Math.max(0,S.pre-Date.now());
@@ -1381,11 +1394,11 @@ function openWo(id,rxT,light){const e=exOf(id),P=woParse(rxT,light),k=woKey(id);
     {const pa=el.querySelector('.eg-bg'),g=el.querySelector('.eg-tk'),L=pa.getTotalLength();let h='';for(let i=0;i<60;i++){const a=pa.getPointAtLength(L*i/60),b=pa.getPointAtLength((L*i/60+1)%L),dx=b.x-a.x,dy=b.y-a.y,n=Math.hypot(dx,dy)||1,nx=-dy/n,ny=dx/n,mj=i%5===0,r0=mj?-10:-5,r1=mj?10:5;h+=`<line${mj?' class="mj"':''} x1="${(a.x+nx*r0).toFixed(1)}" y1="${(a.y+ny*r0).toFixed(1)}" x2="${(a.x+nx*r1).toFixed(1)}" y2="${(a.y+ny*r1).toFixed(1)}"/>`}g.innerHTML=h}
     el.querySelector('#woX').onclick=closeWo;
     el.querySelector('#woGo').onclick=()=>{woBeep('tick');if(S.pre){S.preP=Math.max(1,S.pre-Date.now());S.pre=0;lock(false);return draw()}if(S.preP){S.pre=Date.now()+S.preP;S.preP=0;lock(true);return draw()}if(S.run){S.left=rem();S.run=false;lock(false);draw()}else if(S.left>=dur||S.left<=0)startPre();else goNow()};
-    el.querySelector('#woRs').onclick=()=>{S.pre=0;S.preP=0;S.left=dur;S.run=false;S.reps=0;S.sets=Array(P.set).fill(false);S.lastSec=-1;lock(false);woBeep('tick');sheet.classList.remove('f-rep','f-set','f-all');draw()};
-    el.querySelectorAll('.wo-sets [data-i]').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;S.sets[i]=!S.sets[i];draw()});
+    el.querySelector('#woRs').onclick=()=>{S.pre=0;S.preP=0;S.left=dur;S.run=false;S.reps=0;S.sets=Array(P.set).fill(false);S.lastSec=-1;lock(false);woBeep('tick');sheet.classList.remove('f-rep','f-set','f-all');draw();pgSave()};
+    el.querySelectorAll('.wo-sets [data-i]').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;S.sets[i]=!S.sets[i];draw();pgSave()});
     const ok=el.querySelector('#woOk'),un=el.querySelector('#woUndo');
-    if(ok)ok.onclick=()=>{st.done.add(id);st.dirty=true;closeWo();renderMission()};
-    if(un)un.onclick=()=>{st.done.delete(id);st.dirty=true;draw();renderMission()};
+    if(ok)ok.onclick=()=>{st.done.add(id);st.dirty=true;pgSave();closeWo();renderMission()};
+    if(un)un.onclick=()=>{st.done.delete(id);st.dirty=true;pgSave();draw();renderMission()};
     tick()}
   S.pre=0;S.preP=0;draw();woY=scrollY;document.documentElement.classList.add('wo-open');$('#wo').classList.add('on');clearInterval(woT);woT=setInterval(tick,40);
   if(!S.run&&!S.sets.every(Boolean)&&S.left>=dur)startPre();   // 열면 5초 준비 후 바로 시작
