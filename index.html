@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>보강기 파크</title>
 <meta http-equiv="Cache-Control" content="no-cache">
-<script>window.BUILD='20261208112904';
+<script>window.BUILD='20261208112953';
 (function(){var P=location.pathname;
 function chk(){fetch(P+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/window[.]BUILD='([0-9]+)'/);if(!m||m[1]===window.BUILD)return;
@@ -695,7 +695,7 @@ function poopOf(d){const days=(d&&d.days)||{},ks=Object.keys(days).filter(k=>isO
 // 달리기 인증: 시간·고도 달성률 중 낮은 쪽. 50~100% 1 · 100~110% 2 · 110% 초과 3
 function runPct(r){if(!r||typeof r!=='object'||r.am==null||!(+r.tm>0))return null;const pt=+r.am/+r.tm,pe=r.noEl?Infinity:+r.el>0?(+r.ae||0)/+r.el:0;return Math.min(pt,pe)}
 // 실제/목표 를 분수로
-const runFr=r=>{const f=(a,b,u)=>`<b>${+a}</b>/${+b}${u}`;return `<div class="rfr"><span>시간 ${f(r.am,r.tm,'분')}</span>${r.noEl?'<span class="mut">고도 없음</span>':`<span>고도 ${f(r.ae,r.el,'m')}</span>`}<small>실제 / 목표</small></div>`};
+const runFr=r=>{const f=(a,b,u)=>`<b>${+a}</b>/${+b}${u}`;return `<div class="rfr"><span>시간 ${f(r.am,r.tm,'분')}</span>${r.noEl?'<span class="mut">고도 없음</span>':`<span>고도 ${f(r.ae,r.el,'m')}</span>`}</div>`};
 const rbOfPct=q=>q==null||q<.5?0:q<1?1:q<=1.1?2:3;
 const runRb=r=>rbOfPct(runPct(r));
 const topItems=(items,n)=>Object.keys(items||{}).filter(id=>ITEM[id]).sort((a,b)=>ITEM[b].p-ITEM[a].p).flatMap(id=>Array(Math.min(MAXEA,items[id]|0)).fill(id)).slice(0,n);
