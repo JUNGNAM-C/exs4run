@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>보강기 파크</title>
 <meta http-equiv="Cache-Control" content="no-cache">
-<script>window.BUILD='20261208104928';
+<script>window.BUILD='20261208110712';
 (function(){var P=location.pathname;
 function chk(){fetch(P+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/window[.]BUILD='([0-9]+)'/);if(!m||m[1]===window.BUILD)return;
@@ -213,6 +213,22 @@ nav.tabs button{font-size:13.5px;padding:0 2px}
 .xchg span{flex:1}.xchg button{flex:none;background:var(--grn);color:var(--k);border:3px solid var(--k);box-shadow:0 3px 0 var(--k);min-height:44px;padding:0 12px;font-size:13.5px}
 .xchg button:disabled{background:var(--pan);color:var(--mut)}
 .shopmsg{min-height:1.5em;font-size:13px;color:var(--grn);margin:4px 0 8px}
+.runc{background:var(--pan);border:3px solid var(--k);box-shadow:0 4px 0 var(--k);padding:12px;margin:0 0 14px}.runc:empty{display:none}
+.runc h2{margin:0 0 6px}.runc p{margin:0 0 8px}
+.rg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 8px}.rg label{display:block;font-size:12.5px;color:var(--mut)}
+.rg span{display:flex;align-items:center;gap:6px;color:var(--ink);font-size:14px;margin-top:3px}
+.rg input{width:100%;min-width:0;min-height:44px;font:inherit;font-size:18px;padding:4px 8px;border:3px solid var(--k);background:#fff;color:#111}
+.rg input:disabled{background:#bbb;color:#666}
+.rno{display:flex;gap:8px;align-items:center;font-size:13px;margin:0 0 10px;min-height:32px}.rno input{width:20px;height:20px;accent-color:var(--grn)}
+.rbtn{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;background:var(--grn);color:var(--k);border:3px solid var(--k);box-shadow:0 3px 0 var(--k);font:inherit;font-size:15px;cursor:pointer}
+.rbtn.sub{background:var(--pan2);color:var(--ink)}.rbtn.off,.rbtn:disabled{background:var(--pan2);color:var(--mut);cursor:default}
+.rgoal{background:var(--pan2);border:3px solid var(--k);padding:8px 10px;font-size:14px;margin:0 0 10px}
+.rres{display:flex;gap:10px;align-items:flex-start}.rres>img{width:96px;flex:none;border:3px solid var(--k);background:#fff}.rres>div{flex:1;min-width:0}
+.rres .rg{grid-template-columns:1fr}.rpv{font-size:14px;color:var(--sky);margin:0 0 8px}.rpv b{color:var(--ink)}
+.rbusy{font-size:13px;color:var(--sky);margin:6px 0}.rmsg{font-size:13px;color:var(--grn);min-height:1.2em;margin:6px 0 0}.rmsg.bad{color:#ff6b6b}
+.rtab{font-size:11.5px;color:var(--mut);margin:6px 0 0}.rtab img{display:inline-block!important;vertical-align:-2px}
+.di-run{display:flex;gap:10px;border-bottom:2px dashed var(--pan2);padding:8px 0;font-size:13px}.di-run img{width:64px;flex:none;border:2px solid var(--k);cursor:zoom-in;background:#fff;align-self:flex-start}
+.di-run img.big{width:100%;cursor:zoom-out}.di-run.bigrow{flex-direction:column}.di-run small{display:block;color:var(--mut)}.di-run i{color:var(--org);font-style:normal}
 .shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:6px 0 10px}
 .ware{background:var(--pan);border:4px solid var(--k);box-shadow:0 4px 0 var(--k);padding:10px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
 .ware .pic{height:80px;padding-bottom:4px;display:flex;align-items:flex-end;justify-content:center;gap:2px}
@@ -344,13 +360,15 @@ button.mon{background:none;border:0;cursor:pointer;color:inherit;font:inherit}
 <section class="v" id="v-shop"><div class="wrap">
   <h1>공룡 마트</h1>
   <div class="wallet" id="wallet"></div>
+  <div class="runc" id="runBox"></div>
   <div id="shopNote"></div>
   <div class="shelf" id="shelf"></div>
   <details class="sw"><summary>똥은 어떻게 모아요?</summary><div class="card sm">
     <p style="margin:0 0 6px">미션에 성공한 날마다 공룡이 밥을 먹고 <b>똥 1개</b>를 눠요.</p>
     <p style="margin:0 0 6px">연속으로 성공하면 <b>무지개똥</b>이 나와요. 2일째 1개, 3일째 2개, 4일째 4개, 5일째부터는 매일 8개.</p>
     <p style="margin:0 0 6px">하루라도 쉬면 연속이 끊겨 처음부터 다시 쌓여요.</p>
-    <p style="margin:0">똥 5개는 무지개똥 1개로 바꿀 수 있어요. 물건은 종류마다 3개까지 살 수 있어요.</p></div></details>
+    <p style="margin:0 0 6px">똥 5개는 무지개똥 1개로 바꿀 수 있어요. 물건은 종류마다 3개까지 살 수 있어요.</p>
+    <p style="margin:0">달리기 인증: 목표 시간·고도를 먼저 저장하고, 달린 뒤 기록 캡처를 올려요. 시간·고도 중 <b>낮은 쪽</b> 달성률로 50~100% 1개, 100~110% 2개, 110% 넘으면 3개. 하루 한 번.</p></div></details>
 </div></section>
 
 <section class="v" id="v-me"><div class="wrap">
@@ -668,9 +686,14 @@ function poopOf(d){const days=(d&&d.days)||{},ks=Object.keys(days).filter(k=>isO
   const sh=d&&d.shop&&typeof d.shop==='object'?d.shop:{},items={},ex=Math.max(0,Math.floor(+sh.ex||0));
   if(sh.items&&typeof sh.items==='object')for(const k in sh.items){const id=k==='rbow'?'plane':k,c=Math.max(0,Math.floor(+sh.items[k]||0));if(ITEM[id]&&c)items[id]=Math.min(MAXEA,(items[id]||0)+c)}
   let spent=0;for(const id in items)spent+=ITEM[id].p*items[id];
+  const runs=d&&d.runs&&typeof d.runs==='object'?d.runs:{};for(const k in runs)rb+=runRb(runs[k]);
   const today=fmt(new Date()),y=fmt(addD(new Date(),-1)),liveRun=prev===today||prev===y?run:0;
   return {poo:Math.max(0,poo-ex*EXR),rb:Math.max(0,rb+ex-spent),items,ex,run:liveRun,doneToday:prev===today,todayRb:prev===today?rbFor(run):rbFor(prev===y?run+1:1)}}
 // 비싼 물건부터 n개 (같은 물건 여러 개 포함)
+// 달리기 인증: 시간·고도 달성률 중 낮은 쪽. 50~100% 1 · 100~110% 2 · 110% 초과 3
+function runPct(r){if(!r||typeof r!=='object'||r.am==null||!(+r.tm>0))return null;const pt=+r.am/+r.tm,pe=r.noEl?Infinity:+r.el>0?(+r.ae||0)/+r.el:0;return Math.min(pt,pe)}
+const rbOfPct=q=>q==null||q<.5?0:q<1?1:q<=1.1?2:3;
+const runRb=r=>rbOfPct(runPct(r));
 const topItems=(items,n)=>Object.keys(items||{}).filter(id=>ITEM[id]).sort((a,b)=>ITEM[b].p-ITEM[a].p).flatMap(id=>Array(Math.min(MAXEA,items[id]|0)).fill(id)).slice(0,n);
 const K='#07091a',SW='stroke="#07091a" stroke-width="2.5" stroke-linejoin="round"';
 const starPts=(cx,cy,R,r)=>[...Array(10)].map((_,i)=>{const a=-Math.PI/2+i*Math.PI/5,q=i%2?r:R;return (cx+q*Math.cos(a)).toFixed(1)+','+(cy+q*Math.sin(a)).toFixed(1)}).join(' ');
@@ -949,7 +972,7 @@ let buyArm=null,buyT=0,shopMsg='';
 const josa=(w,a,b)=>{const c=w.charCodeAt(w.length-1)-0xAC00;return w+(c>=0&&c<11172&&c%28?a:b)};
 const ZN={land:'육지',sea:'바다',sky:'하늘'};
 function renderShop(){const d=uid&&docs[uid];
-  if(!db||!d){$('#wallet').innerHTML='';$('#shelf').innerHTML='';$('#shopNote').innerHTML='<div class="card sm">로그인하면 똥을 모아 물건을 살 수 있어요.</div>';return}
+  if(!db||!d){$('#runBox').innerHTML='';$('#wallet').innerHTML='';$('#shelf').innerHTML='';$('#shopNote').innerHTML='<div class="card sm">로그인하면 똥을 모아 물건을 살 수 있어요.</div>';return}
   const e=poopOf(d),z=zoneOfIdx(me.dino);
   $('#wallet').innerHTML=`<div>무지개똥<b>${itemImg('rpoo',24)}${e.rb}</b></div><div>똥<b>${itemImg('poo',24)}${e.poo}</b></div><div>연속 성공<b>${e.run}일</b></div>`;
   const tip=e.doneToday?`오늘 받은 것: 똥 1개${e.todayRb?` · 무지개똥 ${e.todayRb}개`:''}. 내일도 성공하면 무지개똥 ${rbFor(e.run+1)}개!`:`오늘 미션에 성공하면 똥 1개${e.todayRb?` + 무지개똥 ${e.todayRb}개`:''}를 받아요.`;
@@ -957,6 +980,7 @@ function renderShop(){const d=uid&&docs[uid];
     <div class="xchg"><span>${itemImg('poo',18)} 똥 ${EXR}개 → ${itemImg('rpoo',18)} 무지개똥 1개</span><button id="xBtn" ${e.poo>=EXR&&canWrite?'':'disabled'}>바꾸기</button></div>
     <p class="shopmsg" id="shopMsg" role="status">${esc(shopMsg)}</p>
     <h2 style="margin-top:4px">${ZN[z]} 물건 <span class="sm mut">내 공룡이 사는 곳</span></h2>`;
+  {const a=document.activeElement;if(!(a&&a.tagName==='INPUT'&&a.type==='number'&&$('#runBox').contains(a)))renderRun()}
   $('#shelf').innerHTML=SHOP[z].map(([id,n,p])=>{const own=e.items[id]||0,full=own>=MAXEA,can=e.rb>=p&&!full&&canWrite;
     return `<div class="ware g-${z}"><div class="pic">${itemImg(id,64)}</div><div class="nm2">${n}</div><div class="pr">${itemImg('rpoo',16)}${p}</div><div class="own">${own?`가진 것 ${own}/${MAXEA}`:'아직 없어요'}</div>
       <button data-b="${id}" class="${buyArm===id&&can?'sure':''}" ${can?'':'disabled'}>${full?'다 샀어요':!can?`${p-e.rb}개 더 필요`:buyArm===id?'정말 살까요?':'사기'}</button></div>`}).join('');
@@ -965,6 +989,112 @@ function renderShop(){const d=uid&&docs[uid];
     if(cur.rb<ITEM[id].p||(cur.items[id]||0)>=MAXEA)return;
     if(buyArm!==id){buyArm=id;clearTimeout(buyT);buyT=setTimeout(()=>{buyArm=null;renderShop()},4000);renderShop();return}
     buyArm=null;shopWrite({...cur.items,[id]:(cur.items[id]||0)+1},cur.ex,`${josa(ITEM[id].n,'을','를')} 샀어요! 내 공룡 둘레와 게시판 마을에 나타나요.`)})}
+/* ---------- 달리기 인증 ---------- */
+let runSt={};
+const rClamp=(v,a,b)=>{v=Math.round(+v);return isFinite(v)?Math.max(a,Math.min(b,v)):null};
+const runImgOk=t=>typeof t==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(t);
+function renderRun(){const d=uid&&docs[uid];if(!db||!d){$('#runBox').innerHTML='';return}
+  const today=fmt(new Date()),runs=d.runs&&typeof d.runs==='object'?d.runs:{},r=runs[today]&&typeof runs[today]==='object'?runs[today]:null;
+  const last=Object.keys(runs).sort().reverse().map(k=>runs[k]).find(x=>x&&x.tm)||{};
+  const head=`<h2>달리기 인증 <span class="sm mut">무지개똥 받기</span></h2>`,tab=`<p class="rtab">시간·고도 중 낮은 쪽 달성률 · 50~100% ${itemImg('rpoo',14)}1 · 100~110% ${itemImg('rpoo',14)}2 · 110% 넘으면 ${itemImg('rpoo',14)}3 · 하루 한 번</p>`;
+  const gTxt=x=>`목표 <b>${x.tm}분</b>${x.noEl?' · 고도 없음':` · <b>${x.el}m</b>`}`;
+  if(r&&r.am!=null){const q=runPct(r),n=rbOfPct(q);
+    $('#runBox').innerHTML=head+`<div class="rres">${runImgOk(r.img)?`<img src="${r.img}" alt="오늘 인증 캡처">`:''}<div><div class="sm">${gTxt(r)}</div>
+      <div class="sm">실제 <b>${r.am}분</b>${r.noEl?'':` · <b>${r.ae}m</b>`}${r.ed?' <span class="mut">(직접 고침)</span>':''}</div>
+      <p class="rpv">달성률 <b>${Math.floor(q*100)}%</b> → ${n?`무지개똥 <b>${n}개</b> 받았어요!`:'50%가 안 돼서 이번엔 없어요.'}</p><div class="sm mut">오늘 인증 끝. 내일 또 도전해요.</div></div></div>`+tab;return}
+  if(!r||!r.tm){const g={tm:runSt.tm??last.tm??'',el:runSt.el??last.el??'',noEl:runSt.noEl??!!last.noEl};
+    $('#runBox').innerHTML=head+`<p class="sm">오늘 달릴 목표를 먼저 저장하세요. 저장하면 오늘은 바꿀 수 없어요.</p>
+      <div class="rg"><label>목표 시간<span><input id="rTm" type="number" inputmode="numeric" min="1" max="600" value="${esc(g.tm)}" placeholder="60">분</span></label>
+      <label>목표 고도(누적 상승)<span><input id="rEl" type="number" inputmode="numeric" min="1" max="10000" value="${g.noEl?'':esc(g.el)}" placeholder="${g.noEl?'—':'100'}" ${g.noEl?'disabled':''}>m</span></label></div>
+      <label class="rno"><input type="checkbox" id="rNo" ${g.noEl?'checked':''}>고도 없음 (평지·트레드밀은 시간만 봐요)</label>
+      <button class="rbtn" id="rGoal" ${canWrite?'':'disabled'}>목표 저장</button><p class="rmsg${runSt.bad?' bad':''}" role="status">${esc(runSt.msg||'')}</p>`+tab;
+    $('#rTm').oninput=e=>runSt.tm=e.target.value;$('#rEl').oninput=e=>runSt.el=e.target.value;
+    $('#rNo').onchange=e=>{runSt.noEl=e.target.checked;runSt.tm=$('#rTm').value;if(!e.target.checked&&runSt.el==null)runSt.el='';renderRun()};
+    $('#rGoal').onclick=()=>{const tm=rClamp($('#rTm').value,1,600),noEl=$('#rNo').checked,el=noEl?0:rClamp($('#rEl').value,1,10000);
+      if(!tm){runSt.msg='목표 시간을 분으로 적어 주세요.';runSt.bad=1;return renderRun()}
+      if(!noEl&&!el){runSt.msg='목표 고도를 적거나 “고도 없음”을 체크해 주세요.';runSt.bad=1;return renderRun()}
+      if($('#rGoal').dataset.sure!=='1'){$('#rGoal').dataset.sure='1';$('#rGoal').textContent=`목표 ${tm}분${noEl?'':` · ${el}m`} — 이대로 저장할까요?`;return}
+      runSave({tm,el,noEl},'목표를 저장했어요. 달린 뒤 기록 캡처를 올려 주세요.')};return}
+  // 목표 저장됨 → 캡처 올리기·확인
+  const q=runSt.img?runPct({...r,am:+runSt.am||0,ae:+runSt.ae||0}):null;
+  $('#runBox').innerHTML=head+`<div class="rgoal">오늘 ${gTxt(r)}</div>`+(runSt.img?`<div class="rres"><img src="${runSt.img}" alt="올린 캡처"><div>
+      ${runSt.busy?`<p class="rbusy">${esc(runSt.busy)}</p>`:`<div class="rg"><label>달린 시간<span><input id="rAm" type="number" inputmode="numeric" min="0" max="1440" value="${esc(runSt.am??'')}">분</span></label>
+      ${r.noEl?'':`<label>누적 상승 고도<span><input id="rAe" type="number" inputmode="numeric" min="0" max="20000" value="${esc(runSt.ae??'')}">m</span></label>`}</div>
+      <p class="rpv" id="rPv"></p><p class="sm mut" style="margin:0 0 8px">캡처에서 읽은 값이에요. 다르면 고쳐 주세요. 고친 값은 표시돼요.</p>
+      <button class="rbtn" id="rOk" ${canWrite?'':'disabled'}>인증하기</button>`}</div></div>`:'')+
+    `<label class="rbtn${runSt.busy?' off':runSt.img?' sub':''}" style="margin-top:10px">${runSt.img?'다른 캡처 고르기':'달린 기록 캡처 올리기'}<input type="file" accept="image/*" id="rFile" hidden ${runSt.busy?'disabled':''}></label>
+    <p class="rmsg${runSt.bad?' bad':''}" role="status">${esc(runSt.msg||'')}</p>`+tab;
+  $('#rFile').onchange=e=>{const f=e.target.files&&e.target.files[0];if(f)runRead(f)};
+  if(runSt.img&&!runSt.busy){const pv=()=>{const am=$('#rAm').value,ae=r.noEl?0:$('#rAe').value,q=runPct({...r,am:+am||0,ae:+ae||0}),n=rbOfPct(q);
+      $('#rPv').innerHTML=am===''||(!r.noEl&&ae==='')?'숫자를 채워 주세요.':`달성률 <b>${Math.floor(q*100)}%</b> → ${n?`무지개똥 <b>${n}개</b>`:'50% 미만이라 없음'}`};
+    $('#rAm').oninput=e=>{runSt.am=e.target.value;pv()};if(!r.noEl)$('#rAe').oninput=e=>{runSt.ae=e.target.value;pv()};pv();
+    $('#rOk').onclick=()=>{const am=rClamp($('#rAm').value,0,1440),ae=r.noEl?0:rClamp($('#rAe').value,0,20000);
+      if(am==null||(!r.noEl&&ae==null)){runSt.msg='달린 시간'+(r.noEl?'':'과 고도')+'를 숫자로 채워 주세요.';runSt.bad=1;return renderRun()}
+      const ed=am!==runSt.om||(!r.noEl&&ae!==runSt.oe),n=runRb({...r,am,ae});
+      runSave({...r,am,ae,ed,img:runSt.img,at:Date.now()},n?`무지개똥 ${n}개를 받았어요!`:'인증했어요. 다음엔 50% 넘게 달려 봐요!',1)}}}
+async function runRead(f){if(!/^image\//.test(f.type)&&!/\.(png|jpe?g|webp|heic)$/i.test(f.name)){runSt.msg='사진(캡처) 파일만 올릴 수 있어요.';runSt.bad=1;return renderRun()}
+  const url=URL.createObjectURL(f);runSt={...runSt,msg:'',bad:0,busy:'캡처를 여는 중…',am:'',ae:'',om:null,oe:null};
+  try{const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url});
+    {const w=Math.min(300,img.naturalWidth),h=Math.min(Math.round(img.naturalHeight*w/img.naturalWidth),700),c=document.createElement('canvas');c.width=w;c.height=h;
+      const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(img,0,0,img.naturalWidth,h*img.naturalWidth/w,0,0,w,h);runSt.img=c.toDataURL('image/jpeg',.6)}
+    runSt.busy='글자 읽는 도구를 불러오는 중… (처음 한 번은 조금 걸려요)';renderRun();
+    await loadJS('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js');
+    const o=await readRun(img,t=>{runSt.busy=t+'…';renderRun()});
+    runSt.om=o.min;runSt.oe=o.elev;runSt.am=o.min??'';runSt.ae=o.elev??'';
+    runSt.msg=o.min==null&&o.elev==null?'숫자를 찾지 못했어요. 직접 적어 주세요.':o.min==null?'시간을 찾지 못했어요. 직접 적어 주세요.':'';runSt.bad=o.min==null?1:0}
+  catch(e){runSt.msg='캡처를 읽지 못했어요. 숫자를 직접 적어 주세요.';runSt.bad=1;runSt.am=runSt.am||'';runSt.om=null;runSt.oe=null}
+  finally{URL.revokeObjectURL(url);runSt.busy='';renderRun()}}
+async function runSave(v,msg,done){const today=fmt(new Date()),old=docs[uid].runs&&typeof docs[uid].runs==='object'?docs[uid].runs:{},cut=fmt(addD(new Date(),-6)),runs={};
+  for(const k in old){const x=old[k];if(!x||typeof x!=='object')continue;runs[k]=k<cut&&x.img?(({img,...y})=>y)(x):x}   // 캡처는 최근 7일만
+  if(runs[today]&&runs[today].am!=null){runSt={msg:'오늘은 이미 인증했어요.'};return renderAll()}
+  runs[today]=v;const prev=docs[uid].runs;docs[uid]={...docs[uid],runs};runSt={msg,bad:0};document.activeElement&&document.activeElement.blur();renderAll();
+  try{await db.doc('logs/'+uid).update({runs})}catch(e){docs[uid]={...docs[uid],runs:prev};runSt={msg:'저장하지 못했어요. 다시 해 주세요.',bad:1};renderAll()}}
+/* 달리기 캡처에서 시간(분)·누적 상승(m)·날짜 읽기 */
+function runPrep(img,mode){const W0=img.naturalWidth,H0=img.naturalHeight,s=Math.min(3,Math.max(1,1300/W0)),W=Math.round(W0*s),H=Math.round(H0*s);
+  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(img,0,0,W,H);
+  const d=x.getImageData(0,0,W,H),a=d.data;let sum=0;for(let i=0;i<a.length;i+=4){const l=.299*a[i]+.587*a[i+1]+.114*a[i+2];a[i]=l;sum+=l}
+  const inv=sum/(a.length/4)<110;
+  for(let i=0;i<a.length;i+=4){let l=a[i];if(mode==='b')l=l>200?0:255;else{if(inv)l=255-l;l=Math.max(0,Math.min(255,(l-40)*1.5))}a[i]=a[i+1]=a[i+2]=l}
+  x.putImageData(d,0,0);return {c,s}}
+function runCrop(img,b,dark){const pad=Math.round((b.y1-b.y0)*.25),sx=Math.max(0,b.x0-pad),sy=Math.max(0,b.y0-pad),sw=Math.min(img.naturalWidth-sx,b.x1-b.x0+pad*2),sh=Math.min(img.naturalHeight-sy,b.y1-b.y0+pad*2);
+  const sc=Math.max(1,Math.min(5,130/sh)),c=document.createElement('canvas');c.width=Math.round(sw*sc)+40;c.height=Math.round(sh*sc)+40;const x=c.getContext('2d');
+  x.fillStyle=dark?'#000':'#fff';x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality='high';x.drawImage(img,sx,sy,sw,sh,20,20,sw*sc,sh*sc);
+  if(dark){const d=x.getImageData(0,0,c.width,c.height),a=d.data;for(let i=0;i<a.length;i+=4){a[i]=255-a[i];a[i+1]=255-a[i+1];a[i+2]=255-a[i+2]}x.putImageData(d,0,0)}return c}
+const runFix=t=>String(t).replace(/[Oo]/g,'0').replace(/[Il|]/g,'1').replace(/[’‘`´]/g,"'").replace(/[“”″]/g,'"');
+// 시간 글자 → 분 (h:mm:ss · mm:ss · h:mm'ss)
+function runMin(t){t=runFix(t);let m=t.match(/(\d{1,2})[:.](\d{2})['′:](\d{2})/);if(m)return +m[1]*60+ +m[2]+ +m[3]/60;
+  m=t.match(/(\d{1,3}):(\d{2})(?![\d'"])/);if(m)return +m[1]+ +m[2]/60;
+  m=t.match(/(\d{1,2})\s*시간\s*(\d{1,2})\s*분/);if(m)return +m[1]*60+ +m[2];m=t.match(/(\d{1,3})\s*분/);if(m)return +m[1];return null}
+function runElev(t){t=runFix(t);const m=t.match(/(\d{1,2}[,.]\d{3}|\d{1,4})\s*m?(?![\w\/])/i);return m?+m[1].replace(/[,.]/g,''):null}
+async function readRun(img,onStep){const k=await Tesseract.createWorker('kor+eng'),e=await Tesseract.createWorker('eng');
+  await e.setParameters({tessedit_char_whitelist:"0123456789:,.'m",tessedit_pageseg_mode:'7'});try{return await readRun2(img,onStep,k,e)}finally{k.terminate();e.terminate()}}
+async function readRun2(img,onStep,k,e){const W=img.naturalWidth,H=img.naturalHeight,words=[];let text='';
+  // 어두운 화면인지
+  const c0=document.createElement('canvas');c0.width=40;c0.height=40;const x0=c0.getContext('2d');x0.drawImage(img,0,0,40,40);let sm=0;const a0=x0.getImageData(0,0,40,40).data;for(let i=0;i<a0.length;i+=4)sm+=.299*a0[i]+.587*a0[i+1]+.114*a0[i+2];const dark=sm/1600<110;
+  for(const mode of ['n','b']){onStep&&onStep(mode==='n'?'글자 읽는 중 1/3':'글자 읽는 중 2/3');const {c,s}=runPrep(img,mode),r=await k.recognize(c,{},{blocks:true});text+='\n'+r.data.text;
+    r.data.blocks.forEach(b=>b.paragraphs.forEach(p=>p.lines.forEach((l,li)=>l.words.forEach((w,wi)=>{const t=w.text.trim();if(t)words.push({t,x0:w.bbox.x0/s,y0:w.bbox.y0/s,x1:w.bbox.x1/s,y1:w.bbox.y1/s,ln:mode+li+'_'+l.bbox.y0,wi,mode})}))))}
+  const isClock=w=>{const same=words.filter(o=>o.ln===w.ln);const i=same.indexOf(w),prv=same[i-1],nxt=same[i+1];
+    return w.y0<H*.05||(prv&&/오전|오후|@|-|AM|PM/i.test(prv.t))||(nxt&&/^[-–~]/.test(nxt.t))||/^-/.test(w.t)};
+  const isPace=w=>{const same=words.filter(o=>o.ln===w.ln),nxt=same[same.indexOf(w)+1];return /["'′″]\s*$|\d'\d{2}"?$/.test(runFix(w.t))&&!/:\d{2}'\d{2}/.test(runFix(w.t))||(nxt&&/\/\s*k|km|\/xm|\/…/i.test(nxt.t))};
+  const lineBox=w=>{const same=words.filter(o=>o.ln===w.ln);let b={x0:w.x0,y0:w.y0,x1:w.x1,y1:w.y1};const i=same.indexOf(w),n=same[i+1];
+    if(n&&/^m$/i.test(n.t)&&n.x0-w.x1<(w.y1-w.y0)*1.5)b={x0:b.x0,y0:Math.min(b.y0,n.y0),x1:n.x1,y1:Math.max(b.y1,n.y1)};return b};
+  const near=(lab,ok)=>{const lc=(lab.x0+lab.x1)/2,lh=lab.y1-lab.y0;let best=null,bd=1e9;
+    words.forEach(w=>{if(!/\d/.test(w.t)||!ok(w))return;const wc=(w.x0+w.x1)/2,dy=w.y0>lab.y0?w.y0-lab.y1:lab.y0-w.y1;
+      const hx=Math.min(Math.abs(w.x0-lab.x0),Math.abs(wc-lc));if(hx>W*.13||dy<-lh*.3||dy>Math.max(lh*4,H*.06))return;const d=dy+hx*.5;if(d<bd){bd=d;best=w}});return best};
+  const reread=async(w)=>{const b=lineBox(w);try{const r=await e.recognize(runCrop(img,b,dark));return r.data.text.trim()}catch(_){return ''}};
+  onStep&&onStep('글자 읽는 중 3/3');
+  // 시간
+  let min=null,minSrc='';const tl=words.filter(w=>/시간/.test(w.t));
+  for(const lab of tl){const v=near(lab,w=>runMin(w.t)!=null&&!isClock(w)&&!isPace(w));if(v){const rr=await reread(v);min=runMin(rr)??runMin(v.t);minSrc='이름표';break}}
+  if(min==null){const C=words.filter(w=>/\d[:]\d{2}/.test(runFix(w.t))&&!isClock(w)&&!isPace(w)&&runMin(w.t)!=null).sort((a,b)=>(b.y1-b.y0)-(a.y1-a.y0));
+    if(C[0]){const rr=await reread(C[0]);min=runMin(rr)??runMin(C[0].t);minSrc='숫자 모양'}}
+  // 고도(누적 상승)
+  let elev=null,elevSrc='';const el=words.filter(w=>/상승|고도|ascent|elev/i.test(w.t));
+  for(const lab of el){const v=near(lab,w=>!/:/.test(w.t)&&!isPace(w)&&!/km|bpm|spm|kcal/i.test(w.t));if(v){const rr=await reread(v);elev=runElev(rr)??runElev(v.t);elevSrc='이름표';break}}
+  if(elev==null){const C=words.filter(w=>{const same=words.filter(o=>o.ln===w.ln),n=same[same.indexOf(w)+1];return /^[\dOo][\d,]*m?$/.test(w.t)&&(/\dm$/.test(w.t)||(n&&/^m$/i.test(n.t)))&&w.y0>H*.3});
+    if(C[0]){const rr=await reread(C[0]);elev=runElev(rr)??runElev(C[0].t);elevSrc='숫자 모양'}}
+  return {min:min==null?null:Math.floor(min),elev,minSrc,elevSrc}}
+
 async function shopWrite(items,ex,msg){const shop={items,ex},prev=docs[uid].shop;docs[uid]={...docs[uid],shop};shopMsg=msg;renderAll();
   try{await db.doc('logs/'+uid).update({shop})}catch(e){docs[uid]={...docs[uid],shop:prev};shopMsg='저장하지 못했어요. 다시 해 주세요.';renderAll()}
   clearTimeout(buyT);buyT=setTimeout(()=>{shopMsg='';if($('#shopMsg'))$('#shopMsg').textContent=''},5000)}
@@ -1038,9 +1168,12 @@ function openDino(u){const d=docs[u];if(!d)return;const days=d.days||{},p=petSta
     ${topItems(eco.items,99).length?`<div class="di-items">${topItems(eco.items,99).map(id=>itemImg(id,34)).join('')}</div>`:''}
     <div class="sm mut">이번 주</div><div class="di-wk">${wd.map((x,i)=>`<div>${DOW[(i+1)%7]}<br><span class="dot${isOk(days[x])?' s':days[x]?' p':''}"></span></div>`).join('')}</div>
     <div class="sm mut">${p.next?`다음 단계 ${STAGE[p.stage+1]}까지 밥 ${Math.ceil((p.next-p.pts)*2)/2}그릇`:'다 자란 어른 공룡이에요.'}</div>
+    ${(()=>{const R=Object.entries(d.runs&&typeof d.runs==='object'?d.runs:{}).filter(([k,r])=>r&&typeof r==='object'&&r.am!=null).sort((a,b)=>a[0]<b[0]?1:-1);
+      return R.length?`<h3>달리기 인증 ${R.length}</h3>`+R.slice(0,30).map(([k,r])=>{const q=runPct(r);return `<div class="di-run">${runImgOk(r.img)?`<img src="${r.img}" alt="${dd(k)} 인증 캡처">`:''}<div><small>${dd(k)}</small>목표 ${+r.tm}분${r.noEl?' · 고도 없음':` · ${+r.el}m`}<br>실제 ${+r.am}분${r.noEl?'':` · ${+r.ae}m`}${r.ed?' <i>(직접 고침)</i>':''}<br>달성 ${Math.floor(q*100)}% · 무지개똥 ${rbOfPct(q)}개</div></div>`}).join(''):''})()}
     <h3>남긴 메모 ${memos.length}</h3>${memos.length?memos.map(([k,e])=>`<div class="di-memo"><small>${dd(k)}</small>${esc(e.memo)}</div>`).join(''):'<p class="sm mut">아직 남긴 메모가 없어요.</p>'}
     <h3>운동 기록</h3>${recs.length?recs.slice(0,60).map(([k,e])=>{const done=Array.isArray(e.done)?e.done:[],ex=Array.isArray(e.ex)?e.ex:done,M=menuOf(e.m),ok=isOk(e),l=lvOk(e.lv);
       return `<div class="di-rec"><div class="h"><span class="chip c${l}">${LV[l]}</span><span class="chip ${ok?'ok-b':'pt-b'}">${ok?'미션 성공':`${done.length}/${ex.length}`}</span><span class="t">${dd(k)}</span></div><div>${esc(wkC(e.wk))}주차 · ${M?M.n:'미션'} — ${esc(EX.filter(x=>done.includes(x.id)).map(x=>x.n).join(' · '))}</div></div>`}).join(''):'<p class="sm mut">아직 기록이 없어요.</p>'}</div>`;
+  $('#dinfoBody').querySelectorAll('.di-run img').forEach(im=>im.onclick=()=>{im.classList.toggle('big');im.parentNode.classList.toggle('bigrow')});
   $('#diX').onclick=closeDino;$('#dinfo').classList.add('on');$('#dinfoBody').scrollTop=0;
   {const h=$('#diT'),fit=()=>{let f=20;h.style.fontSize=f+'px';const r=document.createRange();r.selectNodeContents(h);while(r.getBoundingClientRect().width>h.clientWidth-3&&f>10){f-=.5;h.style.fontSize=f+'px'}};fit();requestAnimationFrame(fit)}}
 function closeDino(){$('#dinfo').classList.remove('on')}
