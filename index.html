@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>보강기 파크</title>
 <meta http-equiv="Cache-Control" content="no-cache">
-<script>window.BUILD='20261208142322';
+<script>window.BUILD='20261208143558';
 (function(){var P=location.pathname;
 function chk(){fetch(P+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/window[.]BUILD='([0-9]+)'/);if(!m||m[1]===window.BUILD)return;
@@ -232,9 +232,9 @@ nav.tabs button{font-size:13.5px;padding:0 2px}
 .di-run{display:flex;gap:10px;border-bottom:2px dashed var(--pan2);padding:8px 0;font-size:13px}.di-run img{width:64px;flex:none;border:2px solid var(--k);cursor:zoom-in;background:#fff;align-self:flex-start}
 .di-run img[data-pf]{min-height:80px}.di-run img.big{width:100%;cursor:zoom-out}.di-run.bigrow{flex-direction:column}.di-run small{display:block;color:var(--mut)}.di-run i{color:var(--org);font-style:normal}
 /* 풍선 가챠 */
-.bln{position:absolute;z-index:4;pointer-events:none;line-height:0;transform:translateX(-86%);transform-origin:86% 100%;animation:blnSw 3.2s ease-in-out infinite}
-.bln svg{width:100%;height:100%;overflow:visible;display:block}
-@keyframes blnSw{0%,100%{transform:translateX(-86%) rotate(-4deg)}50%{transform:translateX(-86%) rotate(4deg)}}
+.bln{position:absolute;z-index:4;pointer-events:none;line-height:0;transform:translateX(-78%);transform-origin:78% 100%;animation:blnSw 3.2s ease-in-out infinite}
+.bln img{width:100%;height:100%}
+@keyframes blnSw{0%,100%{transform:translateX(-78%) rotate(-4deg)}50%{transform:translateX(-78%) rotate(4deg)}}
 @media (prefers-reduced-motion:reduce){.bln{animation:none}}
 .gacha{background:var(--pan);border:4px solid var(--k);box-shadow:0 4px 0 var(--k);padding:12px 10px;margin:6px 0 12px;text-align:center}
 .gm{width:150px;margin:0 auto 10px;position:relative}
@@ -258,7 +258,7 @@ nav.tabs button{font-size:13.5px;padding:0 2px}
 .gGo:disabled{background:var(--pan2);color:var(--mut);box-shadow:none}
 .gres{margin:12px 0 0;background:var(--k);padding:12px 8px;animation:gPop .35s ease-out}
 @keyframes gPop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
-.gres .big{width:96px;height:150px;margin:0 auto 4px}.gres .big svg{width:100%;height:100%;overflow:visible}
+.gres .big{width:96px;margin:0 auto 6px}.gres .big img{width:100%;height:auto}
 .gres .tier{display:inline-block;font-size:13px;border:2px solid currentColor;padding:1px 8px;margin:0 0 4px}
 .gres h3{margin:2px 0;font-size:18px;color:#fff;font-weight:400}.gres p{margin:4px 0 8px;font-size:13px;color:var(--mut)}
 .gres button{background:var(--grn);color:var(--k);border:3px solid var(--k);min-height:44px;padding:0 14px;font-size:14px}
@@ -267,12 +267,12 @@ nav.tabs button{font-size:13.5px;padding:0 2px}
 .gcol .row>b{flex:none;width:26px;height:26px;line-height:22px;text-align:center;border:3px solid currentColor;background:var(--k);font-size:14px;font-weight:400;margin-top:6px}
 .gcol .chips{flex:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:5px}
 .gcol .chip2{background:var(--pan);border:3px solid var(--k);padding:4px 2px 3px;font-size:10.5px;line-height:1.2;color:var(--ink);text-align:center;word-break:keep-all;min-height:100px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;position:relative}
-.gcol .chip2 .bb{width:46px;height:64px}.gcol .chip2 .bb svg{width:100%;height:100%}
+.gcol .chip2 .bb{width:44px}.gcol .chip2 .bb img{width:100%;height:auto}
 .gcol .chip2.no{color:var(--mut);background:var(--pan2)}
 .gcol .chip2.on{background:#3b2f00;border-color:var(--yel);box-shadow:0 0 0 2px var(--k)}
 .gcol .chip2 i{position:absolute;top:2px;right:3px;font-style:normal;color:var(--yel);font-size:10px}
 .di-bal{display:flex;flex-wrap:wrap;gap:2px;background:var(--k);padding:6px;margin:0 0 10px;align-items:flex-end}
-.di-bal span{width:32px;height:45px}.di-bal span svg{width:100%;height:100%}
+.di-bal span{width:32px}.di-bal span img{width:100%;height:auto}
 /* 무지개똥 탑 */
 .pile{display:flex;flex-direction:column;align-items:center;line-height:0;pointer-events:none}
 
@@ -710,7 +710,7 @@ const BR=[['arc','S','아크테릭스',"ARC'TERYX",'#1c1c1c','#fff'],['odl','S',
   ['mb','B','몽벨','mont-bell','#0070b8','#fff'],['bd','B','블랙다이아몬드','Black Diamond','#111','#fff'],['sal','B','살로몬','SALOMON','#1d3c78','#fff'],['fj','B','피엘라벤','FJÄLLRÄVEN','#c8102e','#fff'],['hag','B','하글로프스','HAGLÖFS','#e2231a','#fff'],['mtn','B','몬테인','MONTANE','#f39200','#1a1a1a'],['mil','B','밀레','MILLET','#e30613','#fff'],['tb','B','티톤브로스','Teton Bros.','#2f4f4f','#fff'],
   ['tnf','C','노스페이스','THE NORTH FACE','#e4002b','#fff'],['kol','C','코오롱스포츠','KOLON SPORT','#111','#fff'],['by','C','블랙야크','BLACKYAK','#111','#ffd400'],['k2','C','K2','K2','#e60012','#fff'],['nep','C','네파','NEPA','#00498f','#fff'],['col','C','컬럼비아','Columbia','#0072ce','#fff'],['trk','C','트렉스타','TREKSTA','#004b87','#fff'],['dec','C','데카트론','DECATHLON','#0082c3','#fff'],
   ['nik','D','나이키','NIKE','#111','#fff'],['adi','D','아디다스','adidas','#111','#fff'],['nb','D','뉴발란스','New Balance','#c8102e','#fff'],['pro','D','프로스펙스','PROSPECS','#002d72','#fff'],['asi','D','아식스','ASICS','#001e62','#fff'],['fil','D','필라','FILA','#002d62','#fff'],['hok','D','호카','HOKA','#1d4fd8','#fff'],['pum','D','퓨마','PUMA','#111','#fff']];
-const LOGO={"adi": "logos/adi.svg", "arc": "logos/arc.svg", "asi": "logos/asi.svg", "bd": "logos/bd.svg", "by": "logos/by.svg", "col": "logos/col.svg", "dec": "logos/dec.svg", "fil": "logos/fil.svg", "fj": "logos/fj.svg", "hag": "logos/hag.png", "hok": "logos/hok.svg", "kla": "logos/kla.svg", "kol": "logos/kol.svg", "mam": "logos/mam.svg", "mb": "logos/mb.svg", "meq": "logos/meq.svg", "mhw": "logos/mhw.png", "mil": "logos/mil.svg", "mtn": "logos/mtn.png", "mtu": "logos/mtu.svg", "nb": "logos/nb.svg", "nep": "logos/nep.png", "nik": "logos/nik.svg", "odl": "logos/odl.png", "ord": "logos/ord.png", "pat": "logos/pat.svg", "pro": "logos/pro.png", "pum": "logos/pum.svg", "rab": "logos/rab.jpg", "sal": "logos/sal.svg", "tb": "logos/tb.png", "tnf": "logos/tnf.svg", "trk": "logos/trk.png"};   // 공식 홈페이지·위키백과의 로고 (없으면 글씨)
+const LOGO={"adi": "logos/adi.svg", "arc": "logos/arc.svg", "asi": "logos/asi.svg", "bd": "logos/bd.svg", "by": "logos/by.svg", "col": "logos/col.svg", "dec": "logos/dec.svg", "fil": "logos/fil.svg", "fj": "logos/fj.svg", "hag": "logos/hag.png", "hok": "logos/hok.svg", "k2": "logos/k2.svg", "kla": "logos/kla.svg", "kol": "logos/kol.svg", "mam": "logos/mam.svg", "mb": "logos/mb.svg", "meq": "logos/meq.svg", "mhw": "logos/mhw.png", "mil": "logos/mil.svg", "mtn": "logos/mtn.png", "mtu": "logos/mtu.svg", "nb": "logos/nb.svg", "nep": "logos/nep.png", "nik": "logos/nik.svg", "odl": "logos/odl.png", "ord": "logos/ord.png", "pat": "logos/pat.svg", "pro": "logos/pro.png", "pum": "logos/pum.svg", "rab": "logos/rab.jpg", "sal": "logos/sal.svg", "tb": "logos/tb.png", "tnf": "logos/tnf.svg", "trk": "logos/trk.png"};   // 공식 홈페이지·위키백과의 로고 (없으면 글씨)
 const BRAND={};BR.forEach(([id,t,n,m,bg,fg])=>BRAND[id]={id,t,n,m,bg,fg});
 const TIERS=['S','A','B','C','D'],TCOL={S:'#ffd400',A:'#d58cff',B:'#6fb6ff',C:'#7fe08a',D:'#c9c9c9'};
 // 넣은 무지개똥 수별 티어 확률(%) S·A·B·C·D
@@ -719,23 +719,34 @@ function gachaPick(n){const w=GODDS[n]||GODDS[1],r=(crypto.getRandomValues(new U
   for(let i=0;i<5;i++){a+=w[i];if(r<a){t=TIERS[i];break}}
   const L=BR.filter(b=>b[1]===t);return L[crypto.getRandomValues(new Uint32Array(1))[0]%L.length][0]}
 // 풍선 그림 (줄 포함, 오른쪽 아래 끝이 꼬리에 묶이는 곳). 크기는 감싼 칸이 정함
-function balSVG(id,noLine){const b=BRAND[id];if(!b)return '';const bg=b.bg,fg=b.fg,txt=b.m,tc=TCOL[b.t],lg=LOGO[id];
-  const L=txt.length,fs=lg?(L<=8?7:5.6):L<=3?16:L<=7?11:L<=11?9:7.5,tl=lg?Math.min(40,Math.max(fs*.62*L,8)):Math.min(42,Math.max(fs*.62*L,10)),ty=lg?54:36+fs*.36;
-  const O='M30 2C13 2 4 16 4 33C4 53 18 70 30 76C42 70 56 53 56 33C56 16 47 2 30 2Z';
-  return `<svg viewBox="0 0 60 ${noLine?84:112}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${noLine?'':`<path d="M30 84 Q 24 96 40 102 T 52 112" fill="none" stroke="#111" stroke-width="3"/><path d="M30 84 Q 24 96 40 102 T 52 112" fill="none" stroke="#e8e8e8" stroke-width="1.4"/>`}
-    <path d="${O}" fill="${bg}" stroke="#111" stroke-width="3"/>
-    ${b.t==='S'?`<path d="${O}" fill="none" stroke="${tc}" stroke-width="1.6" transform="translate(30 39) scale(.86) translate(-30 -39)"/>`:''}
-    <path d="M14 14Q18 8 24 7" stroke="#fff" stroke-opacity=".55" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-    <path d="M25 82L30 75L35 82Z" fill="${bg}" stroke="#111" stroke-width="2.4" stroke-linejoin="round"/>
-    ${lg?`<rect x="6" y="13" width="48" height="38" rx="11" fill="#fff" stroke="#111" stroke-width="1.5"/><image href="${lg}" x="9" y="16" width="42" height="32" preserveAspectRatio="xMidYMid meet"/>`:''}
-    ${lg?'':`<text x="30" y="${ty}" text-anchor="middle" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic',Arial,sans-serif" font-weight="800" font-size="${fs}" fill="${fg}"${L>2?` textLength="${tl.toFixed(1)}" lengthAdjust="spacingAndGlyphs"`:''}>${esc(txt)}</text>`}
-    <text x="30" y="${lg?63:62}" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="7" fill="${tc}">${b.t}</text></svg>`}
+// 풍선: 티어 색 풍선 + 한 가지 색 로고. 공룡과 같은 픽셀 크기(그림 폭 40칸 기준)로 그려요. 16칸 × 27칸(줄 포함)
+const TBAL={S:['#ececec','#ffffff','#111'],A:['#e23b3b','#ff8a80','#fff'],B:['#3b7be2','#8fb8ff','#fff'],C:['#36b25a','#8be3a2','#fff'],D:['#f2c230','#fff1a8','#111']};
+const BW=16,BH=27,BHN=22,BALPX={},LOGOIM={},LOGOCOL={pat:1};   // pat: 원래 색 그대로
+function logoIm(id){if(LOGOIM[id]||!LOGO[id])return;const im=new Image();LOGOIM[id]=im;
+  im.onload=()=>{im.ok=1;delete BALPX[id];delete BALPX[id+'n'];clearTimeout(pixT);pixT=setTimeout(renderAll,40)};im.src=LOGO[id]}
+function balDraw(id,noLine){const b=BRAND[id],[bg,hi,lc]=TBAL[b.t],H=noLine?BHN:BH,S=2,c=document.createElement('canvas');c.width=BW*S;c.height=H*S;const g=c.getContext('2d');
+  const F=new Set(),k=(x,y)=>x+','+y,px=(x,y,col)=>{g.fillStyle=col;g.fillRect(x*S,y*S,S,S)};
+  for(let y=0;y<20;y++)for(let x=0;x<BW;x++){const cy=9.5;let rx=6.7;if(y+.5>cy+2)rx*=1-(y+.5-cy-2)/6.6*.42;const dx=(x+.5-8)/rx,dy=(y+.5-cy)/8.6;if(dx*dx+dy*dy<=1)F.add(k(x,y))}
+  [[7,19],[8,19],[6,20],[7,20],[8,20],[9,20]].forEach(([x,y])=>F.add(k(x,y)));
+  for(let y=0;y<22;y++)for(let x=0;x<BW;x++){if(F.has(k(x,y)))px(x,y,bg);else if(F.has(k(x+1,y))||F.has(k(x-1,y))||F.has(k(x,y+1))||F.has(k(x,y-1)))px(x,y,'#111')}
+  [[4,4],[4,5],[5,3]].forEach(([x,y])=>px(x,y,hi));
+  if(!noLine)[[8,22],[9,23],[10,24],[11,25],[12,26]].forEach(([x,y])=>px(x,y,'#e8e8e8'));
+  // 로고: 칸의 절반 크기 점으로, 한 가지 색 (흰 바탕이 있는 그림은 바탕을 빼고)
+  const im=LOGOIM[id];if(im&&im.ok&&im.naturalWidth){try{const bw=20,bh=17,sc=Math.min(bw/im.naturalWidth,bh/im.naturalHeight),w=Math.max(1,Math.round(im.naturalWidth*sc)),h=Math.max(1,Math.round(im.naturalHeight*sc));
+    const o=document.createElement('canvas');o.width=w;o.height=h;const og=o.getContext('2d');og.drawImage(im,0,0,w,h);const d=og.getImageData(0,0,w,h).data,at=(x,y)=>(y*w+x)*4;
+    const cs=[at(0,0),at(w-1,0),at(0,h-1),at(w-1,h-1)],opq=cs.every(q=>d[q+3]>200),kc=opq?[0,1,2].map(n=>cs.reduce((a,q)=>a+d[q+n],0)/4):null;
+    const col=LOGOCOL[id],ox=16-Math.round(w/2),oy=20-Math.round(h/2);g.fillStyle=lc;
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++){const q=at(x,y);if(d[q+3]<=(col?110:45))continue;if(!col&&kc&&Math.abs(d[q]-kc[0])+Math.abs(d[q+1]-kc[1])+Math.abs(d[q+2]-kc[2])<90)continue;if(col)g.fillStyle=`rgb(${d[q]},${d[q+1]},${d[q+2]})`;g.fillRect(ox+x,oy+y,1,1)}}catch(e){}}
+  else{g.fillStyle=lc;g.font='bold 9px Arial,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(b.m.length<=3?b.m:b.m.slice(0,3),16,20)}
+  return c.toDataURL()}
+function balSVG(id,noLine){if(!BRAND[id])return '';const key=id+(noLine?'n':'');logoIm(id);
+  const ready=!LOGO[id]||(LOGOIM[id]&&LOGOIM[id].ok);if(!BALPX[key]||!ready)BALPX[key]=balDraw(id,noLine);
+  return `<img class="px" src="${BALPX[key]}" alt="">`}
 // 공룡 꼬리 끝(그림 왼쪽 끝) 위치(%): 픽셀에서 찾고, 없으면 대략
 const TAIL={};
 function tailPos(idx,stage){const t=TAIL[idx+'-'+stage];if(t)return t;return stage<=1?{l:30,b:45}:{l:14,b:30}}
-// 꼬리에 단 풍선 (px: 공룡 그림 크기)
-function balOn(id,idx,stage,px){if(!BRAND[id])return '';const t=tailPos(idx,stage),w=Math.max(24,Math.round(px*.34));
-  return `<span class="bln" style="left:${t.l.toFixed(1)}%;bottom:${t.b.toFixed(1)}%;width:${w}px;height:${Math.round(w*112/60)}px" aria-label="${esc(BRAND[id].n)} 풍선">${balSVG(id)}</span>`}
+function balOn(id,idx,stage,px){if(!BRAND[id])return '';const t=tailPos(idx,stage),w=px*BW/40;
+  return `<span class="bln" style="left:${t.l.toFixed(1)}%;bottom:${t.b.toFixed(1)}%;width:${w.toFixed(1)}px;height:${(w*BH/BW).toFixed(1)}px" aria-label="${esc(BRAND[id].n)} 풍선">${balSVG(id)}</span>`}
 const zoneOfIdx=i=>{const g=GROUP(i);return g==='하늘'?'sky':g==='바다'?'sea':'land'};
 const rbFor=run=>run>=2?Math.min(RBCAP,2**(run-2)):0;
 // 미션 성공한 날마다 똥 1, 연속 2일째부터 무지개똥 1·2·4·8(상한). 남은 개수 = 번 것 + 교환 - 가챠
@@ -771,7 +782,7 @@ function pxi(key,svg,R,VH){const H=VH?Math.round(R*VH/48):R,raw='data:image/svg+
       clearTimeout(pixT);pixT=setTimeout(renderAll,40)};
     im.onerror=()=>{PIX[key]=raw};im.src=raw}
   return PIX[key]||raw}
-const itemImg=(id,px,cls)=>ISVG[id]?`<img class="px it-i${cls?' '+cls:''}" src="${pxi('i-'+id,ISVG[id](),id==='poo'?18:id==='rpoo'?32:28)}" width="${px}" height="${px}" style="width:${px}px;height:${px}px" alt="">`:'';
+const itemImg=(id,px,cls,R)=>ISVG[id]?`<img class="px it-i${cls?' '+cls:''}" src="${pxi('i-'+id+(R?'-'+R:''),ISVG[id](),R||(id==='poo'?18:id==='rpoo'?32:28))}" width="${px}" height="${px}" style="width:${px}px;height:${px}px" alt="">`:'';
 // 공룡 그림 안에서 머리 꼭대기 위치(%): 단계별 크기와 종류(목 긴 공룡, 바다·하늘)에 맞춤
 function headPos(idx,stage){const k=KIND[idx]||'t';
   // 이마(머리 꼭대기) 좌표: 공룡 그림(120×120) 기준, 단계별 확대 비율 적용
@@ -785,8 +796,8 @@ function headPos(idx,stage){const k=KIND[idx]||'t';
   const tp=TOPS[idx+'-'+stage];if(tp){const c=Math.min(39,Math.max(0,Math.floor(X/3))),t=Math.min(tp[c],tp[Math.min(39,c+1)]);if(t<40)Y=t*3+1}
   return {b:(120-Y)/1.2,l:X/1.2}}
 // 머리 위 무지개똥 탑: 5개까지 쌓고 넘치면 숫자 (idx·stage를 주면 그 공룡 머리 위에 올림)
-const pile=(rb,px,idx,stage)=>{if(!(rb>0))return '';const h=idx==null?null:headPos(idx,stage);
-  return `<span class="pile"${h?` style="position:absolute;left:${h.l.toFixed(0)}%;bottom:${Math.min(97,h.b).toFixed(0)}%;transform:translateX(-50%);z-index:3"`:''} aria-label="무지개똥 ${rb}개"><i>${rb}</i>${itemImg('rpoo',px||16)}</span>`}
+const pile=(rb,px,idx,stage,dpx)=>{if(!(rb>0))return '';const h=idx==null?null:headPos(idx,stage);
+  return `<span class="pile"${h?` style="position:absolute;left:${h.l.toFixed(0)}%;bottom:${Math.min(97,h.b).toFixed(0)}%;transform:translateX(-50%);z-index:3"`:''} aria-label="무지개똥 ${rb}개"><i>${rb}</i>${itemImg('rpoo',px||16,0,idx==null?0:Math.max(6,Math.round((px||16)*40/(dpx||240))))}</span>`}
 // 이름이 한 줄에 다 들어가도록 글자 크기 줄이기 (보이는 화면에서만 잴 수 있음)
 function fitNames(root){root&&root.querySelectorAll('.lbl .nk').forEach(n=>{const w=n.clientWidth;if(!w)return;let f=11;n.style.fontSize=f+'px';while(n.scrollWidth>w&&f>6.5){f-=.25;n.style.fontSize=f+'px'}})}
 addEventListener('resize',()=>{fitNames(document.querySelector('#town'));fitNames(document.querySelector('.gtown'))});
