@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>보강기 파크</title>
 <meta http-equiv="Cache-Control" content="no-cache">
-<script>window.BUILD='20261208114039';
+<script>window.BUILD='20261208114121';
 (function(){var P=location.pathname;
 function chk(){fetch(P+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/window[.]BUILD='([0-9]+)'/);if(!m||m[1]===window.BUILD)return;
@@ -526,7 +526,7 @@ const dIdx=d=>Number.isInteger(d?.dino)&&d.dino>=0&&d.dino<40?d.dino:0;
 const check='<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 /* ---------- 공룡 그리기 ---------- */
-function dinoSVG(idx,stage,mood,px){
+function dinoSVG(idx,stage,mood,px,bare){
   const h=(idx*47+20)%360,c=`hsl(${h} 52% 54%)`,lt=`hsl(${h} 62% 84%)`,dk=`hsl(${h} 42% 24%)`,sp=`hsl(${(h+35)%360} 60% 46%)`,K=KIND[idx]||'t';
   const eye1=(x,y)=>mood==='happy'?`<path d="M${x-4} ${y+1}Q${x} ${y-5} ${x+4} ${y+1}" fill="none" stroke="${dk}" stroke-width="2.6" stroke-linecap="round"/>`
     :mood==='sleep'?`<path d="M${x-4} ${y}h8" stroke="${dk}" stroke-width="2.6" stroke-linecap="round"/>`
@@ -561,7 +561,7 @@ function dinoSVG(idx,stage,mood,px){
     const feet=sea?'':`<ellipse cx="50" cy="104" rx="8" ry="4" fill="${c}" stroke="${dk}" stroke-width="2"/><ellipse cx="70" cy="104" rx="8" ry="4" fill="${c}" stroke="${dk}" stroke-width="2"/>`;
     const neck='';
     const snout=K==='b'?`<ellipse cx="60" cy="${hy+12}" rx="12" ry="5" fill="${lt}" stroke="${dk}" stroke-width="2"/>`:'w,x,y'.includes(K)?`<path d="M54 ${hy+8}L60 ${hy+24}L66 ${hy+8}z" fill="${lt}" stroke="${dk}" stroke-width="2" stroke-linejoin="round"/>`:'';
-    const water=sea?`<path d="M0 96q10 -6 20 0t20 0t20 0t20 0t20 0t20 0V120H0z" fill="#3aa0d8" opacity=".45"/>`:'';
+    const water=bare?'':sea?`<path d="M0 96q10 -6 20 0t20 0t20 0t20 0t20 0t20 0V120H0z" fill="#3aa0d8" opacity=".45"/>`:'';
     body=`<g transform="translate(60 108) scale(.68) translate(-60 -108)"><g class="bob">${back}${side}${feet}
       <ellipse cx="60" cy="84" rx="22" ry="20" fill="${c}" stroke="${dk}" stroke-width="2.5"/><ellipse cx="60" cy="88" rx="13" ry="12" fill="${lt}"/>${low}${neck}
       <circle cx="60" cy="${hy}" r="19" fill="${c}" stroke="${dk}" stroke-width="2.5"/>${top}
@@ -618,7 +618,7 @@ function dinoSVG(idx,stage,mood,px){
       <path d="M96 76l18 0" stroke="${dk}" stroke-width="2" stroke-linecap="round"/>
       ${eye(90,70)}`;
     }
-    const water='eimo'.includes(K)?`<path d="M0 92q10 -6 20 0t20 0t20 0t20 0t20 0t20 0V120H0z" fill="#3aa0d8" opacity=".45"/><path d="M8 92q6 -4 12 0M48 92q6 -4 12 0M88 92q6 -4 12 0" stroke="#e9f7ff" stroke-width="2" fill="none" opacity=".8" stroke-linecap="round"/>`:'';
+    const water=bare?'':'eimo'.includes(K)?`<path d="M0 92q10 -6 20 0t20 0t20 0t20 0t20 0t20 0V120H0z" fill="#3aa0d8" opacity=".45"/><path d="M8 92q6 -4 12 0M48 92q6 -4 12 0M88 92q6 -4 12 0" stroke="#e9f7ff" stroke-width="2" fill="none" opacity=".8" stroke-linecap="round"/>`:'';
     body=`<g transform="translate(60 106) scale(${s}) translate(-60 -106)"><g class="bob">${b}</g></g>${water}`;
   }
   else{
@@ -657,8 +657,8 @@ function dinoSVG(idx,stage,mood,px){
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">${ground}${body}${zz}</svg>`;
 }
 const PIX={},PIXING={},TOPS={};let pixT=0;
-function dino(idx,stage,mood,px){
-  const key=idx+'-'+stage+'-'+mood,raw='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(dinoSVG(idx,stage,mood));
+function dino(idx,stage,mood,px,bare){   // bare: 바다 공룡의 바닷물 빼고 (게시판 마을)
+  const key=idx+'-'+stage+'-'+mood+(bare?'-b':''),raw='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(dinoSVG(idx,stage,mood,0,bare));
   if(!PIX[key]&&!PIXING[key]){PIXING[key]=1;const im=new Image();
     im.onload=()=>{try{const R=40,c=document.createElement('canvas');c.width=c.height=R;const g=c.getContext('2d');g.drawImage(im,0,0,R,R);const d=g.getImageData(0,0,R,R),a=d.data;for(let i=3;i<a.length;i+=4)a[i]=a[i]>100?255:0;g.putImageData(d,0,0);PIX[key]=c.toDataURL();
       const tp=[];for(let x=0;x<R;x++){let y=0;while(y<R&&!a[(y*R+x)*4+3])y++;tp.push(y)}TOPS[idx+'-'+stage]=tp}catch(e){PIX[key]=raw}
@@ -1149,7 +1149,7 @@ function renderTown(){
   const hsh=t=>{let h=0;for(const ch of String(t))h=(h*31+ch.charCodeAt(0))>>>0;return h};
   const mon=x=>{const off=zoneOf(x)==='sky'?(hsh(x.u)%5)*8-12:zoneOf(x)==='sea'?(hsh(x.u)%3)*6:0;
     const mm=lastMemo(x.d.days);
-    return `<button class="mon${x.u===uid?' me':''}" data-u="${esc(x.u)}" style="margin-top:${off}px" aria-label="${esc(x.d.nick)} 정보 보기">${mm?`<span class="say">${esc(mm.memo.length>40?mm.memo.slice(0,40)+'…':mm.memo)}</span>`:''}<span class="dz">${dino(dIdx(x.d),x.p.stage,x.p.mood,SZ[x.p.stage])}</span><div class="lbl"><b>${STAGE[x.p.stage]}${x.p.mood==='sleep'?' · 쿨쿨':''}</b><span class="nk">${esc(x.d.nick)}</span></div></button>`};
+    return `<button class="mon${x.u===uid?' me':''}" data-u="${esc(x.u)}" style="margin-top:${off}px" aria-label="${esc(x.d.nick)} 정보 보기">${mm?`<span class="say">${esc(mm.memo.length>40?mm.memo.slice(0,40)+'…':mm.memo)}</span>`:''}<span class="dz">${dino(dIdx(x.d),x.p.stage,x.p.mood,SZ[x.p.stage],1)}</span><div class="lbl"><b>${STAGE[x.p.stage]}${x.p.mood==='sleep'?' · 쿨쿨':''}</b><span class="nk">${esc(x.d.nick)}</span></div></button>`};
   const Z=[['sky','하늘'],['land','육지'],['sea','바다']];
   const deco={sky:'<div class="cloud" style="left:24px;top:62px;width:26px"></div><div class="cloud" style="left:58%;top:40px;width:34px"></div><div class="cloud" style="left:30%;top:150px;width:22px"></div>',
     land:'<div class="hill2" style="left:-10px"></div><div class="hill2" style="left:120px;transform:scaleX(1.4)"></div><div class="hill2" style="right:-20px"></div>',sea:''};
@@ -1257,7 +1257,7 @@ async function gOld(){gm('불러오는 중…');let r;try{r=await FB.roster()}ca
     if(typeof x.la==='string'&&x.la){const g=dayDiff(td,x.la);mood=g<=0?(x.mood==='happy'?'happy':'ok'):g===1?'ok':g<=3?'sad':'sleep'}
     const G=GROUP(dIdx(x));return {sid,x,s,mood,z:G==='하늘'?'sky':G==='바다'?'sea':'land'}})
     .sort((a,b)=>b.s-a.s||a.x.nick.localeCompare(b.x.nick,'ko'));
-  const mon=o=>`<button class="mon" data-s="${esc(o.sid)}" aria-label="${esc(o.x.nick)}"><span class="dz">${dino(dIdx(o.x),o.s,o.mood,SZ[o.s])}</span><div class="lbl"><b>${STAGE[o.s]}${o.mood==='sleep'?' · 쿨쿨':''}</b><span class="nk">${esc(o.x.nick)}</span></div></button>`;
+  const mon=o=>`<button class="mon" data-s="${esc(o.sid)}" aria-label="${esc(o.x.nick)}"><span class="dz">${dino(dIdx(o.x),o.s,o.mood,SZ[o.s],1)}</span><div class="lbl"><b>${STAGE[o.s]}${o.mood==='sleep'?' · 쿨쿨':''}</b><span class="nk">${esc(o.x.nick)}</span></div></button>`;
   const Z=[['sky','하늘'],['land','육지'],['sea','바다']];
   gv(`<p class="sm">마을에서 내 공룡을 눌러요</p><div class="town gtown">${L.length?Z.map(([z,n])=>{const A=L.filter(o=>o.z===z);
       return A.length?`<div class="zone z-${z}${A.some(o=>Array.isArray(o.x.it)&&o.x.it.includes('sun'))?' sunon':''}">${zoneDeco(A.flatMap(o=>(Array.isArray(o.x.it)?o.x.it:[]).slice(0,60).map(id=>id==='rbow'?'plane':id)),z)}${z==='land'?tallStubs(L.filter(o=>o.z==='sky').reduce((a,o)=>a+(Array.isArray(o.x.it)?o.x.it.filter(i=>i==='tall').length:0),0)):''}<div class="zl">${n}<small>${A.length}마리</small></div>${A.map(mon).join('')}</div>`:''}).join(''):'<p class="mut sm" style="padding:20px">아직 아무도 알을 받지 않았어요.</p>'}</div>
