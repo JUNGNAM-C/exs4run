@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>보강기 파크</title>
 <meta http-equiv="Cache-Control" content="no-cache">
-<script>window.BUILD='20261208151731';
+<script>window.BUILD='20261208152551';
 (function(){var P=location.pathname;
 function chk(){fetch(P+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/window[.]BUILD='([0-9]+)'/);if(!m||m[1]===window.BUILD)return;
@@ -287,6 +287,13 @@ nav.tabs button{font-size:13.5px;padding:0 2px}
 .gcol .chip2 .bb .bk{position:absolute;left:0;top:0;width:100%;filter:brightness(.72);pointer-events:none}
 .gcol .chip2 .bb .bk1{transform:translate(-9px,3px) rotate(-12deg)}.gcol .chip2 .bb .bk2{transform:translate(9px,3px) rotate(12deg)}
 .gcol .chip2 .bb>.bal{position:relative}
+.gcol .chip2{padding:0}.gcol .chip2 .cb{background:none;border:0;color:inherit;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;width:100%;flex:1;padding:4px 2px 2px;min-height:76px}
+.gcol .chip2 .lf{font-size:9.5px;color:var(--grn);line-height:1.2}.gcol .chip2 .lf.fz{color:#c8b48a}
+.gcol .chip2 .inf{width:100%;background:var(--k);color:var(--yel);border:0;border-top:2px solid var(--k);font:inherit;font-size:10px;padding:4px 1px;min-height:28px;display:flex;align-items:center;justify-content:center;gap:2px;cursor:pointer}
+.gcol .chip2 .inf img{display:inline-block}.gcol .chip2 .inf.sure{background:var(--yel);color:var(--k)}.gcol .chip2 .inf:disabled{color:var(--mut);cursor:default}
+.gcol .chip2.fz{background:#2a2418}.gcol .chip2.fz .cb{color:#c8b48a}
+.bal.fos .blg{opacity:.9}
+.gnote{margin:-6px 0 8px;font-size:12px;color:var(--mut)}
 .gcol .chip2.no{color:var(--mut);background:var(--pan2)}
 .gcol .chip2.on{background:#3b2f00;border-color:var(--yel);box-shadow:0 0 0 2px var(--k)}
 .gcol .chip2 i{position:absolute;top:2px;right:3px;font-style:normal;color:var(--yel);font-size:10px}
@@ -422,7 +429,7 @@ body.lk{position:fixed;left:0;right:0;overflow:hidden}.modal{overscroll-behavior
     <p style="margin:0 0 6px">연속으로 성공하면 <b>무지개똥</b>이 나와요. 2일째 1개, 3일째 2개, 4일째 4개, 5일째부터는 매일 8개.</p>
     <p style="margin:0 0 6px">하루라도 쉬면 연속이 끊겨 처음부터 다시 쌓여요.</p>
     <p style="margin:0 0 6px">똥 3개는 무지개똥 1개로 바꿀 수 있어요.</p>
-    <p style="margin:0 0 6px">풍선 가챠: 무지개똥을 1~5개 넣고 돌리면 아웃도어 브랜드 풍선이 하나 나와요. 높은 티어(S가 가장 귀함)일수록 잘 안 나오고, 무지개똥을 많이 넣을수록 귀한 풍선이 나올 가능성이 높아져요. 가진 풍선을 누르면 내 공룡 꼬리에 달려요.</p>
+    <p style="margin:0 0 6px">풍선 가챠: 무지개똥을 1~5개 넣고 돌리면 아웃도어 브랜드 풍선이 하나 나와요. 높은 티어(S가 가장 귀함)일수록 잘 안 나오고, 무지개똥을 많이 넣을수록 귀한 풍선이 나올 가능성이 높아져요. 가진 풍선을 누르면 내 공룡 꼬리에 달려요. 풍선은 3일 뒤 바람이 빠져 화석이 되고, 무지개똥 1개로 바람을 넣으면 3일 더 떠 있어요.</p>
     <p style="margin:0">달리기 인증: 목표 시간·고도를 먼저 저장하고, 달린 뒤 기록 캡처를 올려요. 시간·고도 중 <b>낮은 쪽</b> 달성률로 50~100% 1개, 100~110% 2개, 110% 넘으면 3개. 하루 한 번.</p></div></details>
 </div></section>
 
@@ -759,8 +766,8 @@ function balDraw(id,noLine){const b=BRAND[id],[bg,hi,lc]=TBAL[b.t],H=noLine?BHN:
   return c.toDataURL()}
 // 글씨+기호 로고는 기호만: 기호가 있는 쪽(L 왼쪽 · T 위 · R 오른쪽)에서 처음 나오는 빈 틈까지. 배열이면 그 비율로 먼저 자름
 const LOGOHI={},CROP={arc:'T',kla:'L',mtu:'L',meq:'T',rab:'T',mtn:'L',ord:'L',bd:'L',by:'L',col:'L',dec:'L',nb:'T',asi:'L',pum:[.45,0,1,.7],fj:'L',hag:[0,0,1,.6],tb:'L'},LOGOM=72,BOLD={arc:1.6,kla:.6,tb:.6,ord:.4};   // 가는 선 로고는 줄이기 전에 굵게 (출력 점 기준 배수)
-function logoHi(id){if(LOGOHI[id])return LOGOHI[id];const im=LOGOIM[id];if(!im||!im.ok||!im.naturalWidth)return '';
-  try{const lc=TBAL[BRAND[id].t][2],col=LOGOCOL[id],cr=CROP[id],iw=im.naturalWidth,ih=im.naturalHeight,fr=Array.isArray(cr)?cr:[0,0,1,1],
+function logoHi(id,lc2){const KEY=id+(lc2||'');if(LOGOHI[KEY])return LOGOHI[KEY];const im=LOGOIM[id];if(!im||!im.ok||!im.naturalWidth)return '';
+  try{const lc=lc2||TBAL[BRAND[id].t][2],col=lc2?0:LOGOCOL[id],cr=CROP[id],iw=im.naturalWidth,ih=im.naturalHeight,fr=Array.isArray(cr)?cr:[0,0,1,1],
       sx=fr[0]*iw,sy=fr[1]*ih,sw=(fr[2]-fr[0])*iw,sh=(fr[3]-fr[1])*ih,sc=Math.min(480/sw,480/sh),w=Math.max(1,Math.round(sw*sc)),h=Math.max(1,Math.round(sh*sc));
     const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.drawImage(im,sx,sy,sw,sh,0,0,w,h);const D=g.getImageData(0,0,w,h),d=D.data,at=(x,y)=>(y*w+x)*4;
     if(!col){const cs=[at(0,0),at(w-1,0),at(0,h-1),at(w-1,h-1)],kc=cs.every(q=>d[q+3]>200)?[0,1,2].map(n=>cs.reduce((a,q)=>a+d[q+n],0)/4):null,hx=k=>parseInt(lc.length===4?lc[k]+lc[k]:lc.slice(2*k-1,2*k+1),16),r=hx(1),gg=hx(2),bb=hx(3);
@@ -777,7 +784,22 @@ function logoHi(id){if(LOGOHI[id])return LOGOHI[id];const im=LOGOIM[id];if(!im||
       for(let dy=-rr;dy<=rr;dy++)for(let dx=-rr;dx<=rr;dx++)if(dx*dx+dy*dy<=rr*rr)bg2.drawImage(c,dx,dy);src=b}
     const t=document.createElement('canvas');t.width=tw;t.height=th;const tg=t.getContext('2d');tg.imageSmoothingQuality='high';tg.drawImage(src,bx0,by0,cw,ch,0,0,tw,th);
     const T=tg.getImageData(0,0,tw,th),td=T.data;for(let q=3;q<td.length;q+=4)td[q]=td[q]>80?255:0;tg.putImageData(T,0,0);
-    return LOGOHI[id]=t.toDataURL()}catch(e){return ''}}
+    return LOGOHI[KEY]=t.toDataURL()}catch(e){return ''}}
+// 풍선은 3일 뒤 바람이 빠져 화석이 돼요. 바람 넣기(무지개똥 1개)·같은 풍선 다시 뽑기 = 3일 연장
+const BLIFE=3*864e5,BBASE=Date.parse('2026-12-08T15:00:00+09:00')+BLIFE;   // 시간 기록이 없던 풍선은 12/11 15시까지
+const balExp=(e,id)=>(e.exp&&e.exp[id])||BBASE,balAlive=(e,id)=>balExp(e,id)>Date.now();
+const balLeft=(e,id)=>{const ms=balExp(e,id)-Date.now();if(ms<=0)return '화석';const h=ms/36e5;return h<24?`${Math.max(1,Math.ceil(h))}시간 남음`:`${Math.floor(h/24)}일 ${Math.floor(h%24)}시간 남음`};
+let FOSPX='';
+function fosDraw(){if(FOSPX)return FOSPX;const W=16,H=14,S=2,c=document.createElement('canvas');c.width=W*S;c.height=H*S;const g=c.getContext('2d'),px=(x,y,col)=>{g.fillStyle=col;g.fillRect(x*S,y*S,S,S)};
+  const F=new Set(),k=(x,y)=>x+','+y;
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const dx=(x+.5-8)/7.2,dy=(y+.5-7.3)/6.1;if(dx*dx+dy*dy<=1)F.add(k(x,y))}
+  ['1,4','14,9','2,11','13,3'].forEach(q=>F.delete(q));
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(F.has(k(x,y)))px(x,y,y>=10?'#93805f':'#b8a582');else if(F.has(k(x+1,y))||F.has(k(x-1,y))||F.has(k(x,y+1))||F.has(k(x,y-1)))px(x,y,'#111')}
+  [[4,2],[5,2],[3,3],[4,3]].forEach(([x,y])=>px(x,y,'#ddd0b3'));
+  [[12,4],[13,5],[12,6],[3,9],[4,10]].forEach(([x,y])=>px(x,y,'#6f5e43'));
+  return FOSPX=c.toDataURL()}
+function fosSVG(id){if(!BRAND[id])return '';logoIm(id);const lg=logoHi(id,'#5a4830');
+  return `<span class="bal fos"><img class="px" src="${fosDraw()}" alt="">${lg?`<img class="blg" src="${lg}" alt="" style="left:25%;width:50%;top:25%;height:50%">`:''}</span>`}
 function balSVG(id,noLine){if(!BRAND[id])return '';const key=id+(noLine?'n':'');logoIm(id);
   if(!BALPX[key])BALPX[key]=balDraw(id,noLine);
   const lg=logoHi(id),H=(noLine?BHN:BH)*2;   // 로고 칸: 풍선 몸통 안 (32칸 폭 기준 x 5~27, y 11~29)
@@ -794,12 +816,13 @@ function poopOf(d){const days=(d&&d.days)||{},ks=Object.keys(days).filter(k=>isO
   let poo=0,rb=0,run=0,prev=null;ks.forEach(k=>{run=prev&&dayDiff(k,prev)===1?run+1:1;prev=k;poo++;rb+=rbFor(run)});
   const sh=d&&d.shop&&typeof d.shop==='object'?d.shop:{},ex=Math.max(0,Math.floor(+sh.ex||0));
   let spent=0;
-  const gs=Math.max(0,Math.floor(+sh.gs||0)),bal={};spent+=gs;
+  const gs=Math.max(0,Math.floor(+sh.gs||0)),inf=Math.max(0,Math.floor(+sh.inf||0)),bal={},exp={};spent+=gs+inf;
+  if(sh.exp&&typeof sh.exp==='object')for(const k in sh.exp){const v=+sh.exp[k];if(BRAND[k]&&v>0)exp[k]=v}
   if(sh.bal&&typeof sh.bal==='object')for(const k in sh.bal){const c=Math.max(0,Math.floor(+sh.bal[k]||0));if(BRAND[k]&&c)bal[k]=c}
-  const on=BRAND[sh.on]&&bal[sh.on]?sh.on:null;
+  const on=BRAND[sh.on]&&bal[sh.on]&&balAlive({exp},sh.on)?sh.on:null;
   const runs=d&&d.runs&&typeof d.runs==='object'?d.runs:{};for(const k in runs)rb+=runRb(runs[k]);
   const today=fmt(new Date()),y=fmt(addD(new Date(),-1)),liveRun=prev===today||prev===y?run:0;
-  return {poo:Math.max(0,poo-ex*EXR),rb:Math.max(0,rb+ex-spent),ex,gs,bal,on,run:liveRun,doneToday:prev===today,todayRb:prev===today?rbFor(run):rbFor(prev===y?run+1:1)}}
+  return {poo:Math.max(0,poo-ex*EXR),rb:Math.max(0,rb+ex-spent),ex,gs,inf,bal,exp,on,run:liveRun,doneToday:prev===today,todayRb:prev===today?rbFor(run):rbFor(prev===y?run+1:1)}}
 // 달리기 인증: 시간·고도 달성률 중 낮은 쪽. 50~100% 1 · 100~110% 2 · 110% 초과 3
 function runPct(r){if(!r||typeof r!=='object'||r.am==null||!(+r.tm>0))return null;const pt=+r.am/+r.tm,pe=r.noEl?Infinity:+r.el>0?(+r.ae||0)/+r.el:0;return Math.min(pt,pe)}
 // 실제/목표 를 분수로
@@ -1069,7 +1092,7 @@ function renderShop(){const d=uid&&docs[uid];
   {const a=document.activeElement;if(!(a&&a.tagName==='INPUT'&&a.type==='number'&&$('#runBox').contains(a)))renderRun()}
   renderGacha(e);
   $('#xBtn').onclick=()=>{if(poopOf(docs[uid]).poo<EXR)return;shopSave({ex:e.ex+1},`똥 ${EXR}개를 무지개똥 1개로 바꿨어요!`)}}
-let gN=1,gSpin=false,gRes=null,gPend=null;
+let gN=1,gSpin=false,gRes=null,gPend=null,gInf=null;
 const CAPC2=['#ff5d5d','#ffd400','#7fe08a','#5dc1ff','#d58cff'];let GMSHEET='';
 function gmSheet(){if(GMSHEET)return GMSHEET;const W=36,H=55,c=document.createElement('canvas');c.width=W*4;c.height=H;const g=c.getContext('2d');
   const K='#111',BL=['#2f6fd6','#6a9cf0','#1d4c9e'],SV=['#c8ccd2','#f2f4f6','#8a9099'],YL=['#f6c51c','#ffe27a','#d39e0a'],GL='#e6f5ff';
@@ -1112,24 +1135,30 @@ function renderGacha(e){const n=Math.max(1,Math.min(GMAX,gN)),can=e.rb>=n&&canWr
     const NS={S:30,A:22,B:16,C:12,D:9}[b.t],SPC=[TBAL[b.t][0],'#fff','#ffd400',TBAL[b.t][1]];
     const sp=fx?Array.from({length:NS},(_,k)=>{const a=k/NS*Math.PI*2+(k%3)*.3,r=70+(k*37%60);return `<i class="sp" style="--c:${b.t==='S'?CAPC2[k%5]:SPC[k%4]};--dx:${Math.round(Math.cos(a)*r/4)*4}px;--dy:${Math.round(Math.sin(a)*r/4)*4}px;animation-delay:${(k%4)*.06}s"></i>`}).join(''):'';
     res=`<div class="gres g${b.t}${fx?' fx':''}" style="--tc:${b.t==='S'?'#ffd400':TBAL[b.t][0]}"><div class="ray"></div>${sp}${fx?'<div class="gflash"></div>':''}<b class="wow">${GWOW[b.t]}</b><div class="big">${balSVG(b.id,1)}</div><span class="tier t${b.t}">${b.t}</span><h3>${esc(b.n)}</h3>
-      <p>${gRes.n}개 넣어서 · ${c<=1?'새 풍선이에요!':`이미 있던 풍선 (${c}개째)`}</p>
+      <p>${gRes.n}개 넣어서 · ${c<=1?'새 풍선이에요! 3일 동안 떠 있어요.':`이미 있던 풍선 (${c}개째) · 3일 더 떠 있어요.`}</p>
       ${on?'<p style="color:var(--grn)">내 공룡 꼬리에 달려 있어요.</p>':`<button data-on="${b.id}">꼬리에 달기</button>`}</div>`}
   $('#shelf').innerHTML=`<div class="gacha${qk?' quake':''}"><div class="gm${gSpin?' spin':''}" role="img" aria-label="가챠 기계" style="background-image:url(${gmSheet()})">${gSpin?'<b class="doki">두근두근…</b>':''}</div>
     <div class="gsel"><button id="gMi" aria-label="하나 덜 넣기" ${n<=1||gSpin?'disabled':''}>−</button><span class="n">${itemImg('rpoo',26)}${n}</span><button id="gPl" aria-label="하나 더 넣기" ${n>=GMAX||gSpin?'disabled':''}>+</button></div>
     <div class="gmeter" aria-label="무지개똥 ${n}개: ${GTXT[n-1]}"><div class="bar">${GBAR.map((c,i)=>`<i style="${i<n?`background:${c}`:''}"></i>`).join('')}</div><div class="lv">${GTXT[n-1]}</div><p>무지개똥을 더 넣을수록 더 귀한 풍선이 나와요.</p></div>
     <button class="gGo" id="gGo" ${can?'':'disabled'}>${gSpin?'돌아가는 중…':e.rb>=n?`무지개똥 ${n}개 넣고 돌리기`:`무지개똥이 ${n-e.rb}개 모자라요`}</button>${res}</div>
-    <h2>내 풍선 <span class="sm mut">${own}/${BR.length}${own?' · 누르면 꼬리에 달아요':''}</span></h2>
+    <h2>내 풍선 <span class="sm mut">${own}/${BR.length}${own?' · 누르면 꼬리에 달아요':''}</span></h2>${own?'<p class="gnote">풍선은 3일 뒤 바람이 빠져 화석이 돼요. 무지개똥 1개로 바람을 넣으면 3일 더 가요.</p>':''}
     <div class="gcol">${own?TIERS.filter(t=>BR.some(b=>b[1]===t&&vb[b[0]])).map(t=>`<div class="row"><b class="t${t}">${t}</b><div class="chips">${BR.filter(b=>b[1]===t&&vb[b[0]]).map(b=>{const c=vb[b[0]];
-      return `<button class="chip2${e.on===b[0]?' on':''}" data-on="${b[0]}" aria-pressed="${e.on===b[0]}"><span class="bb">${c>2?`<span class="bk bk2">${balSVG(b[0],1)}</span>`:''}${c>1?`<span class="bk bk1">${balSVG(b[0],1)}</span>`:''}${balSVG(b[0],1)}</span>${esc(b[2])}${c>1?`<i>×${c}</i>`:''}</button>`}).join('')}</div></div>`).join(''):'<p class="sm mut">아직 풍선이 없어요. 가챠를 돌려 보세요!</p>'}</div>`;
+      const al=balAlive(e,b[0])||gPend===b[0],sv=al?balSVG(b[0],1):fosSVG(b[0]);
+      return `<div class="chip2${e.on===b[0]?' on':''}${al?'':' fz'}"><button class="cb" data-on="${b[0]}" aria-pressed="${e.on===b[0]}" aria-label="${esc(b[2])}${al?'':' 화석'}"><span class="bb">${c>2?`<span class="bk bk2">${sv}</span>`:''}${c>1?`<span class="bk bk1">${sv}</span>`:''}${sv}</span>${esc(b[2])}<small class="lf${al?'':' fz'}">${balLeft(e,b[0])}</small></button>${c>1?`<i>×${c}</i>`:''}
+        <button class="inf${gInf===b[0]?' sure':''}" data-inf="${b[0]}" ${e.rb>=1&&canWrite&&!gSpin?'':'disabled'}>${gInf===b[0]?'한 번 더 누르면 +3일':`${itemImg('rpoo',12)}1 바람 넣기`}</button></div>`}).join('')}</div></div>`).join(''):'<p class="sm mut">아직 풍선이 없어요. 가챠를 돌려 보세요!</p>'}</div>`;
   $('#gMi').onclick=()=>{gN=Math.max(1,n-1);gRes=null;renderShop()};
   $('#gPl').onclick=()=>{gN=Math.min(GMAX,n+1);gRes=null;renderShop()};
   $('#gGo').onclick=async()=>{const cur=poopOf(docs[uid]);if(gSpin||cur.rb<n||!canWrite)return;
     const id=gachaPick(n);gSpin=true;gPend=id;gRes=null;renderShop();
     const t0=Date.now();
-    const ok=await shopSave({gs:cur.gs+n,bal:{...cur.bal,[id]:(cur.bal[id]||0)+1},...(cur.on?{}:{on:id})},'');
+    const ok=await shopSave({gs:cur.gs+n,bal:{...cur.bal,[id]:(cur.bal[id]||0)+1},exp:{...cur.exp,[id]:Math.max(Date.now(),cur.bal[id]?balExp(cur,id):0)+BLIFE},...(cur.on?{}:{on:id})},'');
     setTimeout(()=>{gSpin=false;gPend=null;gRes=ok?{id,n,fx:1}:null;if(!ok)shopMsg='저장하지 못했어요. 무지개똥은 그대로예요.';renderShop()},Math.max(0,2200-(Date.now()-t0)))};
-  $('#shelf').querySelectorAll('[data-on]').forEach(b=>b.onclick=()=>{const id=b.dataset.on,cur=poopOf(docs[uid]);if(!cur.bal[id]||!canWrite)return;
-    const off=cur.on===id&&b.classList.contains('chip2');shopSave({on:off?null:id},off?'풍선을 뗐어요.':`${josa(BRAND[id].n,'을','를')} 꼬리에 달았어요!`)})}
+  $('#shelf').querySelectorAll('[data-inf]').forEach(b=>b.onclick=()=>{const id=b.dataset.inf,cur=poopOf(docs[uid]);if(!cur.bal[id]||!canWrite||cur.rb<1)return;
+    if(gInf!==id){gInf=id;return renderShop()}gInf=null;const was=balAlive(cur,id);
+    shopSave({inf:cur.inf+1,exp:{...cur.exp,[id]:Math.max(Date.now(),balExp(cur,id))+BLIFE},...(!was&&!cur.on?{on:id}:{})},was?`${BRAND[id].n}에 바람을 넣었어요! 3일 더 떠 있어요.`:`화석이 된 ${BRAND[id].n} 풍선이 다시 부풀었어요!`)});
+  $('#shelf').querySelectorAll('[data-on]').forEach(b=>b.onclick=()=>{const id=b.dataset.on,cur=poopOf(docs[uid]);if(!cur.bal[id]||!canWrite)return;gInf=null;
+    if(!balAlive(cur,id)){shopMsg='화석이 된 풍선은 바람을 넣어야 꼬리에 달 수 있어요.';return renderShop()}
+    const off=cur.on===id&&b.classList.contains('cb');shopSave({on:off?null:id},off?'풍선을 뗐어요.':`${josa(BRAND[id].n,'을','를')} 꼬리에 달았어요!`)})}
 /* ---------- 달리기 인증 ---------- */
 let runSt={};
 const rClamp=(v,a,b)=>{v=Math.round(+v);return isFinite(v)?Math.max(a,Math.min(b,v)):null};
@@ -1309,7 +1338,7 @@ function openDino(u){const d=docs[u];if(!d)return;const days=d.days||{},p=petSta
   const dd=k=>{const x=parse(k);return `${x.getMonth()+1}/${x.getDate()} (${DOW[x.getDay()]})`};
   $('#dinfoBody').innerHTML=`<div class="di"><div class="di-top">${dino(dIdx(d),p.stage,p.mood,68)}<div><div class="sm">${GROUP(dIdx(d))} · ${STAGE[p.stage]} · ${moodTxt}</div><h2 id="diT" style="font-size:${Math.max(12,Math.min(20,Math.floor(186/(String(d.nick).length+.6))))}px">${esc(d.nick)}</h2><span class="chip c${lv}">${LV[lv]}</span></div><button class="di-x" id="diX" aria-label="닫기">✕</button></div>
     <div class="di-st"><div><b>${p.succ}</b><span>누적 성공</span></div><div><b>${streakOf(days)}일</b><span>연속 성공</span></div><div><b>${recs.length}</b><span>전체 기록</span></div></div>
-    ${Object.keys(eco.bal).length?`<div class="sm mut">풍선 ${Object.keys(eco.bal).length}/${BR.length}${eco.on?` · 꼬리에 ${esc(BRAND[eco.on].n)}`:''}</div><div class="di-bal">${BR.filter(b=>eco.bal[b[0]]).map(b=>{const c=eco.bal[b[0]];return `<span class="bb" title="${esc(b[2])}${c>1?' ×'+c:''}">${c>2?`<span class="bk bk2">${balSVG(b[0],1)}</span>`:''}${c>1?`<span class="bk bk1">${balSVG(b[0],1)}</span>`:''}${balSVG(b[0],1)}</span>`}).join('')}</div>`:''}
+    ${Object.keys(eco.bal).length?`<div class="sm mut">풍선 ${Object.keys(eco.bal).length}/${BR.length}${eco.on?` · 꼬리에 ${esc(BRAND[eco.on].n)}`:''}</div><div class="di-bal">${BR.filter(b=>eco.bal[b[0]]).map(b=>{const c=eco.bal[b[0]],al=balAlive(eco,b[0]),sv=al?balSVG(b[0],1):fosSVG(b[0]);return `<span class="bb" title="${esc(b[2])}${c>1?' ×'+c:''}${al?'':' (화석)'}">${c>2?`<span class="bk bk2">${sv}</span>`:''}${c>1?`<span class="bk bk1">${sv}</span>`:''}${sv}</span>`}).join('')}</div>`:''}
     <div class="sm mut">이번 주</div><div class="di-wk">${wd.map((x,i)=>`<div>${DOW[(i+1)%7]}<br><span class="dot${isOk(days[x])?' s':days[x]?' p':''}"></span></div>`).join('')}</div>
     <div class="sm mut">${p.next?`다음 단계 ${STAGE[p.stage+1]}까지 밥 ${Math.ceil((p.next-p.pts)*2)/2}그릇`:'다 자란 어른 공룡이에요.'}</div>
     ${(()=>{const R=Object.entries(d.runs&&typeof d.runs==='object'?d.runs:{}).filter(([k,r])=>r&&typeof r==='object'&&r.am!=null).sort((a,b)=>a[0]<b[0]?1:-1);
