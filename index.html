@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>보강기 파크</title>
 <meta http-equiv="Cache-Control" content="no-cache">
-<script>window.BUILD='20261208160542';
+<script>window.BUILD='20261208161221';
 (function(){var P=location.pathname;
 function chk(){fetch(P+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/window[.]BUILD='([0-9]+)'/);if(!m||m[1]===window.BUILD)return;
@@ -230,7 +230,15 @@ nav.tabs button{font-size:13.5px;padding:0 2px}
 .frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 3px;font-size:15px}.frac b{border-bottom:2px solid currentColor;padding:0 4px;color:var(--ink)}.frac i,.di-run .frac i{font-style:normal;padding:0 4px;color:inherit}
 .rtab{font-size:11.5px;color:var(--mut);margin:6px 0 0}.rtab img{display:inline-block!important;vertical-align:-2px}
 .di-run{display:flex;gap:10px;border-bottom:2px dashed var(--pan2);padding:8px 0;font-size:13px}.di-run img{width:64px;flex:none;border:2px solid var(--k);cursor:zoom-in;background:#fff;align-self:flex-start}
-.di-run img[data-pf]{min-height:80px}.di-run img.big{width:100%;cursor:zoom-out}.di-run.bigrow{flex-direction:column}.di-run small{display:block;color:var(--mut)}.di-run i{color:var(--org);font-style:normal}
+.di-run img[data-pf]{min-height:80px}
+.rstack{position:relative;margin:6px 0 4px}.rstack[data-under="1"]{margin-bottom:12px}.rstack[data-under="2"]{margin-bottom:20px}.rstack[data-under="3"]{margin-bottom:28px}
+.rcard.di-run{background:var(--yel);color:#1a1408;border:3px solid var(--k);padding:10px;cursor:pointer;position:relative;-webkit-tap-highlight-color:transparent;user-select:none}
+.rcard.di-run[hidden]{display:none}.rcard.di-run small{color:#6b5410}.rcard.di-run i{color:#a8360a}.rcard.di-run b{color:#8a2e00}
+.rstack[data-under="1"] .rcard{box-shadow:0 5px 0 -0px #b8901a,0 8px 0 0 var(--k)}
+.rstack[data-under="2"] .rcard{box-shadow:0 5px 0 #b8901a,0 8px 0 var(--k),0 13px 0 #8c6c12,0 16px 0 var(--k)}
+.rstack[data-under="3"] .rcard{box-shadow:0 5px 0 #b8901a,0 8px 0 var(--k),0 13px 0 #8c6c12,0 16px 0 var(--k),0 21px 0 #65500e,0 24px 0 var(--k)}
+.rcard.in{animation:rcIn .22s steps(4)}@keyframes rcIn{from{transform:translateY(-8px);opacity:.4}to{transform:none;opacity:1}}
+.rdots{display:flex;gap:6px;justify-content:center;margin:0 0 6px}.rdots b{width:9px;height:9px;background:#555a6e;border:2px solid var(--k)}.rdots b.has{background:#b8901a}.rdots b.on{background:var(--yel)}.di-run img.big{width:100%;cursor:zoom-out}.di-run.bigrow{flex-direction:column}.di-run small{display:block;color:var(--mut)}.di-run i{color:var(--org);font-style:normal}
 /* 풍선 가챠 */
 .bln{position:absolute;z-index:4;pointer-events:none;line-height:0;transform:translateX(-78%);transform-origin:78% 100%;animation:blnSw 3.2s ease-in-out infinite}
 .bal{position:relative;display:block;line-height:0;width:100%}.bal>.px{width:100%;height:auto;display:block}
@@ -1362,12 +1370,17 @@ function openDino(u){const d=docs[u];if(!d)return;const days=d.days||{},p=petSta
     <div class="sm mut">이번 주</div><div class="di-wk">${wd.map((x,i)=>`<div>${DOW[(i+1)%7]}<br><span class="dot${isOk(days[x])?' s':days[x]?' p':''}"></span></div>`).join('')}</div>
     <div class="sm mut">${p.next?`다음 단계 ${STAGE[p.stage+1]}까지 밥 ${Math.ceil((p.next-p.pts)*2)/2}그릇`:'다 자란 어른 공룡이에요.'}</div>
     ${(()=>{const R=Object.entries(d.runs&&typeof d.runs==='object'?d.runs:{}).filter(([k,r])=>r&&typeof r==='object'&&r.am!=null).sort((a,b)=>a[0]<b[0]?1:-1);const pfShow=pfKeep(d.runs,7);
-      return R.length?`<h3>달리기 인증 ${R.length}</h3>`+R.slice(0,30).map(([k,r])=>{const q=runPct(r);return `<div class="di-run">${runImgOk(r.img)?`<img src="${r.img}" alt="${dd(k)} 인증 캡처">`:r.pf&&pfShow.has(k)?`<img data-pf="${esc(u+'_'+k)}" alt="${dd(k)} 인증 캡처">`:''}<div><small>${dd(k)}</small>${runFr(r)}${r.ed?'<i>(직접 고침)</i><br>':''}달성 ${Math.floor(q*100)}% · 무지개똥 ${rbOfPct(q)}개</div></div>`}).join(''):''})()}
+      const cut=fmt(addD(new Date(),-6)),C=R.filter(([k])=>k>=cut).slice(0,7);   // 카드: 최근 7일, 최대 7장 (오래된 기록은 저장만)
+      return C.length?`<h3>달리기 인증 <span class="rc-n">1/7</span></h3><div class="rstack" data-n="${C.length}">`+C.map(([k,r],ci)=>{const q=runPct(r);return `<div class="rcard di-run" ${ci?'hidden':''}>${runImgOk(r.img)?`<img src="${r.img}" alt="${dd(k)} 인증 캡처">`:r.pf&&pfShow.has(k)?`<img data-pf="${esc(u+'_'+k)}" alt="${dd(k)} 인증 캡처">`:''}<div><small>${dd(k)}</small>${runFr(r)}${r.ed?'<i>(직접 고침)</i><br>':''}달성 ${Math.floor(q*100)}% · 무지개똥 ${rbOfPct(q)}개</div></div>`}).join('')+`</div><div class="rdots" aria-hidden="true">${'<b></b>'.repeat(7)}</div>`:''})()}
     <h3>남긴 메모 ${memos.length}</h3>${memos.length?memos.map(([k,e])=>`<div class="di-memo"><small>${dd(k)}</small>${esc(e.memo)}</div>`).join(''):'<p class="sm mut">아직 남긴 메모가 없어요.</p>'}
     <h3>운동 기록</h3>${recs.length?recs.slice(0,60).map(([k,e])=>{const done=Array.isArray(e.done)?e.done:[],ex=Array.isArray(e.ex)?e.ex:done,M=menuOf(e.m),ok=isOk(e),l=lvOk(e.lv);
       return `<div class="di-rec"><div class="h"><span class="chip c${l}">${LV[l]}</span><span class="chip ${ok?'ok-b':'pt-b'}">${ok?'미션 성공':`${done.length}/${ex.length}`}</span><span class="t">${dd(k)}</span></div><div>${esc(wkC(e.wk))}주차 · ${M?M.n:'미션'} — ${esc(EX.filter(x=>done.includes(x.id)).map(x=>x.n).join(' · '))}</div></div>`}).join(''):'<p class="sm mut">아직 기록이 없어요.</p>'}</div>`;
   proofFill($('#dinfoBody'));
-  $('#dinfoBody').querySelectorAll('.di-run img').forEach(im=>im.onclick=()=>{im.classList.toggle('big');im.parentNode.classList.toggle('bigrow')});
+  $('#dinfoBody').querySelectorAll('.di-run img').forEach(im=>im.onclick=e=>{e.stopPropagation();im.classList.toggle('big');im.parentNode.classList.toggle('bigrow')});
+  {const st=$('#dinfoBody .rstack');if(st){const cs=[...st.children],n=cs.length;let i=0;
+    const draw=()=>{cs.forEach((c,j)=>c.hidden=j!==i);st.dataset.under=Math.min(3,n-1-i);$('#dinfoBody .rc-n').textContent=`${i+1}/7`;
+      $('#dinfoBody .rdots').querySelectorAll('b').forEach((b,j)=>b.className=j===i?'on':j<n?'has':'')};
+    cs.forEach(c=>c.onclick=()=>{if(n<2)return;i=(i+1)%n;draw();cs[i].classList.remove('in');void cs[i].offsetWidth;cs[i].classList.add('in')});draw()}}
   $('#diX').onclick=closeDino;$('#dinfo').classList.add('on');pageLock(1);$('#dinfoBody').scrollTop=0;
   {const h=$('#diT'),fit=()=>{let f=20;h.style.fontSize=f+'px';const r=document.createRange();r.selectNodeContents(h);while(r.getBoundingClientRect().width>h.clientWidth-3&&f>10){f-=.5;h.style.fontSize=f+'px'}};fit();requestAnimationFrame(fit)}}
 function closeDino(){$('#dinfo').classList.remove('on');pageLock(0)}
