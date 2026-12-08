@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>보강기 파크</title>
 <meta http-equiv="Cache-Control" content="no-cache">
-<script>window.BUILD='20261208163009';
+<script>window.BUILD='20261208163759';
 (function(){var P=location.pathname;
 function chk(){fetch(P+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/window[.]BUILD='([0-9]+)'/);if(!m||m[1]===window.BUILD)return;
@@ -370,11 +370,18 @@ button.mon{background:none;border:0;cursor:pointer;color:inherit;font:inherit}
 .runtab:active{box-shadow:none;transform:translateY(3px)}
 .runtab .rt-n{flex:none;min-width:34px;text-align:center;font-size:26px;line-height:1;color:var(--sky)}
 .runtab .rt-v{flex:1;display:flex;flex-direction:column;gap:2px;line-height:1.3}.runtab .rt-v b{font-weight:400;color:#fff;font-size:15px}.runtab .rt-a{flex:none;color:var(--mut);font-size:11px}
-.runlog .di-top{margin-bottom:6px}.runlog h2{font-size:18px;color:var(--yel)}
+.runlog .di-top{margin-bottom:6px}
+.wkwrap{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}.wkwrap::-webkit-scrollbar{display:none}
+.wk{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;box-sizing:border-box;padding:0 1px}
+.wk-h{display:flex;align-items:center;gap:8px;margin:2px 0 6px;padding:6px;background:var(--pan2);border:3px solid var(--k)}.wk-h>div{flex:1;text-align:center;line-height:1.25}
+.wk-h b{display:block;font-weight:400;color:var(--sky);font-size:15px}.wk-h span{font-size:12px;color:var(--mut)}
+.wk-nav{width:38px;height:38px;flex:none;background:var(--pan);border:3px solid var(--k);color:var(--ink);font-size:13px}.wk-nav:disabled{opacity:.3}
+.runlog .rl.no span{color:var(--mut)}.runlog .rl.fu{opacity:.4}.runlog .rl.td>span:first-child{color:var(--yel)}
+.wk-s{margin:8px 0 2px;font-size:13px;text-align:center;color:var(--mut)}.wk-s b{font-weight:400;color:var(--ink)}.wk-tip{text-align:center;margin:6px 0 0;font-size:11px}.runlog h2{font-size:18px;color:var(--yel)}
 .runlog .rl{display:grid;grid-template-columns:1fr auto auto;gap:14px;padding:6px 0;border-bottom:2px dashed var(--pan2);font-size:13px;font-variant-numeric:tabular-nums}
 .runlog .rl span:nth-child(2){text-align:right;min-width:64px}.runlog .rl span:nth-child(3){text-align:right;min-width:76px}
 .runlog .rl b{font-weight:400;color:var(--ink)}.runlog .rl b.ok{color:var(--sky)}.runlog .rl i{font-style:normal;color:var(--mut)}
-.rl-more{display:block;margin:8px auto 0;padding:6px 18px;min-height:38px;background:var(--pan2);border:3px solid var(--k);box-shadow:0 3px 0 var(--k);color:var(--ink);font-size:13px}
+
 .pet h1{position:relative;z-index:6;text-shadow:2px 2px 0 var(--k);margin:2px 0 0;font-size:clamp(20px,6.4vw,26px);color:var(--yel)}
 .pet .art{width:min(240px,64vw);height:min(240px,64vw);margin:4px auto 0;display:block;border:0;padding:0;background:linear-gradient(transparent 86%,#2f7a45 86% 89%,#2b6b3f 89%)}
 .pet .art img{width:100%;height:100%}
@@ -1314,11 +1321,21 @@ async function shopSave(patch,msg){const prev=docs[uid].shop,shop={...(prev&&typ
 function myRuns(){const rs=uid&&docs[uid]&&typeof docs[uid].runs==='object'?docs[uid].runs:{};return Object.entries(rs).filter(([k,r])=>r&&typeof r==='object'&&r.am!=null).sort((a,b)=>a[0]<b[0]?1:-1)}
 function meRunHTML(){const R=myRuns(),tm=R.reduce((a,[,r])=>a+(+r.am||0),0),te=R.reduce((a,[,r])=>a+(r.noEl?0:+r.ae||0),0),hm=tm>=60?`${Math.floor(tm/60)}시간${tm%60?` ${tm%60}분`:''}`:`${tm}분`;
   return `<button class="runtab" id="runTab" aria-label="달리기 인증 ${R.length}번, 지난 기록 보기"><span class="rt-n">${R.length}</span><span class="rt-v">${R.length?`<span>시간 <b>${hm}</b></span><span>고도 <b>${te.toLocaleString()}m</b></span>`:'<span>아직 달리기 인증이 없어요</span>'}</span><span class="rt-a">▶</span></button>`}
-function openRunLog(n){n=n||10;const R=myRuns(),dd=k=>{const x=parse(k);return `${x.getMonth()+1}/${x.getDate()} (${DOW[x.getDay()]})`},v=(a,b,u)=>`<b class="${+a>=+b?'ok':''}">${+a}</b>/${+b}${u}`,b=$('#dinfoBody'),top=b.scrollTop;
+// 지난 기록 팝업: 프로그램 시작일(월)부터 1주씩 한 장, 좌우로 넘겨 이전 주
+function openRunLog(){const R=myRuns(),rs=Object.fromEntries(R),td=fmt(new Date()),md=k=>{const x=parse(k);return `${x.getMonth()+1}/${x.getDate()}`},
+    v=(a,b,u)=>`<b class="${+a>=+b?'ok':''}">${+a}</b>/${+b}${u}`,hmOf=m=>m>=60?`${Math.floor(m/60)}시간${m%60?` ${m%60}분`:''}`:`${m}분`,wOf=k=>Math.floor(dayDiff(k,start)/7);
+  const w0=Math.min(0,...R.map(([k])=>wOf(k))),w1=Math.max(0,wOf(td)),W=[];
+  for(let w=w0;w<=w1;w++){const a=addD(parse(start),w*7),days=[...Array(7)].map((_,i)=>fmt(addD(a,i))),got=days.filter(k=>rs[k]);
+    const tm=got.reduce((x,k)=>x+(+rs[k].am||0),0),te=got.reduce((x,k)=>x+(rs[k].noEl?0:+rs[k].ae||0),0);
+    W.push(`<div class="wk"><div class="wk-h"><button class="wk-nav" data-d="-1" ${w===w0?'disabled':''} aria-label="이전 주">◀</button><div><b>${w>=0?`${w+1}주차`:'시작 전'}</b><span>${md(days[0])} ~ ${md(days[6])}</span></div><button class="wk-nav" data-d="1" ${w===w1?'disabled':''} aria-label="다음 주">▶</button></div>
+      ${days.map(k=>{const r=rs[k],x=parse(k),dl=`${x.getMonth()+1}/${x.getDate()} (${DOW[x.getDay()]})`;return `<div class="rl${r?'':' no'}${k>td?' fu':''}${k===td?' td':''}"><span>${dl}</span>${r?`<span>${v(r.am,r.tm,'분')}</span><span>${r.noEl?'<i>고도 없음</i>':v(r.ae,r.el,'m')}</span>`:`<span>${k>td?'':'-'}</span><span></span>`}</div>`}).join('')}
+      <div class="wk-s">${got.length?`${got.length}회 · 시간 <b>${hmOf(tm)}</b> · 고도 <b>${te.toLocaleString()}m</b>`:'이 주에는 인증이 없어요'}</div></div>`)}
+  const b=$('#dinfoBody');
   b.innerHTML=`<div class="di runlog"><div class="di-top" style="align-items:center"><h2 id="diT" style="margin:0">지난 기록 ${R.length}</h2><button class="di-x" id="diX" aria-label="닫기">✕</button></div>
-    ${R.length?R.slice(0,n).map(([k,r])=>`<div class="rl"><span>${dd(k)}</span><span>${v(r.am,r.tm,'분')}</span><span>${r.noEl?'<i>고도 없음</i>':v(r.ae,r.el,'m')}</span></div>`).join('')+(R.length>n?`<button class="rl-more" id="runMore">더 보기</button>`:''):'<p class="sm mut">가챠 탭에서 달리기를 인증하면 여기에 쌓여요.</p>'}</div>`;
-  $('#diX').onclick=closeDino;if($('#runMore'))$('#runMore').onclick=()=>openRunLog(n+10);
-  if(!$('#dinfo').classList.contains('on')){$('#dinfo').classList.add('on');pageLock(1);b.scrollTop=0}else b.scrollTop=top}
+    <div class="wkwrap" id="wkWrap">${W.join('')}</div><p class="sm mut wk-tip">좌우로 넘기면 다른 주 기록을 볼 수 있어요.</p></div>`;
+  const wr=$('#wkWrap');$('#diX').onclick=closeDino;
+  wr.querySelectorAll('.wk-nav').forEach(x=>x.onclick=()=>{const i=[...wr.children].indexOf(x.closest('.wk'))+ +x.dataset.d;wr.scrollLeft=i*wr.clientWidth});
+  $('#dinfo').classList.add('on');pageLock(1);b.scrollTop=0;requestAnimationFrame(()=>{wr.scrollLeft=wr.scrollWidth})}
 function renderMe(){
   const p=petState(myDays()),hearts=n=>'♥'.repeat(n)+`<i>${'♥'.repeat(4-n)}</i>`;
   const moodTxt={happy:'신나요',ok:'괜찮아요',sad:'시무룩',sleep:'쿨쿨 잠듦'}[p.mood];
