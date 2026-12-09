@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>보강기 파크</title>
 <meta http-equiv="Cache-Control" content="no-cache">
-<script>window.BUILD='20261209135448';
+<script>window.BUILD='20261209140417';
 (function(){var P=location.pathname;
 function chk(){fetch(P+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/window[.]BUILD='([0-9]+)'/);if(!m||m[1]===window.BUILD)return;
@@ -473,7 +473,7 @@ nav.tabs{grid-template-columns:1fr 1fr 58px 1fr 1fr}
 .ev{background:var(--bg);border:3px solid var(--k);padding:9px 10px;margin:0 0 8px;display:grid;grid-template-columns:50px minmax(0,1fr) auto;gap:10px;align-items:center}
 .ev .d{text-align:center;border:3px solid var(--k);background:var(--pan2);padding:3px 0;line-height:1.15;align-self:start}.ev .d b{display:block;font-weight:400;font-size:18px;color:#fff}.ev .d small{font-size:10px;color:var(--mut)}
 .ev .d u{display:block;text-decoration:none;font-size:10px;color:var(--sky);border-top:2px solid var(--k);margin-top:3px;padding-top:2px}
-.ev .i b{display:block;font-weight:400;color:#fff;font-size:14px;overflow-wrap:anywhere}.ev .i span{display:block;font-size:11.5px;color:var(--mut);line-height:1.5}.ev .i .nt{color:var(--ink)}
+.ev .i b{display:block;font-weight:400;color:#fff;font-size:14px;overflow-wrap:anywhere;word-break:keep-all}.ev .i span{display:block;font-size:11.5px;color:var(--mut);line-height:1.5}.ev .i .nt{color:var(--ink)}
 .ev .i .lnk{min-height:28px;padding:2px 0}
 .ev.today{border-color:var(--yel)}.ev.today .d{background:var(--yel)}.ev.today .d b,.ev.today .d small,.ev.today .d u{color:var(--k)}
 .ev.fos{background:#2a2418;border-color:#000}.ev.fos .d{background:#3a3020}.ev.fos .d b,.ev.fos .i b{color:#c8b48a}.ev.fos .i span,.ev.fos .d small,.ev.fos .d u{color:#8a7a5a}
@@ -494,7 +494,11 @@ nav.tabs{grid-template-columns:1fr 1fr 58px 1fr 1fr}
 @keyframes hopJ{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}@keyframes hopIn{from{opacity:0}}
 .evf label,#rbm .fl{display:block;font-size:12px;color:var(--mut);margin:0 0 10px}
 .evf input,.evf textarea,#cRv{display:block;width:100%;box-sizing:border-box;margin-top:5px;background:var(--bg);border:3px solid var(--k);color:var(--ink);font:inherit;font-size:16px;padding:9px 10px;border-radius:0}
-.evf .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.evf .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.evf .two>*{min-width:0}
+.evf input{min-width:0;max-width:100%;-webkit-appearance:none;appearance:none;min-height:46px}.evf input[type=radio]{-webkit-appearance:auto;appearance:auto;width:auto;min-height:0;display:inline;margin:0 6px 0 0}
+.grp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:5px}.grp label{margin:0;display:flex;align-items:center;justify-content:center;min-height:44px;border:3px solid var(--k);background:var(--bg);color:var(--ink);font-size:14px}.grp label:has(input:checked).g-t{background:#39ff6a;color:var(--k)}.grp label:has(input:checked).g-m{background:#ff5fb4;color:var(--k)}
+.gt{display:inline-block!important;font-size:11px!important;line-height:1.2!important;padding:1px 5px!important;margin:0 5px 0 0;border:2px solid var(--k);color:var(--k)!important;vertical-align:2px;white-space:nowrap;text-shadow:none!important}.gt.g-t{background:#39ff6a}.gt.g-m{background:#ff5fb4}
+.fc .gt{display:table!important;margin:0 auto 3px;filter:saturate(.6) brightness(.85)}.ev.eg-t{box-shadow:inset 6px 0 0 #39ff6a;padding-left:14px}.ev.eg-m{box-shadow:inset 6px 0 0 #ff5fb4;padding-left:14px}.add.cls{border-color:#39ff6a;color:#39ff6a}
 #rbm .info{background:var(--bg);border:3px solid var(--k);padding:8px 10px;font-size:13px;line-height:1.7;margin:0 0 10px}#rbm .info b{font-weight:400;color:#fff}
 .phup{display:flex;align-items:center;justify-content:center;margin-top:5px;min-height:90px;background:var(--bg);border:3px dashed var(--pan2);color:var(--ink);font-size:13px;cursor:pointer}.phup img{max-width:100%;max-height:240px;display:block}
 .etier{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 10px}.etier div{border:3px solid var(--k);background:var(--bg);padding:8px;text-align:center;font-size:12px;color:var(--mut)}.etier b{display:block;font-weight:400;font-size:18px}
@@ -530,7 +534,7 @@ nav.tabs{grid-template-columns:1fr 1fr 58px 1fr 1fr}
 </head>
 <body>
 <header class="top">
-  <div class="brand">보강기 파크<small>EXS 4 RUN · v2.0</small></div>
+  <div class="brand">보강기 파크<small>EXS 4 RUN · v2.1</small></div>
   <button class="who" id="whoBtn" aria-label="내 정보로 가기"></button>
 </header>
 
@@ -1579,8 +1583,11 @@ const evDay=v=>{const x=parse(v.d);return {d:x.getDate(),s:`${x.getMonth()+1}월
 const hm12=h=>{if(!h)return '';const[a,b]=h.split(':').map(Number);return `${a<12?'오전':'오후'} ${a%12||12}:${String(b).padStart(2,'0')}`};
 const minTxt=m=>m<60?`${m}분`:`${Math.floor(m/60)}시간${m%60?` ${m%60}분`:''}`;
 const evSpec=v=>{if(v.k!=='m')return '';const a=[];if(+v.tm>0)a.push(minTxt(Math.round(+v.tm)));if(+v.tm>0&&v.el!=null&&v.el!=='')a.push(`${Math.round(+v.el)}m`);return a.join(' ')};
-const evTitle=v=>{const x=evSpec(v);return esc(v.t)+(x?` <small class="spec">(${x})</small>`:'')};
-const evWhen=v=>`${esc(hm12(v.h))}${v.p?` · ${esc(v.p)}`:''}`;
+const GRP={t:{n:'탐험반',h:'19:30',e:'21:30'},m:{n:'모험반',h:'08:00',e:'10:00'}};
+const evTag=v=>v.k==='c'&&GRP[v.g]?`<span class="gt g-${v.g}">${GRP[v.g].n}</span>`:'';
+const evTitle=v=>{const x=evSpec(v);return evTag(v)+esc(v.t)+(x?` <small class="spec">(${x})</small>`:'')};
+const hmR=v=>{if(!v.e)return hm12(v.h);const a=hm12(v.h),b=hm12(v.e);return a.slice(0,2)===b.slice(0,2)?`${a}~${b.slice(3)}`:`${a}~${b}`};
+const evWhen=v=>`${esc(hmR(v))}${v.p?` · ${esc(v.p)}`:''}`;
 const evSort=(a,b)=>(a.d+a.h)<(b.d+b.h)?-1:1;
 function dzRow(id){const at=evAtt(id).sort((a,b)=>a.u===uid?-1:b.u===uid?1:(myEvs(a.d)[id].at||0)-(myEvs(b.d)[id].at||0));if(!at.length)return '';
   return `<div class="edz">${at.slice(0,20).map(({u,d})=>`<i class="${u===uid?'me':''}" title="${esc(d.nick)}">${dino(dIdx(d),petState(d.days||{}).stage,'ok',28,true)}</i>`).join('')}${at.length>20?`<em>+${at.length-20}</em>`:''}</div>`}
@@ -1594,7 +1601,7 @@ function evCard(v){const s=evState(v),dy=evDay(v),n=evAtt(v.id).length,by=docs[v
   else if(s.cert)act=`<button class="eb y" data-cert="${v.id}">인증하기</button>`;
   else if(s.pre)act=s.a?`<button class="eb g" data-un="${v.id}" ${canWrite?'':'disabled'}>참석 취소</button>`:`<button class="eb" data-att="${v.id}" ${canWrite?'':'disabled'}>참석하기</button>`;
   else act='<button class="eb off" disabled>참석 마감</button>';
-  return `<div class="ev${s.fos?' fos':v.d===fmt(new Date())?' today':''}"><div class="d"><b>${dy.d}</b><small>${dy.s}</small><u>${n}명</u></div>
+  return `<div class="ev${s.fos?' fos':v.d===fmt(new Date())?' today':''}${v.k==='c'&&GRP[v.g]?' eg-'+v.g:''}"><div class="d"><b>${dy.d}</b><small>${dy.s}</small><u>${n}명</u></div>
     <div class="i"><b>${evTitle(v)}</b><span>${evWhen(v)}</span>${v.k==='m'&&by&&by.nick?`<span>${esc(by.nick)}</span>`:''}${v.n?`<span class="nt">${esc(v.n)}</span>`:''}${evEdit(v)?`<button class="lnk" data-edit="${v.id}">고치기</button>`:''}</div>
     <div class="a">${act}</div>${dzRow(v.id)}</div>`}
 const rbHead=(e,t)=>`<div class="rbh"><span class="e" aria-hidden="true">${e}</span><h2 id="rbmT">${t}</h2><button class="di-x" id="rbmX" aria-label="닫기">✕</button></div>`;
@@ -1612,12 +1619,30 @@ function bindEv(){const b=$('#rbmBody');fitDz(b);
   b.querySelectorAll('[data-cert]').forEach(x=>x.onclick=()=>openCert(x.dataset.cert));
   b.querySelectorAll('[data-lot]').forEach(x=>x.onclick=()=>openLot());
   b.querySelectorAll('[data-edit]').forEach(x=>x.onclick=()=>{const v=EV[x.dataset.edit];if(v)openEvForm(v.k,v.id)});
-  if($('#evAdd'))$('#evAdd').onclick=()=>openEvForm(rbCur.k)}
+  if($('#evAdd'))$('#evAdd').onclick=()=>openEvForm(rbCur.k);if($('#clsUp'))$('#clsUp').onclick=()=>clsUpload($('#clsUp'))}
+const CLS=[
+ ['t1','t','2026-12-09','더 멀리 가기 위한 준비','서촌 프로-스펙스','실내 강의 · 저스트런잇 스콘 제공. 서로 인사 나누기. 5개월의 목표 나누기, 동계 장비와 헤드램프, 저체온 대비, 그룹 이동 규칙 정하기.'],
+ ['t2','t','2026-12-16','밤 트레일 러닝 기본','미정','1회. 어두운 산에서의 발 디딤과 시야, 헤드램프 운용. 정한 규칙대로 함께 움직이기.'],
+ ['t3','t','2027-01-06','겨울 숲을 읽다','미정','2회 · 생태 수업. 겨울 숲의 소리와 동물의 흔적, 지형으로 방향 잡기. 산을 빌려 달리는 사람의 예의.'],
+ ['t4','t','2027-02-03','오르막: 파워하이킹과 리듬','미정','3회. 달릴 때와 걸을 때의 판단, 폴 사용, 심박·호흡으로 페이스 지키기.'],
+ ['t5','t','2027-03-03','내리막과 레이스 리허설','미정','4회. 내리막의 시선 처리와 케이던스. 대회 장비·보급 풀세팅으로 달리며 긴 레이스의 페이스와 마음가짐 익히기.'],
+ ['t6','t','2027-04-07','마무리: 함께 달린 다섯 달을 돌아보며','미정','5회. 봄 대회 이야기 나누기, 회복을 위한 가벼운 런, 지난 다섯 달 돌아보기.'],
+ ['m1','m','2026-12-12','트레일 러닝을 준비하다','서촌 프로-스펙스','실내 강의 · 저스트런잇 스콘 제공. 서로 인사 나누기. 트레일화·베스트·레이어링 기초, 겨울 산 안전, 5개월의 목표 나누기.'],
+ ['m2','m','2026-12-19','트레일 러닝 기본','미정','1회. 산에서 걷고 달리는 기본자세, 그룹 이동 규칙 익히기.'],
+ ['m3','m','2027-01-09','산을 배우다','미정','2회 · 생태 수업. 숲과 나무, 겨울 산의 생태, 등산로와 지형 읽기. 산을 빌려 달리는 사람의 예의.'],
+ ['m4','m','2027-02-20','오르막: 숨이 차지 않게 오르기','미정','3회. 보폭 줄이기, 파워하이킹 자세, 호흡과 대화 페이스.'],
+ ['m5','m','2027-03-13','내리막과 첫 레이스 리허설','미정','4회. 발 디딤과 시선, 노면별 요령. 보급·필수장비를 점검하며 대회 당일 흐름과 완주 전략 익히기.'],
+ ['m6','m','2027-04-10','마무리: 봄 산에서 함께','미정','5회. 첫 대회 이야기 나누기, 봄 산을 천천히 달리며 지난 다섯 달 돌아보기.']];
+const clsLeft=()=>CLS.filter(c=>!EV['cls-'+c[0]]);
+async function clsUpload(b){if(!isOwner)return;b.disabled=true;b.textContent='올리는 중…';let ok=0;
+  for(const [id,g,d,t,p,n] of clsLeft()){const G=GRP[g],data={k:'c',g,t,d,h:G.h,e:G.e,p,n,by:uid,at:Date.now()};
+    try{await db.doc('events/cls-'+id).set(data);EV={...EV,['cls-'+id]:{...data,id:'cls-'+id}};ok++}catch(x){}}
+  shopMsg=clsLeft().length?`일부를 올리지 못했어요. 다시 눌러 주세요.`:`정해진 수업 ${ok}개를 올렸어요.`;openBoard('c')}
 function openBoard(k){rbCur={t:'board',k};const td=fmt(new Date()),L=Object.values(EV).filter(v=>v.k===k),K=EVK[k];
   const tday=L.filter(v=>v.d===td).sort(evSort),up=L.filter(v=>v.d>td).sort(evSort),past=L.filter(v=>v.d<td).sort(evSort).reverse(),canAdd=canWrite&&(k==='m'||isOwner);
   rbmShow(rbHead(K.e,K.n)+(tday.length?`<div class="sec">오늘</div>${tday.map(evCard).join('')}`:'')+
     `<div class="sec">다가오는 ${K.w}</div>${up.length?up.map(evCard).join(''):`<p class="sm mut">아직 다가오는 ${josa(K.w,'이','가')} 없어요.</p>`}`+
-    (canAdd?`<button class="add" id="evAdd">+ ${k==='m'?'번개 만들기':'수업 올리기'}</button>`:k==='c'?'<p class="sm mut">수업은 운영자가 올려요.</p>':'')+
+    (k==='c'&&isOwner&&canWrite&&clsLeft().length?`<button class="add cls" id="clsUp">정해진 수업 ${clsLeft().length}개 한 번에 올리기 (탐험반·모험반)</button>`:'')+(k==='c'&&shopMsg?`<p class="rmsg c">${esc(shopMsg)}</p>`:'')+(canAdd?`<button class="add" id="evAdd">+ ${k==='m'?'번개 만들기':'수업 올리기'}</button>`:k==='c'?'<p class="sm mut">수업은 운영자가 올려요.</p>':'')+
     (past.length?`<div class="sec">지난 ${K.w} ${past.length}</div><div class="fosr" id="fosR">${past.map(fosCard).join('')}</div>${past.length>3?`<div class="fdots" id="fosD" aria-hidden="true">${'<i></i>'.repeat(past.length-2)}</div>`:''}`:''));
   bindEv()}
 async function evsSave(id,val){const prev=docs[uid].evs,evs={...myEvs(),[id]:val};docs[uid]={...docs[uid],evs};renderAll();
@@ -1632,20 +1657,24 @@ async function evAttend(id,on){const v=EV[id];if(!v||!canWrite||Date.now()>=evSt
 function openEvForm(k,id){const v=id?EV[id]:null;if(v?!evEdit(v):!(canWrite&&(k==='m'||isOwner)))return;rbCur={t:'form',k,id};const K=EVK[k],td=fmt(new Date());let sure=0;
   rbmShow(rbHead(K.e,v?`${K.w} 고치기`:k==='m'?'번개 만들기':'수업 올리기')+`<form class="evf" id="evF" novalidate>
     <label>${K.w} 이름<input id="fT" maxlength="30" value="${esc(v?v.t:'')}" placeholder="${k==='m'?'예) 새벽 한강 10km':'예) 코어 집중 수업'}"></label>
-    <div class="two"><label>날짜<input id="fD" type="date" min="${td}" value="${v?v.d:td}"></label><label>시작 시간<input id="fH" type="time" value="${v?v.h:'19:30'}"></label></div>
+    ${k==='c'?`<div class="fl">반<div class="grp">${Object.entries(GRP).map(([g,G])=>`<label class="g-${g}"><input type="radio" name="fG" value="${g}" ${(v?v.g:'t')===g?'checked':''}>${G.n}</label>`).join('')}</div></div>`:''}
+    <label>날짜<input id="fD" type="date" min="${td}" value="${v?v.d:td}"></label>
+    <div class="two"><label>시작 시간<input id="fH" type="time" value="${v?v.h:k==='c'?'19:30':'07:00'}"></label>${k==='c'?`<label>끝나는 시간<input id="fE" type="time" value="${v?v.e||'':'21:30'}"></label>`:'<span></span>'}</div>
     ${k==='m'?`<div class="two"><label>달릴시간 (분)<input id="fTm" type="number" inputmode="numeric" min="1" max="1440" value="${v&&v.tm||''}" placeholder="예) 90"></label><label>획득고도 (m)<input id="fEl" type="number" inputmode="numeric" min="0" max="9999" value="${v&&v.el!=null&&v.el!==''?v.el:''}" placeholder="평지는 0"></label></div>`:''}
     <label>장소<input id="fP" maxlength="40" value="${esc(v&&v.p||'')}" placeholder="예) 반포 한강공원"></label>
-    <label>한마디 (선택)<textarea id="fN" maxlength="100" rows="2">${esc(v&&v.n||'')}</textarea></label>
+    <label>한마디 (선택)<textarea id="fN" maxlength="200" rows="3">${esc(v&&v.n||'')}</textarea></label>
     <p class="rmsg bad" id="fMsg" role="status"></p>
     <button class="rbtn" type="submit">${v?'고친 내용 저장':'올리기'}</button>
     ${v?`<button class="lnk del" type="button" id="fDel">이 ${K.w} 지우기</button>`:k==='m'?'<p class="sm mut c">만든 사람은 자동으로 참석으로 잡혀요.</p>':''}
     <button class="lnk back" type="button">← 목록으로</button></form>`);
+  document.querySelectorAll('#evF [name=fG]').forEach(r=>r.onchange=()=>{if(v)return;const G=GRP[r.value];$('#fH').value=G.h;$('#fE').value=G.e});
   $('#evF').onsubmit=async e=>{e.preventDefault();const t=$('#fT').value.trim(),d=$('#fD').value,h=$('#fH').value,pl=$('#fP').value.trim(),n=$('#fN').value.trim(),m=$('#fMsg');
     if(!t)return m.textContent=`${K.w} 이름을 적어 주세요.`;if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||!/^\d{2}:\d{2}$/.test(h))return m.textContent='날짜와 시간을 골라 주세요.';
     if(new Date(d+'T'+h).getTime()<=Date.now())return m.textContent='시작 시간이 이미 지났어요. 앞으로의 시간을 골라 주세요.';
     let tm=0,el=0;if(k==='m'){tm=Math.round(+$('#fTm').value||0);el=Math.round(+$('#fEl').value||0);
       if(!(tm>=1&&tm<=1440))return m.textContent='달릴 시간을 분으로 적어 주세요. (예: 90)';if(!(el>=0&&el<=9999)||$('#fEl').value==='')return m.textContent='획득고도를 m로 적어 주세요. 평지는 0이에요.'}
-    const nid=id||Date.now().toString(36)+Math.random().toString(36).slice(2,6),data={k,t,d,h,p:pl,n,...(k==='m'?{tm,el}:{}),by:v?v.by:uid,at:v?v.at:Date.now()};
+    let g='',ee='';if(k==='c'){const r=document.querySelector('#evF [name=fG]:checked');g=r?r.value:'';ee=$('#fE').value;if(!g)return m.textContent='반을 골라 주세요.';if(ee&&ee<=h)return m.textContent='끝나는 시간이 시작 시간보다 늦어야 해요.'}
+    const nid=id||Date.now().toString(36)+Math.random().toString(36).slice(2,6),data={k,t,d,h,p:pl,n,...(k==='m'?{tm,el}:{g,...(ee?{e:ee}:{})}),by:v?v.by:uid,at:v?v.at:Date.now()};
     m.textContent='저장하는 중…';
     try{await db.doc('events/'+nid).set(data);EV={...EV,[nid]:{...data,id:nid}};if(!v&&k==='m')await evsSave(nid,{a:1,at:Date.now()});openBoard(k)}
     catch(x){m.textContent='저장하지 못했어요. 잠시 뒤 다시 해 주세요.'}};
