@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>보강기 파크</title>
 <meta http-equiv="Cache-Control" content="no-cache">
-<script>window.BUILD='20261209140616';
+<script>window.BUILD='20261209140938';
 (function(){var P=location.pathname;
 function chk(){fetch(P+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/window[.]BUILD='([0-9]+)'/);if(!m||m[1]===window.BUILD)return;
@@ -534,7 +534,7 @@ nav.tabs{grid-template-columns:1fr 1fr 58px 1fr 1fr}
 </head>
 <body>
 <header class="top">
-  <div class="brand">보강기 파크<small>EXS 4 RUN · v2.2</small></div>
+  <div class="brand">보강기 파크<small>EXS 4 RUN · v2.3</small></div>
   <button class="who" id="whoBtn" aria-label="내 정보로 가기"></button>
 </header>
 
@@ -1634,10 +1634,11 @@ const CLS=[
  ['m5','m','2027-03-13','내리막과 첫 레이스 리허설','미정','4회. 발 디딤과 시선, 노면별 요령. 보급·필수장비를 점검하며 대회 당일 흐름과 완주 전략 익히기.'],
  ['m6','m','2027-04-10','마무리: 봄 산에서 함께','미정','5회. 첫 대회 이야기 나누기, 봄 산을 천천히 달리며 지난 다섯 달 돌아보기.']];
 const clsLeft=()=>CLS.filter(c=>!EV['cls-'+c[0]]);
-async function clsUpload(b){if(!isOwner)return;b.disabled=true;b.textContent='올리는 중…';let ok=0;
+const fbWhy=x=>{const c=String(x&&x.code||x&&x.message||'');return /permission/i.test(c)?'Firebase 규칙에 events 부분이 아직 없어요. 콘솔에서 규칙을 게시한 뒤 다시 눌러 주세요.':/unavailable|network|offline/i.test(c)?'인터넷 연결이 불안정해요. 잠시 뒤 다시 눌러 주세요.':`(${c||'알 수 없는 오류'})`};
+async function clsUpload(b){if(!isOwner)return;b.disabled=true;b.textContent='올리는 중…';let ok=0,er=null;
   for(const [id,g,d,t,p,n] of clsLeft()){const G=GRP[g],data={k:'c',g,t,d,h:G.h,e:G.e,p,n,by:uid,at:Date.now()};
-    try{await db.doc('events/cls-'+id).set(data);EV={...EV,['cls-'+id]:{...data,id:'cls-'+id}};ok++}catch(x){}}
-  shopMsg=clsLeft().length?`일부를 올리지 못했어요. 다시 눌러 주세요.`:`정해진 수업 ${ok}개를 올렸어요.`;openBoard('c')}
+    try{await db.doc('events/cls-'+id).set(data);EV={...EV,['cls-'+id]:{...data,id:'cls-'+id}};ok++}catch(x){er=x;if(!ok)break}}
+  shopMsg=!clsLeft().length?`정해진 수업 ${ok}개를 올렸어요.`:ok?`${ok}개만 올렸어요. 다시 눌러 주세요. ${fbWhy(er)}`:`올리지 못했어요. ${fbWhy(er)}`;openBoard('c')}
 function openBoard(k){rbCur={t:'board',k};const td=fmt(new Date()),L=Object.values(EV).filter(v=>v.k===k),K=EVK[k];
   const tday=L.filter(v=>v.d===td).sort(evSort),up=L.filter(v=>v.d>td).sort(evSort),past=L.filter(v=>v.d<td).sort(evSort).reverse(),canAdd=canWrite&&(k==='m'||isOwner);
   rbmShow(rbHead(K.e,K.n)+(tday.length?`<div class="sec">오늘</div>${tday.map(evCard).join('')}`:'')+
@@ -1677,7 +1678,7 @@ function openEvForm(k,id){const v=id?EV[id]:null;if(v?!evEdit(v):!(canWrite&&(k=
     const nid=id||Date.now().toString(36)+Math.random().toString(36).slice(2,6),data={k,t,d,h,p:pl,n,...(k==='m'?{tm,el}:{g,...(ee?{e:ee}:{})}),by:v?v.by:uid,at:v?v.at:Date.now()};
     m.textContent='저장하는 중…';
     try{await db.doc('events/'+nid).set(data);EV={...EV,[nid]:{...data,id:nid}};if(!v&&k==='m')await evsSave(nid,{a:1,at:Date.now()});openBoard(k)}
-    catch(x){m.textContent='저장하지 못했어요. 잠시 뒤 다시 해 주세요.'}};
+    catch(x){m.textContent='저장하지 못했어요. '+fbWhy(x)}};
   if($('#fDel'))$('#fDel').onclick=async()=>{if(!sure){sure=1;$('#fDel').textContent='한 번 더 누르면 지워져요';return}
     try{await db.doc('events/'+id).del();const o={...EV};delete o[id];EV=o;openBoard(k)}catch(x){$('#fMsg').textContent='지우지 못했어요.'}}}
 // 참석 인증: 후기(복권 1장) + 사진(복권 2장)
