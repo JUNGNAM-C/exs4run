@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>보강기 파크</title>
 <meta http-equiv="Cache-Control" content="no-cache">
-<script>window.BUILD='20261209140938';
+<script>window.BUILD='20261209142721';
 (function(){var P=location.pathname;
 function chk(){fetch(P+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/window[.]BUILD='([0-9]+)'/);if(!m||m[1]===window.BUILD)return;
@@ -534,7 +534,7 @@ nav.tabs{grid-template-columns:1fr 1fr 58px 1fr 1fr}
 </head>
 <body>
 <header class="top">
-  <div class="brand">보강기 파크<small>EXS 4 RUN · v2.3</small></div>
+  <div class="brand">보강기 파크<small>EXS 4 RUN · v2.4</small></div>
   <button class="who" id="whoBtn" aria-label="내 정보로 가기"></button>
 </header>
 
@@ -1563,7 +1563,7 @@ function renderBoard(){renderBdEv();
 }
 
 /* ---------- 무지개똥 탭: 달렸다 · 들었다 · 만났다 ---------- */
-let EV={},rbCur=null,lotShown=null,certSt={};
+let EV={},rbCur=null,lotShown=null,certSt={},clsMsg='';
 const EVK={c:{e:'🏫',n:'들었다',w:'수업'},m:{e:'⚡',n:'만났다',w:'번개'}},TKW=[40,27,17,10,6];
 const evOk=v=>!!v&&typeof v==='object'&&(v.k==='c'||v.k==='m')&&/^\d{4}-\d{2}-\d{2}$/.test(v.d)&&/^\d{2}:\d{2}$/.test(v.h||'')&&typeof v.t==='string';
 const evStart=v=>new Date(v.d+'T'+v.h).getTime();
@@ -1608,7 +1608,7 @@ const rbHead=(e,t)=>`<div class="rbh"><span class="e" aria-hidden="true">${e}</s
 function rbmShow(h,run){const S=$('#rbmS'),same=$('#rbm').classList.contains('on')&&S.dataset.t===rbCur.t,top=S.scrollTop,fl=same&&$('#fosR')?$('#fosR').scrollLeft:0;
   $('#rbmBody').innerHTML=h;$('#rbmRun').hidden=!run;S.dataset.t=rbCur.t;$('#rbm').classList.add('on');S.scrollTop=same?top:0;if($('#fosR'))$('#fosR').scrollLeft=fl;
   $('#rbmX').onclick=rbmClose;const bk=$('#rbmBody .back');if(bk)bk.onclick=()=>openBoard(rbCur.k)}
-function rbmClose(){$('#rbm').classList.remove('on');rbCur=null;lotShown=null;const h=document.querySelector('body>.hop');if(h)h.remove();renderAll()}
+function rbmClose(){$('#rbm').classList.remove('on');rbCur=null;clsMsg='';lotShown=null;const h=document.querySelector('body>.hop');if(h)h.remove();renderAll()}
 function rbmRefresh(){if(!rbCur||!$('#rbm').classList.contains('on'))return;const t=rbCur.t;
   if(t==='board')openBoard(rbCur.k);else if(t==='mine')openMine();else if(t==='rev')openRev();else if(t==='lot')openLot();
   else if(t==='run'){const a=document.activeElement;if(!(a&&a.tagName==='INPUT'&&$('#runBox').contains(a)))renderRun()}}
@@ -1638,16 +1638,16 @@ const fbWhy=x=>{const c=String(x&&x.code||x&&x.message||'');return /permission/i
 async function clsUpload(b){if(!isOwner)return;b.disabled=true;b.textContent='올리는 중…';let ok=0,er=null;
   for(const [id,g,d,t,p,n] of clsLeft()){const G=GRP[g],data={k:'c',g,t,d,h:G.h,e:G.e,p,n,by:uid,at:Date.now()};
     try{await db.doc('events/cls-'+id).set(data);EV={...EV,['cls-'+id]:{...data,id:'cls-'+id}};ok++}catch(x){er=x;if(!ok)break}}
-  shopMsg=!clsLeft().length?`정해진 수업 ${ok}개를 올렸어요.`:ok?`${ok}개만 올렸어요. 다시 눌러 주세요. ${fbWhy(er)}`:`올리지 못했어요. ${fbWhy(er)}`;openBoard('c')}
+  clsMsg=!clsLeft().length?`정해진 수업 ${ok}개를 올렸어요.`:ok?`${ok}개만 올렸어요. 다시 눌러 주세요. ${fbWhy(er)}`:`올리지 못했어요. ${fbWhy(er)}`;openBoard('c')}
 function openBoard(k){rbCur={t:'board',k};const td=fmt(new Date()),L=Object.values(EV).filter(v=>v.k===k),K=EVK[k];
   const tday=L.filter(v=>v.d===td).sort(evSort),up=L.filter(v=>v.d>td).sort(evSort),past=L.filter(v=>v.d<td).sort(evSort).reverse(),canAdd=canWrite&&(k==='m'||isOwner);
   rbmShow(rbHead(K.e,K.n)+(tday.length?`<div class="sec">오늘</div>${tday.map(evCard).join('')}`:'')+
     `<div class="sec">다가오는 ${K.w}</div>${up.length?up.map(evCard).join(''):`<p class="sm mut">아직 다가오는 ${josa(K.w,'이','가')} 없어요.</p>`}`+
-    (k==='c'&&isOwner&&canWrite&&clsLeft().length?`<button class="add cls" id="clsUp">정해진 수업 ${clsLeft().length}개 한 번에 올리기 (탐험반·모험반)</button>`:'')+(k==='c'&&shopMsg?`<p class="rmsg c">${esc(shopMsg)}</p>`:'')+(canAdd?`<button class="add" id="evAdd">+ ${k==='m'?'번개 만들기':'수업 올리기'}</button>`:k==='c'?'<p class="sm mut">수업은 운영자가 올려요.</p>':'')+
+    (k==='c'&&isOwner&&canWrite&&clsLeft().length?`<button class="add cls" id="clsUp">정해진 수업 ${clsLeft().length}개 한 번에 올리기 (탐험반·모험반)</button>`:'')+(clsMsg?`<p class="rmsg c">${esc(clsMsg)}</p>`:'')+(canAdd?`<button class="add" id="evAdd">+ ${k==='m'?'번개 만들기':'수업 올리기'}</button>`:k==='c'?'<p class="sm mut">수업은 운영자가 올려요.</p>':'')+
     (past.length?`<div class="sec">지난 ${K.w} ${past.length}</div><div class="fosr" id="fosR">${past.map(fosCard).join('')}</div>${past.length>3?`<div class="fdots" id="fosD" aria-hidden="true">${'<i></i>'.repeat(past.length-2)}</div>`:''}`:''));
   bindEv()}
 async function evsSave(id,val){const prev=docs[uid].evs,evs={...myEvs(),[id]:val};docs[uid]={...docs[uid],evs};renderAll();
-  try{await db.doc('logs/'+uid).update({evs});return true}catch(e){docs[uid]={...docs[uid],evs:prev};shopMsg='저장하지 못했어요. 다시 해 주세요.';renderAll();return false}}
+  try{await db.doc('logs/'+uid).update({evs});return true}catch(e){docs[uid]={...docs[uid],evs:prev};clsMsg='저장하지 못했어요. 다시 해 주세요.';renderAll();return false}}
 async function evAttend(id,on){const v=EV[id];if(!v||!canWrite||Date.now()>=evStart(v))return;
   if(!on)return evsSave(id,{a:0});
   if(!await evsSave(id,{a:1,at:Date.now()}))return;
@@ -1703,14 +1703,14 @@ function drawCert(){const v=EV[certSt.id];if(!v)return;rbCur={t:'cert',k:v.k,id:
     if(certSt.ph){try{await db.doc('proofs/'+uid+'_e'+v.id).set({img:certSt.ph,at:Date.now()});PROOF[uid+'_e'+v.id]=certSt.ph;ph=1}catch(x){}}
     const ok=await evsSave(v.id,{...evMine(v.id),c:{at:Date.now(),rv,ph,tk:ph?[null,null]:[null]}});
     certSt.busy=0;if(!ok){certSt.msg='저장하지 못했어요. 다시 해 주세요.';return drawCert()}
-    if(certSt.ph&&!ph)shopMsg='사진은 저장하지 못해서 복권 1장만 받았어요.';openLot()}}
+    if(certSt.ph&&!ph)clsMsg='사진은 저장하지 못해서 복권 1장만 받았어요.';openLot()}}
 // 무지개똥 복권
 function pickTk(){let r=Math.random()*TKW.reduce((a,b)=>a+b,0);for(let k=0;k<5;k++){r-=TKW[k];if(r<0)return k+1}return 1}
 function openLot(){rbCur={t:'lot'};if(!lotShown)lotShown=new Set();const E=myEvs(),P=[];
   for(const id in E){const c=E[id]&&E[id].c;tkArr(c).forEach((x,i)=>P.push({id,i,x,v:EV[id]}))}
   const left=P.filter(p=>p.x==null),show=P.filter(p=>p.x==null||lotShown.has(p.id+'.'+p.i));
   rbmShow(rbHead('🎟',`무지개똥 복권 ${left.length}장`)+(show.length?`<p class="sm mut c">한 장에 무지개똥 1~5개. 눌러서 긁어 보세요.</p><div class="lot">${show.map((p,k)=>`<button class="tk${k%2?' b':''}${p.x==null?' new':''}" data-tk="${p.id}.${p.i}" ${p.x==null&&canWrite?'':'disabled'}><span class="tt">무지개똥 복권<b>${esc(p.v?p.v.t:'지난 모임')}</b></span><span class="sc ${p.x==null?'cov':'won'}">${p.x==null?'눌러서 긁기':`<b>${itemImg('rpoo',26)}×${p.x}</b>무지개똥 ${p.x}개!`}</span></button>`).join('')}</div>`
-    :'<p class="sm mut c">긁을 복권이 없어요. 들었다 · 만났다에 참석하고 후기를 남기면 받아요.</p>')+(shopMsg?`<p class="rmsg c">${esc(shopMsg)}</p>`:''));
+    :'<p class="sm mut c">긁을 복권이 없어요. 들었다 · 만났다에 참석하고 후기를 남기면 받아요.</p>')+(clsMsg?`<p class="rmsg c">${esc(clsMsg)}</p>`:''));
   $('#rbmBody').querySelectorAll('[data-tk]').forEach(b=>b.onclick=async()=>{const [id,i]=b.dataset.tk.split('.'),m=myEvs()[id];if(!m||!m.c||tkArr(m.c)[+i]!=null||b.classList.contains('scr'))return;
     b.classList.add('scr');const x=pickTk(),tk=[...m.c.tk];tk[+i]=x;lotShown.add(id+'.'+i);await new Promise(r=>setTimeout(r,450));
     await evsSave(id,{...m,c:{...m.c,tk}});openLot()})}
