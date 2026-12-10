@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>보강기 파크</title>
 <meta http-equiv="Cache-Control" content="no-cache">
-<script>window.BUILD='20261209142721';
+<script>window.BUILD='20261210091149';
 (function(){var P=location.pathname;
 function chk(){fetch(P+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/window[.]BUILD='([0-9]+)'/);if(!m||m[1]===window.BUILD)return;
@@ -506,7 +506,7 @@ nav.tabs{grid-template-columns:1fr 1fr 58px 1fr 1fr}
 #rbm .due{font-size:12px;color:var(--org);text-align:center;margin:8px 0 0}#rbm .c{text-align:center}
 .lot{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:8px 0 12px}
 .tk{width:136px;min-height:184px;background:var(--yel);border:4px solid var(--k);box-shadow:0 4px 0 var(--k);padding:8px;color:var(--k);text-align:center;display:flex;flex-direction:column;font:inherit}
-.tk.b{background:var(--sky)}.tk .tt{font-size:12px;border-bottom:3px dashed #07091a55;padding-bottom:6px}.tk .tt b{display:block;font-weight:400;font-size:14px;line-height:1.3;overflow-wrap:anywhere}
+.tk.b{background:var(--sky)}.tk.memo{background:#ffb3d9}.tk .tt{font-size:12px;border-bottom:3px dashed #07091a55;padding-bottom:6px}.tk .tt b{display:block;font-weight:400;font-size:14px;line-height:1.3;overflow-wrap:anywhere}
 .tk .sc{flex:1;margin-top:10px;border:3px solid var(--k);display:flex;align-items:center;justify-content:center;flex-direction:column;font-size:12px;min-height:84px}
 .tk .sc.cov{background:repeating-linear-gradient(45deg,#8b93b8 0 6px,#a6acd6 6px 12px)}.tk .sc.won{background:#fff8d8}.tk .sc.won b{display:flex;align-items:center;gap:2px;font-weight:400;font-size:26px}
 .tk.new{animation:tkS 1.2s steps(4) infinite}@keyframes tkS{50%{box-shadow:0 4px 0 var(--k),0 0 0 4px #ffffff66}}
@@ -534,7 +534,7 @@ nav.tabs{grid-template-columns:1fr 1fr 58px 1fr 1fr}
 </head>
 <body>
 <header class="top">
-  <div class="brand">보강기 파크<small>EXS 4 RUN · v2.4</small></div>
+  <div class="brand">보강기 파크<small>EXS 4 RUN · v2.5</small></div>
   <button class="who" id="whoBtn" aria-label="내 정보로 가기"></button>
 </header>
 
@@ -544,8 +544,8 @@ nav.tabs{grid-template-columns:1fr 1fr 58px 1fr 1fr}
   <div class="hero" id="hero"></div>
   <div id="modeNote"></div>
   <div id="exList"></div>
-  <h2>한 줄 메모 <span class="mut sm">(선택)</span></h2>
-  <textarea id="memo" rows="2" maxlength="200" placeholder="예) 수트케이스 캐리 오른쪽이 더 힘들었다"></textarea>
+  <h2>한 줄 메모 <span class="mut sm">(남기면 🎟 무지개똥 복권 1장)</span></h2>
+  <textarea id="memo" rows="2" maxlength="200" placeholder="예) 수트케이스 캐리 오른쪽이 더 힘듣는다"></textarea>
   <button class="go" id="saveBtn">미션 인증하기</button>
   <p class="sm mut" id="saveMsg" role="status"></p>
   <p class="warn">인증은 그날 하루만 할 수 있어요. 자정이 지나면 지난 미션은 고칠 수 없어요.<br>통증이 느껴지면 바로 멈추세요. 참으면서 하지 않습니다. 허리 질환이 있으면 먼저 전문가와 상의하세요.</p>
@@ -568,12 +568,13 @@ nav.tabs{grid-template-columns:1fr 1fr 58px 1fr 1fr}
   <div id="rbWal"></div>
   <div id="rbMenu"></div>
     <details class="sw"><summary>똥은 어떻게 모아요?</summary><div class="card sm">
-      <p style="margin:0 0 6px">미션에 성공한 날마다 공룡이 밥을 먹고 <b>똥 1개</b>를 눠요.</p>
+      <p style="margin:0 0 6px">미션 뒤 한 줄 메모를 남기면 메모 복권 1장(하루 1번).</p>
+    <p style="margin:0 0 6px">미션에 성공한 날마다 공룡이 밥을 먹고 <b>똥 1개</b>를 눠요.</p>
       <p style="margin:0 0 6px">연속으로 성공하면 <b>무지개똥</b>이 나와요. 2일째 1개, 3일째 2개, 4일째 4개, 5일째부터는 매일 8개.</p>
       <p style="margin:0 0 6px">하루라도 쉬면 연속이 끊겨 처음부터 다시 쌓여요.</p>
       <p style="margin:0 0 6px">똥 3개는 무지개똥 1개로 바꿀 수 있어요.</p>
       <p style="margin:0">달리기 인증: 목표 시간·고도를 먼저 저장하고, 달린 뒤 기록 캡처를 올려요. 시간·고도 중 <b>낮은 쪽</b> 달성률로 50~100% 1개, 100~110% 2개, 110% 넘으면 3개. 하루 한 번.</p></div></details>
-  <p class="sm mut rbnote">들었다 · 만났다: 모임 시작 전까지 참석하기를 누르고, 당일 시작 후 자정까지 후기를 남기면 복권 1장, 사진까지 올리면 2장. 복권 한 장을 긁으면 무지개똥 1~5개.</p>
+  <p class="sm mut rbnote">듣는다 · 만난다: 모임 시작 전까지 참석하기를 누르고, 당일 시작 후 자정까지 후기를 남기면 복권 1장, 사진까지 올리면 2장. 복권을 긁으면 무지개똥이 나와요.</p>
 </div></section>
 
 <section class="v" id="v-shop"><div class="wrap">
@@ -963,7 +964,7 @@ function balSVG(id,noLine){if(!BRAND[id])return '';const key=id+(noLine?'n':'');
 // 공룡 꼬리 끝(그림 왼쪽 끝) 위치(%): 픽셀에서 찾고, 없으면 대략
 const TAIL={};
 function tailPos(idx,stage){const t=TAIL[idx+'-'+stage];if(t)return t;return stage<=1?{l:30,b:45}:{l:14,b:30}}
-function balOn(id,idx,stage,px,cnt){if(!BRAND[id])return '';const nb=Math.min(3,cnt||1),bk=(nb>2?`<span class="bk bk2">${balSVG(id)}</span>`:'')+(nb>1?`<span class="bk bk1">${balSVG(id)}</span>`:'');const t=tailPos(idx,stage),w=px*BW/40;
+function balOn(id,idx,stage,px,cnt,mul){if(!BRAND[id])return '';const nb=Math.min(3,cnt||1),bk=(nb>2?`<span class="bk bk2">${balSVG(id)}</span>`:'')+(nb>1?`<span class="bk bk1">${balSVG(id)}</span>`:'');const t=tailPos(idx,stage),w=px*BW/40*(mul||1);
   return `<span class="bln" style="left:${t.l.toFixed(1)}%;bottom:${t.b.toFixed(1)}%;width:${w.toFixed(1)}px;height:${(w*BH/BW).toFixed(1)}px" aria-label="${esc(BRAND[id].n)} 풍선">${bk}${balSVG(id)}</span>`}
 const zoneOfIdx=i=>{const g=GROUP(i);return g==='하늘'?'sky':g==='바다'?'sea':'land'};
 const rbFor=run=>run>=2?Math.min(RBCAP,2**(run-2)):0;
@@ -978,7 +979,8 @@ function poopOf(d){const days=(d&&d.days)||{},ks=Object.keys(days).filter(k=>isO
   if(sh.bal&&typeof sh.bal==='object')for(const k in sh.bal){const c=Math.max(0,Math.floor(+sh.bal[k]||0));if(BRAND[k]&&c)bal[k]=c}
   const on=BRAND[sh.on]&&bal[sh.on]&&balAlive({exp},sh.on)?sh.on:null;
   const runs=d&&d.runs&&typeof d.runs==='object'?d.runs:{};for(const k in runs)rb+=runRb(runs[k]);
-  let tk=0;const evs=d&&d.evs&&typeof d.evs==='object'?d.evs:{};for(const k in evs){const c=evs[k]&&evs[k].c;if(c&&Array.isArray(c.tk))c.tk.forEach(x=>{if(x==null)tk++;else if(+x>=1&&+x<=5)rb+=Math.floor(+x)})}
+  let tk=0;{const mt=d&&d.mtk&&typeof d.mtk==='object'?d.mtk:{};for(const k in mt){const x=mt[k];if(x==null)tk++;else if(x===.5||x===1)rb+=x}}
+  const evs=d&&d.evs&&typeof d.evs==='object'?d.evs:{};for(const k in evs){const c=evs[k]&&evs[k].c;if(c&&Array.isArray(c.tk))c.tk.forEach(x=>{if(x==null)tk++;else if(+x>=1&&+x<=5)rb+=Math.floor(+x)})}
   const today=fmt(new Date()),y=fmt(addD(new Date(),-1)),liveRun=prev===today||prev===y?run:0;
   return {poo:Math.max(0,poo-ex*EXR),rb:Math.max(0,rb+ex-spent),tk,ex,gs,inf,infd,bal,exp,on,run:liveRun,doneToday:prev===today,todayRb:prev===today?rbFor(run):rbFor(prev===y?run+1:1)}}
 // 달리기 인증: 시간·고도 달성률 중 낮은 쪽. 50~100% 1 · 100~110% 2 · 110% 초과 3
@@ -1135,7 +1137,9 @@ $('#saveBtn').onclick=async()=>{
   $('#saveBtn').disabled=true;$('#saveMsg').textContent='저장 중…';
   try{await db.doc('logs/'+uid).set({level:lv,days:{[st.date]:entry}},{merge:true});
     st.dirty=false;const after=petState({...myDays(),[st.date]:entry}).stage;
+    let gotTk=false;{const D=docs[uid]||{},mt=D.mtk&&typeof D.mtk==='object'?D.mtk:{};if(entry.memo&&!(st.date in mt)){try{await db.doc('logs/'+uid).update({mtk:{...mt,[st.date]:null}});docs[uid]={...docs[uid],mtk:{...mt,[st.date]:null}};gotTk=true}catch(x){}}}
     $('#saveMsg').textContent=done.length===ids.length?(after>before?`미션 성공! ${me.nick}이(가) ${STAGE[after]}(으)로 자랐어요!`:'미션 성공! 공룡이 밥을 먹었어요. 게시판에도 올라갔어요.'):`${done.length}/${ids.length} 기록했어요. 반 그릇 먹었어요. 남은 종목을 하고 다시 인증하면 성공으로 바뀝니다.`;
+    if(gotTk)$('#saveMsg').textContent+=' 📝 메모 복권 1장을 받았어요! 무지개똥 탭에서 긁어 보세요.';
     scrollTo({top:0,behavior:'smooth'})}
   catch(err){if(err?.code==='invalid_argument')canWrite=false;$('#saveMsg').textContent=err?.code==='quota_exceeded'?'저장 공간이 가득 찼어요. 운영자에게 알려 주세요.':'저장하지 못했어요. 잠시 후 다시 시도해 주세요.'}
   renderMission()};
@@ -1493,7 +1497,7 @@ function renderTown(){
   const hsh=t=>{let h=0;for(const ch of String(t))h=(h*31+ch.charCodeAt(0))>>>0;return h};
   const mon=x=>{const off=zoneOf(x)==='sky'?(hsh(x.u)%5)*8-12:zoneOf(x)==='sea'?(hsh(x.u)%3)*6:0;
     const mm=lastMemo(x.d.days);
-    return `<button class="mon${x.u===uid?' me':''}" data-u="${esc(x.u)}" style="margin-top:${off}px" aria-label="${esc(x.d.nick)} 정보 보기">${mm?`<span class="say">${esc(mm.memo.length>40?mm.memo.slice(0,40)+'…':mm.memo)}</span>`:''}<span class="dz">${dino(dIdx(x.d),x.p.stage,x.p.mood,SZ[x.p.stage],1)}${balOn(x.e.on,dIdx(x.d),x.p.stage,SZ[x.p.stage],x.e.on&&x.e.bal[x.e.on])}</span><div class="lbl" title="${STAGE[x.p.stage]}${x.p.mood==='sleep'?' · 쿨쿨':''}"><span class="nk">${esc(x.d.nick)}</span></div></button>`};
+    return `<button class="mon${x.u===uid?' me':''}" data-u="${esc(x.u)}" style="margin-top:${off}px" aria-label="${esc(x.d.nick)} 정보 보기">${mm?`<span class="say">${esc(mm.memo.length>40?mm.memo.slice(0,40)+'…':mm.memo)}</span>`:''}<span class="dz">${dino(dIdx(x.d),x.p.stage,x.p.mood,SZ[x.p.stage],1)}${balOn(x.e.on,dIdx(x.d),x.p.stage,SZ[x.p.stage],x.e.on&&x.e.bal[x.e.on],2)}</span><div class="lbl" title="${STAGE[x.p.stage]}${x.p.mood==='sleep'?' · 쿨쿨':''}"><span class="nk">${esc(x.d.nick)}</span></div></button>`};
   const Z=[['sky','하늘'],['land','육지'],['sea','바다']];
   const deco={sky:'<div class="cloud" style="left:24px;top:62px;width:26px"></div><div class="cloud" style="left:58%;top:40px;width:34px"></div><div class="cloud" style="left:30%;top:150px;width:22px"></div>',
     land:'<div class="hill2" style="left:-10px"></div><div class="hill2" style="left:120px;transform:scaleX(1.4)"></div><div class="hill2" style="right:-20px"></div>',sea:''};
@@ -1562,9 +1566,9 @@ function renderBoard(){renderBdEv();
   $('#g7all').onclick=()=>{rbCur={t:'week'};rbmShow(rbHead('📅','이번 주 미션 현황')+`<div class="scroll"><table class="grid7">${head}<tbody>${people.map(row).join('')}</tbody></table></div>`)};
 }
 
-/* ---------- 무지개똥 탭: 달렸다 · 들었다 · 만났다 ---------- */
+/* ---------- 무지개똥 탭: 달리다 · 듣는다 · 만난다 ---------- */
 let EV={},rbCur=null,lotShown=null,certSt={},clsMsg='';
-const EVK={c:{e:'🏫',n:'들었다',w:'수업'},m:{e:'⚡',n:'만났다',w:'번개'}},TKW=[40,27,17,10,6];
+const EVK={c:{e:'🏫',n:'듣는다',w:'수업'},m:{e:'⚡',n:'만난다',w:'번개'}},TKW=[40,27,17,10,6];
 const evOk=v=>!!v&&typeof v==='object'&&(v.k==='c'||v.k==='m')&&/^\d{4}-\d{2}-\d{2}$/.test(v.d)&&/^\d{2}:\d{2}$/.test(v.h||'')&&typeof v.t==='string';
 const evStart=v=>new Date(v.d+'T'+v.h).getTime();
 function myEvs(d){const o=(d||(uid&&docs[uid])||{}).evs;return o&&typeof o==='object'?o:{}}
@@ -1707,11 +1711,15 @@ function drawCert(){const v=EV[certSt.id];if(!v)return;rbCur={t:'cert',k:v.k,id:
 // 무지개똥 복권
 function pickTk(){let r=Math.random()*TKW.reduce((a,b)=>a+b,0);for(let k=0;k<5;k++){r-=TKW[k];if(r<0)return k+1}return 1}
 function openLot(){rbCur={t:'lot'};if(!lotShown)lotShown=new Set();const E=myEvs(),P=[];
+  {const mt=(docs[uid]&&docs[uid].mtk)||{};Object.keys(mt).sort().forEach(k=>P.push({mt:k,id:'_memo',i:k,x:mt[k],v:{t:`한 줄 메모 ${+k.slice(5,7)}/${+k.slice(8)}`}}))}
   for(const id in E){const c=E[id]&&E[id].c;tkArr(c).forEach((x,i)=>P.push({id,i,x,v:EV[id]}))}
   const left=P.filter(p=>p.x==null),show=P.filter(p=>p.x==null||lotShown.has(p.id+'.'+p.i));
-  rbmShow(rbHead('🎟',`무지개똥 복권 ${left.length}장`)+(show.length?`<p class="sm mut c">한 장에 무지개똥 1~5개. 눌러서 긁어 보세요.</p><div class="lot">${show.map((p,k)=>`<button class="tk${k%2?' b':''}${p.x==null?' new':''}" data-tk="${p.id}.${p.i}" ${p.x==null&&canWrite?'':'disabled'}><span class="tt">무지개똥 복권<b>${esc(p.v?p.v.t:'지난 모임')}</b></span><span class="sc ${p.x==null?'cov':'won'}">${p.x==null?'눌러서 긁기':`<b>${itemImg('rpoo',26)}×${p.x}</b>무지개똥 ${p.x}개!`}</span></button>`).join('')}</div>`
-    :'<p class="sm mut c">긁을 복권이 없어요. 들었다 · 만났다에 참석하고 후기를 남기면 받아요.</p>')+(clsMsg?`<p class="rmsg c">${esc(clsMsg)}</p>`:''));
-  $('#rbmBody').querySelectorAll('[data-tk]').forEach(b=>b.onclick=async()=>{const [id,i]=b.dataset.tk.split('.'),m=myEvs()[id];if(!m||!m.c||tkArr(m.c)[+i]!=null||b.classList.contains('scr'))return;
+  rbmShow(rbHead('🎟',`무지개똥 복권 ${left.length}장`)+(show.length?`<p class="sm mut c">눌러서 긁어 보세요.</p><div class="lot">${show.map((p,k)=>`<button class="tk${p.mt?' memo':k%2?' b':''}${p.x==null?' new':''}" data-tk="${p.id}.${p.i}" ${p.x==null&&canWrite?'':'disabled'}><span class="tt">${p.mt?'메모 복권':'무지개똥 복권'}<b>${esc(p.v?p.v.t:'지난 모임')}</b></span><span class="sc ${p.x==null?'cov':'won'}">${p.x==null?'눌러서 긁기':`<b>${itemImg('rpoo',26)}×${p.x}</b>무지개똥 ${p.x}개!`}</span></button>`).join('')}</div>`
+    :'<p class="sm mut c">긁을 복권이 없어요. 듣는다 · 만난다에 참석하고 후기를 남기면 받아요.</p>')+(clsMsg?`<p class="rmsg c">${esc(clsMsg)}</p>`:''));
+  $('#rbmBody').querySelectorAll('[data-tk]').forEach(b=>b.onclick=async()=>{const [id,i]=b.dataset.tk.split('.');
+    if(id==='_memo'){const mt={...((docs[uid]&&docs[uid].mtk)||{})};if(mt[i]!==null||b.classList.contains('scr'))return;b.classList.add('scr');mt[i]=Math.random()<.5?.5:1;lotShown.add(id+'.'+i);await new Promise(r=>setTimeout(r,450));
+      const prev=docs[uid].mtk;docs[uid]={...docs[uid],mtk:mt};try{await db.doc('logs/'+uid).update({mtk:mt})}catch(x){docs[uid]={...docs[uid],mtk:prev};clsMsg='저장하지 못했어요. 다시 긁어 주세요.'}renderAll();openLot();return}
+    const m=myEvs()[id];if(!m||!m.c||tkArr(m.c)[+i]!=null||b.classList.contains('scr'))return;
     b.classList.add('scr');const x=pickTk(),tk=[...m.c.tk];tk[+i]=x;lotShown.add(id+'.'+i);await new Promise(r=>setTimeout(r,450));
     await evsSave(id,{...m,c:{...m.c,tk}});openLot()})}
 // 내 참석 · 내 후기 (일정 게시판과 따로)
@@ -1720,14 +1728,14 @@ function openMine(){rbCur={t:'mine'};const E=myEvs(),td=fmt(new Date()),L=Object
   const mc=Object.values(E).filter(m=>m&&m.c&&fmt(new Date(m.c.at)).slice(0,7)===mo),att=Object.entries(E).filter(([id,m])=>m&&m.a&&EV[id]&&EV[id].d.slice(0,7)===mo).length;
   const row=(v,t)=>`<div class="mine${t==='cert'?' today':t==='miss'?' miss':''}"><span class="e2" aria-hidden="true">${EVK[v.k].e}</span><div class="i"><b>${evTitle(v)}</b><span>${evDay(v).l} ${evWhen(v)}</span></div>${t==='cert'?`<button class="eb y" data-cert="${v.id}">인증하기</button>`:t==='un'?`<button class="eb g" data-un="${v.id}">참석 취소</button>`:'<span class="est">화석</span>'}</div>`;
   rbmShow(rbHead('📋','내 참석')+(cert.length?`<div class="sec">오늘 인증할 모임</div>${cert.map(v=>row(v,'cert')).join('')}`:'')+
-    `<div class="sec">참석 예정</div>${up.length?up.map(v=>row(v,'un')).join(''):'<p class="sm mut">들었다 · 만났다에서 참석하기를 누르면 여기에 모여요.</p>'}`+
+    `<div class="sec">참석 예정</div>${up.length?up.map(v=>row(v,'un')).join(''):'<p class="sm mut">듣는다 · 만난다에서 참석하기를 누르면 여기에 모여요.</p>'}`+
     (miss.length?`<div class="sec">놓친 인증</div>${miss.map(v=>row(v,'miss')).join('')}`:'')+
     `<div class="rw">이번 달 복권 <b>${mc.reduce((a,m)=>a+tkArr(m.c).length,0)}장</b>으로 받은 무지개똥 <b>${mc.reduce((a,m)=>a+tkSum(m.c),0)}개</b> · 참석 ${att}번 · 인증 ${mc.length}번</div>`);bindEv()}
 function openRev(){rbCur={t:'rev'};const R=Object.entries(myEvs()).filter(([id,m])=>m&&m.c).sort((a,b)=>(b[1].c.at||0)-(a[1].c.at||0));
   rbmShow(rbHead('📝',`내 후기 ${R.length}`)+(R.length?R.map(([id,m])=>{const v=EV[id]||{t:'지워진 모임',k:'m',d:fmt(new Date(m.c.at||Date.now()))},left=tkLeft(m.c);
     return `<div class="rv"><div class="h"><span aria-hidden="true">${EVK[v.k].e}</span><b>${evTitle(v)}</b>${evDay(v).l}<span class="g">${'🎟'.repeat(tkArr(m.c).length)} 🌈 ${tkSum(m.c)}</span></div><div class="c">${m.c.ph?`<img data-pf="${esc(uid+'_e'+id)}" alt="후기 사진">`:''}<p>${esc(m.c.rv||'')}</p></div>${left?`<button class="lnk" data-lot="1">안 긁은 복권 ${left}장 긁기</button>`:''}</div>`}).join(''):'<p class="sm mut c">아직 쓴 후기가 없어요.</p>'));
   const b=$('#rbmBody');proofFill(b);b.querySelectorAll('.rv img').forEach(im=>im.onclick=()=>{im.classList.toggle('big');im.parentNode.classList.toggle('bigc')});b.querySelectorAll('[data-lot]').forEach(x=>x.onclick=()=>openLot())}
-function openRun(){rbCur={t:'run'};rbmShow(rbHead('🏃','달렸다'),true);renderRun()}
+function openRun(){rbCur={t:'run'};rbmShow(rbHead('🏃','달리다'),true);renderRun()}
 // 게시판 위 일정 안내: 수업 한 줄 · 번개 한 줄 (가장 빠른 일정), 누르면 각 전체 일정
 function renderBdEv(){const B=$('#bdEv');if(!B)return;const td=fmt(new Date());
   if(!db||!uid){B.innerHTML='';return}
@@ -1748,8 +1756,8 @@ function renderRb(){const d=uid&&docs[uid];
     <div class="xchg"><span>${itemImg('poo',18)} 똥 ${EXR}개 → ${itemImg('rpoo',18)} 무지개똥 1개</span><button id="xBtn" ${e.poo>=EXR&&canWrite?'':'disabled'}>바꾸기</button></div>
     <p class="shopmsg" id="rbMsg" role="status">${esc(shopMsg)}</p>
     <div class="myr"><button data-my="mine"><b>${nUp}</b>참석 예정</button><button data-my="mine" class="${nCert?'hot':''}"><b>${nCert}</b>인증할 모임</button><button data-my="rev"><b>${nRv}</b>내 후기</button></div></div>`;
-  $('#rbMenu').innerHTML=[['run','🏃','달렸다','달리기 기록 캡처로 인증',runDone?'<span class="ok">오늘 인증<br>완료 ✓</span>':run&&run.tm?'목표 저장됨<br>캡처 올리기':'오늘 목표<br>정하기'],
-    ['c','🏫','들었다','수업 참석 인증',st('c')],['m','⚡','만났다','번개 모임 참석 인증',st('m')]].map(([k,ic,n,sb,stt])=>`<button class="mn" data-mn="${k}"><span class="ic" aria-hidden="true">${ic}</span><span class="tx"><b>${n}</b><span>${sb}</span></span><span class="st">${stt}</span></button>`).join('');
+  $('#rbMenu').innerHTML=[['run','🏃','달리다','달리기 기록 캡처로 인증',runDone?'<span class="ok">오늘 인증<br>완료 ✓</span>':run&&run.tm?'목표 저장됨<br>캡처 올리기':'오늘 목표<br>정하기'],
+    ['c','🏫','듣는다','수업 참석 인증',st('c')],['m','⚡','만난다','번개 모임 참석 인증',st('m')]].map(([k,ic,n,sb,stt])=>`<button class="mn" data-mn="${k}"><span class="ic" aria-hidden="true">${ic}</span><span class="tx"><b>${n}</b><span>${sb}</span></span><span class="st">${stt}</span></button>`).join('');
   $('#xBtn').onclick=()=>{const c=poopOf(docs[uid]);if(c.poo<EXR||!canWrite)return;shopSave({ex:c.ex+1},`똥 ${EXR}개를 무지개똥 1개로 바꿨어요!`)};
   $('#rbTk').onclick=()=>openLot();
   $('#rbWal').querySelectorAll('[data-my]').forEach(b=>b.onclick=()=>b.dataset.my==='rev'?openRev():openMine());
