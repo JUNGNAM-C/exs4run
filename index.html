@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>보강기 파크</title>
 <meta http-equiv="Cache-Control" content="no-cache">
-<script>window.BUILD='20261210091807';
+<script>window.BUILD='20261210113611';
 (function(){var P=location.pathname;
 function chk(){fetch(P+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/window[.]BUILD='([0-9]+)'/);if(!m||m[1]===window.BUILD)return;
@@ -521,6 +521,51 @@ nav.tabs{grid-template-columns:1fr 1fr 58px 1fr 1fr}
 .rv .g{color:var(--yel);border:2px solid #8a6a10;padding:1px 5px;font-size:11px;white-space:nowrap}
 .rv .c{display:flex;gap:8px}.rv .c.bigc{flex-direction:column}.rv .c img{width:72px;height:72px;object-fit:cover;flex:none;border:3px solid var(--k);cursor:zoom-in;background:#fff}.rv .c img.big{width:100%;height:auto;cursor:zoom-out}
 .rv p{margin:0;font-size:12.5px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* ---------- 부상 · 회복 모드 ---------- */
+.injc{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--pan);border:4px solid var(--k);box-shadow:0 4px 0 var(--k);padding:10px 12px;margin:0 0 14px;color:var(--ink);font:inherit;min-height:60px;cursor:pointer}
+.injc .ic{flex:none;position:relative;width:30px;height:30px}.injc .tx{flex:1}.injc .tx b{display:block;font-weight:400;font-size:15px;color:#fff}.injc .tx span{font-size:11.5px;color:var(--mut)}
+.injc .sw{flex:none;width:46px;height:26px;border:3px solid var(--k);background:var(--bg);position:relative}.injc .sw:after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;background:var(--mut)}
+.injc.on{border-color:var(--org)}.injc.on .tx b{color:var(--org)}.injc.on .sw{background:var(--org)}.injc.on .sw:after{left:22px;background:#fff}
+.injb{background:#3a2412;border:3px solid var(--org);padding:9px 11px;margin:0 0 12px;font-size:12.5px;line-height:1.6;color:var(--ink)}.injb b{color:var(--org);font-weight:400}
+.injf .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.injf .chips button{min-height:40px;padding:0 12px;background:var(--bg);border:3px solid var(--k);color:var(--ink);font:inherit;font-size:13px}
+.injf .chips button.on{background:var(--org);color:var(--k)}.injf .fl{margin:0 0 12px}
+.injr{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}.injr div{background:var(--bg);border:3px solid var(--k);padding:8px 4px;text-align:center;font-size:11px;color:var(--mut)}.injr b{display:block;font-weight:400;font-size:17px;color:#fff}
+.xc{position:absolute;z-index:6;width:18px;height:18px;background:#fff;border:2px solid #111;box-shadow:0 2px 0 #111;pointer-events:none;top:-2px;right:6%}
+.xc::before,.xc::after{content:"";position:absolute;background:#e5202e}.xc::before{left:5px;top:2px;width:4px;height:10px}.xc::after{left:2px;top:5px;width:10px;height:4px}
+.injc .ic .xc{top:2px;left:2px;right:auto;transform:scale(1.4);transform-origin:top left}
+.pet .art .xc{top:8%;right:8%;transform:scale(2);transform-origin:top right}
+.ex .swp{color:var(--org)}
+.mn.injoff{opacity:.5}
+body.inj::before{content:"";position:fixed;inset:0;z-index:-1;backdrop-filter:grayscale(1);-webkit-backdrop-filter:grayscale(1);pointer-events:none}
+body.inj header.top,body.inj nav.tabs>:not(.rbt),body.inj nav.tabs .rbt:before,body.inj .v .wrap>:not(.injk):not(.injo):not(#town):not(#pet),body.inj .modal:not(.injk)>*,body.inj .mn.injoff,body.inj .bdev .r.injoff{filter:grayscale(1)}
+.injo{--yel:#ffb46b;--grn:#ff8c42;--sky:#ffc58f;--pan:#3a2614;--pan2:#2e1d0f;--bg:#24160b;--mut:#e0b98f;--ink:#fff1e2;--l1:#ffc58f;--l2:#ff9d55;--l3:#ff7a1f}
+.injo.hero,#exList.injo .ex,.mn.injo,.rbw.injo,.bdev .r.injo{border-color:var(--org)!important}.hero.injo h1,.mn.injo .tx b{color:var(--org)}
+body.inj .mn.injoff,body.inj .bdev .r.injoff{opacity:.6}#exList.injo .ex.ok{background:#4a2a12}body.inj #bdEv .bdev{background:#3a2614}
+body.inj{--bg:#cbcbcb;--pan:#3a3a3a;--pan2:#444;--k:#1e1e1e;--mut:#a8a8a8;background-color:#cbcbcb}body.inj .brand,body.inj .v .wrap>h1,body.inj .v .wrap>h2,body.inj .v .wrap>p,body.inj .v .wrap>.prog,body.inj .v .wrap>details>summary,body.inj .gtop h2{color:#111;text-shadow:none}body.inj .injo{--k:#07091a}
+body.inj .brand small,body.inj #legend,body.inj #legend b,body.inj .wrap>.scroll th,body.inj .wrap>.scroll td .nm span,body.inj .wrap>.scroll td b,body.inj .shead h1,body.inj #shelf>h2,body.inj #shelf>h2 span,body.inj #shelf>.gnote,body.inj #road>div:not(.on),body.inj #road>div:not(.on) .mut,body.inj .vol,body.inj .vol b,body.inj details.sw>p,body.inj details.sw>label,body.inj .wrap>p.sm,body.inj .wrap .link,body.inj .wrap>p.sm a{color:#222;text-shadow:none}body.inj #memoH.injo,body.inj #memoH.injo span{color:#b4530a}body.inj .vol button{color:var(--ink)}
+body.inj #town .zone::after{content:"";position:absolute;inset:0;z-index:0;backdrop-filter:grayscale(1);-webkit-backdrop-filter:grayscale(1);pointer-events:none}
+body.inj #town .zone>:not(.mon),body.inj #town .mon>:not(.dz),body.inj #town .dz>:not(.xc){filter:grayscale(1)}
+body.inj #pet{isolation:isolate}body.inj #pet::before,body.inj #pet .art::before{content:"";position:absolute;inset:0;z-index:-1;backdrop-filter:grayscale(1);-webkit-backdrop-filter:grayscale(1);pointer-events:none}
+body.inj #pet>:not(.art),body.inj #pet .art>:not(.xc){filter:grayscale(1)}body.inj #pet .art{isolation:isolate}
+#wo .tbm.pat .wo-egg .wo-cd{display:none}#wo .tbm.pat .tb-ph{top:50%;font-size:min(12cqh,13cqw)}
+.tbm .tb-ph{position:absolute;left:6%;right:6%;top:67%;transform:translateY(-50%);text-align:center;font-size:min(9cqh,10cqw);line-height:1.1;white-space:nowrap;color:var(--ink);text-shadow:3px 3px 0 #000}#wo .tbm .wo-egg .wo-cd{top:44%}
+.tbm.rest .tb-ph{color:var(--sky)}.tbm.hold .tb-ph{color:var(--org)}.tbm.end .tb-ph{color:var(--grn)}
+.tbm.in .tb-ph{color:var(--sky)}.tbm.out .tb-ph{color:var(--grn)}
+/* 단계 색: 주황(참기)과 보색인 파랑 계열로 들이쉬기·내쉬기 구분 (회복 모드에서도 유지) */
+#wo .tbm.in .tb-ph,#wo .tbm.rest .tb-ph,#wo .tb-pat div.now.in{color:#4fc3ff}#wo .tbm.hold .tb-ph,#wo .tb-pat div.now.hold{color:#ff8c42}#wo .tbm.out .tb-ph,#wo .tb-pat div.now.out{color:#8f86ff}
+#wo .tbm.in .eg-fg,#wo .tbm.rest .eg-fg{stroke:#4fc3ff}#wo .tbm.hold .eg-fg{stroke:#ff8c42}#wo .tbm.out .eg-fg{stroke:#8f86ff}#wo .tbm.pat.hold .eg-fg{stroke:#4fc3ff}
+#wo .tb-pat div.now.in{border-color:#4fc3ff}#wo .tb-pat div.now.hold{border-color:#ff8c42}#wo .tb-pat div.now.out{border-color:#8f86ff}
+#wo .tb-pat div.in b{color:#9bdcff}#wo .tb-pat div.out b{color:#bdb7ff}#wo .tb-pat div.hold b{color:#ffc08f}
+.tbm.rest .eg-fg,.tbm.in .eg-fg{stroke:var(--sky)}.tbm.hold .eg-fg{stroke:var(--org)}.tbm.out .eg-fg{stroke:var(--grn)}
+.tb-pat{display:flex;gap:4px;margin-top:6px}.tb-pat div{flex:1;background:var(--pan2);border:3px solid var(--k);padding:5px 2px;text-align:center;font-size:12px;color:var(--mut);line-height:1.3}.tb-pat div b{display:block;font-weight:400;font-size:15px;color:var(--ink)}
+.tb-pat div.now.in{border-color:var(--sky);color:var(--sky)}.tb-pat div.now.hold{border-color:var(--org);color:var(--org)}.tb-pat div.now.out{border-color:var(--grn);color:var(--grn)}
+#tbLeft{font-weight:400;color:var(--ink)}
+#wo .wo-egg .wo-cd{font-size:min(34cqh,36cqw)}#wo .wo-egg .wo-cd.long{font-size:min(19cqh,20cqw)}
+.tb-skip{flex:none;margin-top:8px;min-height:44px;width:100%;border:3px solid var(--k);background:var(--pan2);color:var(--ink);font:inherit;font-size:14px}
+.tb-list{display:grid;gap:4px;margin-top:6px;max-height:15vh;overflow-y:auto}
+.tb-list div{display:grid;grid-template-columns:34px 1fr 1fr;align-items:center;gap:6px;background:var(--pan2);border:3px solid var(--k);padding:4px 8px;font-size:14px;color:var(--mut);text-align:center}
+.tb-list div b{font-weight:400;color:var(--ink)}.tb-list div.now{border-color:var(--org);color:var(--ink)}.tb-list div.ok{opacity:.5;text-decoration:line-through}
 #gate .sheet{max-width:440px}
 #gate input{width:100%;font:inherit;font-size:24px;letter-spacing:.4em;text-align:center;border:3px solid var(--k);padding:10px;background:var(--k);color:var(--ink);margin:6px 0}
 .gtown{max-height:62vh;overflow:auto;margin:8px -6px 10px;text-align:left}.gtown .zone{padding:34px 2px 10px;min-height:0;gap:10px 0}.gtown .mon{width:calc((100% - 8px)/3);max-width:110px}
@@ -534,7 +579,7 @@ nav.tabs{grid-template-columns:1fr 1fr 58px 1fr 1fr}
 </head>
 <body>
 <header class="top">
-  <div class="brand">보강기 파크<small>EXS 4 RUN · v2.6</small></div>
+  <div class="brand">보강기 파크<small>EXS 4 RUN · v2.7</small></div>
   <button class="who" id="whoBtn" aria-label="내 정보로 가기"></button>
 </header>
 
@@ -544,7 +589,7 @@ nav.tabs{grid-template-columns:1fr 1fr 58px 1fr 1fr}
   <div class="hero" id="hero"></div>
   <div id="modeNote"></div>
   <div id="exList"></div>
-  <h2>한 줄 메모 <span class="mut sm">(남기면 🎟 무지개똥 복권 1장)</span></h2>
+  <h2 id="memoH">한 줄 메모 <span class="mut sm">(남기면 🎟 무지개똥 복권 1장)</span></h2>
   <textarea id="memo" rows="2" maxlength="200" placeholder="예) 수트케이스 캐리 오른쪽이 더 힘듣는다"></textarea>
   <button class="go" id="saveBtn">미션 인증하기</button>
   <p class="sm mut" id="saveMsg" role="status"></p>
@@ -587,6 +632,7 @@ nav.tabs{grid-template-columns:1fr 1fr 58px 1fr 1fr}
 </div></section>
 
 <section class="v" id="v-me"><div class="wrap">
+  <div id="injWrap" class="injk"></div>
   <div class="pet" id="pet"></div>
   <div class="stats" id="meStats"></div>
   <h2>성장 단계</h2>
@@ -700,7 +746,36 @@ const EX=[
   tip:'몸이 한쪽으로 무너지기 시작하면 내려놓으세요.',
   p:{1:['좌우 각 15초 × 2','좌우 각 20초 × 2','좌우 각 30초 × 2','좌우 각 30초 × 3'],2:['좌우 각 30초 × 2','좌우 각 40초 × 2','좌우 각 45초 × 3','좌우 각 1분 × 2'],3:['좌우 각 30초 × 3','좌우 각 45초 × 3','좌우 각 1분 × 2','좌우 각 1분 × 3']}}
 ];
-const exOf=id=>EX.find(e=>e.id===id);
+const exOf=id=>EX.find(e=>e.id===id)||BREX.find(e=>e.id===id);
+// 부상 · 회복 모드 (INJ_OK 가 false 면 꺼짐: 시험 페이지에서만 켬)
+const INJ_OK=true;
+const SAFE='물·욕조 안, 운전 중, 서서는 절대 하지 마세요. 빠르게 몰아쉬지 말고(과호흡 금지), 어지럽거나 손이 저리면 바로 멈춰요.';
+const BREX=[
+ {id:'box',n:'스퀘어 호흡',a:'긴장 풀기 · 심박 낮추기',br:1,
+  how:[['편하게 앉거나 누워 어깨 힘을 뺍니다.',0],['코로 4초 들이쉬고, 4초 숨을 멈춥니다.',0],['입으로 4초 내쉬고, 다시 4초 멈춥니다. 여기까지가 한 바퀴.',0],['네모의 네 변을 그리듯 같은 길이로 이어 갑니다.',0]],
+  tip:'어지러우면 3초씩으로 줄여요.',p:{1:['2분 × 1','2분 × 1','2분 × 1','3분 × 1'],2:['2분 × 1','3분 × 1','3분 × 1','3분 × 1'],3:['3분 × 1','3분 × 1','4분 × 1','4분 × 1']}},
+ {id:'co2',n:'CO2 테이블',a:'프리다이빙 · 숨 참기를 견디는 힘',br:1,tbl:'co2',
+  how:[['앉거나 누워서 합니다. 타이머가 쉬기와 참기를 번갈아 알려 줘요.',0],['편한 호흡: 몰아쉬지 말고 평소처럼 편하게 숨 쉽니다. 1분에서 시작해 회차마다 10초씩 줄어요.',0],['숨 참기: 크게 몰아쉬지 말고 평소처럼 들이쉰 뒤 참습니다. 참는 시간은 매번 같아요.',0]],
+  tip:SAFE,p:{1:['숨 참기 40초 × 3','숨 참기 40초 × 4','숨 참기 45초 × 4','숨 참기 45초 × 5'],2:['숨 참기 45초 × 4','숨 참기 50초 × 5','숨 참기 55초 × 5','숨 참기 1분 × 5'],3:['숨 참기 1분 × 4','숨 참기 1분 5초 × 5','숨 참기 1분 10초 × 5','숨 참기 1분 15초 × 5']}},
+ {id:'o2',n:'O2 테이블',a:'프리다이빙 · 숨 오래 참는 힘',br:1,tbl:'o2',
+  how:[['앉거나 누워서 합니다. 타이머가 쉬기와 참기를 번갈아 알려 줘요.',0],['편한 호흡: 매번 1분 동안, 몰아쉬지 말고 평소처럼 편하게 숨 쉽니다.',0],['숨 참기: 평소처럼 들이쉰 뒤 참습니다. 회차마다 조금씩 길어져요.',0],['힘들면 그 회차에서 바로 숨을 쉬고, 다음 회차로 넘어가도 괜찮아요.',0]],
+  tip:SAFE,p:{1:['숨 참기 40→50초 × 3','숨 참기 40→55초 × 3','숨 참기 45→60초 × 4','숨 참기 45→65초 × 4'],2:['숨 참기 45→60초 × 4','숨 참기 50→65초 × 4','숨 참기 50→70초 × 5','숨 참기 55→75초 × 5'],3:['숨 참기 60→75초 × 4','숨 참기 60→80초 × 4','숨 참기 65→85초 × 4','숨 참기 65→90초 × 5']}},
+ {id:'b478',n:'4-7-8 호흡',a:'잠들기 전 · 마음 가라앉히기',br:1,
+  how:[['혀끝을 윗니 뒤에 가볍게 붙입니다.',0],['코로 4초 들이쉬고, 7초 숨을 참습니다.',0],['입으로 “후” 소리를 내며 8초 내쉽니다.',0]],
+  tip:'처음엔 4바퀴까지만. 익숙해지면 시간을 늘려요.',p:{1:['2분 × 1','2분 × 1','2분 × 1','3분 × 1'],2:['2분 × 1','3분 × 1','3분 × 1','3분 × 1'],3:['3분 × 1','3분 × 1','4분 × 1','4분 × 1']}},
+ {id:'sigh',n:'생리적 한숨',a:'빠르게 진정하기',br:1,
+  how:[['코로 크게 들이쉬고, 이어서 한 번 더 짧게 들이쉬어 폐를 꽉 채웁니다.',0],['입으로 길고 천천히 다 내쉽니다.',0],['2~3번 하고 평소 호흡으로 돌아와 쉬었다가 반복해요.',0]],
+  tip:'내쉬는 숨을 들이쉬는 숨보다 두 배 길게.',p:{1:['1분 × 2','1분 × 2','1분 × 2','1분 × 3'],2:['1분 × 2','1분 × 3','1분 × 3','1분 × 3'],3:['1분 × 3','1분 × 3','2분 × 2','2분 × 2']}},
+ {id:'belly',n:'복식 호흡',a:'횡격막 · 몸통 안정',br:1,
+  how:[['누워서 무릎을 세우고, 한 손은 가슴에 한 손은 배에 둡니다.',0],['코로 4초 들이쉬며 배만 올라오게 합니다. 가슴 손은 그대로.',0],['입으로 6초 내쉬며 배가 내려가게 합니다.',0]],
+  tip:'달리기 호흡의 바탕이에요. 회복 뒤에도 계속 좋아요.',p:{1:['2분 × 1','2분 × 1','2분 × 1','3분 × 1'],2:['2분 × 1','3분 × 1','3분 × 1','3분 × 1'],3:['3분 × 1','3분 × 1','4분 × 1','4분 × 1']}}];
+const brSec=(e,t)=>e.tbl?tblPlan(e.tbl,t).reduce((a,r)=>a+r.rest+r.hold,0):(rxSec(t)||60)*(+(t.match(/[×x]\s*(\d+)/)||[])[1]||1);
+const INJ_DEF=['box','co2','belly'],isBr=id=>BREX.some(b=>b.id===id);
+const injOf=d=>INJ_OK&&d&&d.inj&&typeof d.inj==='object'&&d.inj.on?d.inj:null;
+const myInj=()=>injOf(uid&&docs[uid]);
+const injKey=()=>'injex_'+(uid||'x')+'_'+st.date;
+function injEx(){try{const v=JSON.parse(localStorage.getItem(injKey())||'null');if(Array.isArray(v)&&v.length&&v.every(isBr))return v}catch(e){}
+  const s=myDays()[st.date];if(s&&s.m==='inj'&&Array.isArray(s.ex)&&s.ex.length&&s.ex.every(isBr))return s.ex;return INJ_DEF}
 const MENU=[
  {id:'mon',d:1,n:'코어 깨우기',why:'주말 달리기 뒤 몸 앞·뒷면을 다시 정렬하고 한 발 착지까지 잇습니다.',ex:['deadbug','tummy','bear','walklunge']},
  {id:'tue',d:2,n:'내리막 브레이크',why:'감속 힘과 한쪽 무게 균형으로 내리막에서 무릎·발목 부담을 줄입니다.',ex:['deadbug','walklunge','standlunge','suitcase']},
@@ -709,9 +784,10 @@ const MENU=[
  {id:'fri',d:5,n:'가벼운 회복',why:'주말 전 10분, 각 종목 1세트로 자세만 다시 맞춥니다.',ex:['deadbug','tummy','bear','walklunge'],mode:'light'},
  {id:'sat',d:6,n:'트레일 데이',why:'긴 달리기 전에 브레이크와 두 가지 캐리로 몸을 준비합니다.',ex:['deadbug','standlunge','farmer','suitcase']},
  {id:'sun',d:0,n:'빈칸 채우기',why:'이번 주에 가장 덜 한 4종목을 골라 일주일을 고르게 채웁니다.',ex:null,mode:'fill'}];
-const MIN={deadbug:[0,3,4,5],tummy:[0,3,3,4],bear:[0,2,3,4],walklunge:[0,2,3,3],standlunge:[0,3,4,4],farmer:[0,2,3,4],suitcase:[0,3,3,4]};
+const MIN={box:[0,4,5,6],co2:[0,6,7,9],o2:[0,10,12,15],b478:[0,3,4,5],sigh:[0,3,4,5],belly:[0,4,5,6],deadbug:[0,3,4,5],tummy:[0,3,3,4],bear:[0,2,3,4],walklunge:[0,2,3,3],standlunge:[0,3,4,4],farmer:[0,2,3,4],suitcase:[0,3,3,4]};
 // 내 스케줄(PDF에서 읽은 날짜별 보강운동): plan = {'2026-12-08':'tummy', '2026-12-07':'all', ...}
 function menuOf(id){const m=MENU.find(x=>x.id===id);if(m)return m;
+  if(id==='inj')return{id,n:'회복 호흡',why:'부상 중에는 호흡 운동이 오늘 미션이에요. 다 하면 미션 성공!',ex:injEx()};
   if(typeof id==='string'&&id.startsWith('p-')){const k=id.slice(2);
     if(k==='all')return{id,n:'전체 루틴',why:'7종목을 1세트씩, 짧게 한 바퀴 돌아요.',ex:EX.map(e=>e.id),mode:'round'};
     const e=exOf(k);if(e)return{id,n:e.n,why:'내 스케줄의 오늘 보강운동이에요.',ex:[k]}}
@@ -970,19 +1046,19 @@ const zoneOfIdx=i=>{const g=GROUP(i);return g==='하늘'?'sky':g==='바다'?'sea
 const rbFor=run=>run>=2?Math.min(RBCAP,2**(run-2)):0;
 // 미션 성공한 날마다 똥 1, 연속 2일째부터 무지개똥 1·2·4·8(상한). 남은 개수 = 번 것 + 교환 - 가챠
 function poopOf(d){const days=(d&&d.days)||{},ks=Object.keys(days).filter(k=>isOk(days[k])).sort();
-  let poo=0,rb=0,run=0,prev=null;ks.forEach(k=>{run=prev&&dayDiff(k,prev)===1?run+1:1;prev=k;poo++;rb+=rbFor(run)});
-  const sh=d&&d.shop&&typeof d.shop==='object'?d.shop:{},ex=Math.max(0,Math.floor(+sh.ex||0));
+  let poo=0,rb=0,run=0,prev=null;ks.forEach(k=>{run=prev&&dayDiff(k,prev)===1?run+1:1;prev=k;poo++;rb+=days[k].inj?rbFor(run)/2:rbFor(run)});
+  const sh=d&&d.shop&&typeof d.shop==='object'?d.shop:{},ex=Math.max(0,Math.floor(+sh.ex||0)),exh=Math.max(0,Math.floor(+sh.exh||0));
   let spent=0;
   const gs=Math.max(0,Math.floor(+sh.gs||0)),inf=Math.max(0,Math.floor(+sh.inf||0)),bal={},exp={};spent+=gs+inf;
   if(sh.exp&&typeof sh.exp==='object')for(const k in sh.exp){const v=+sh.exp[k];if(BRAND[k]&&v>0)exp[k]=v}
   const infd={};if(sh.infd&&typeof sh.infd==='object')for(const k in sh.infd)if(BRAND[k]&&typeof sh.infd[k]==='string')infd[k]=sh.infd[k];
   if(sh.bal&&typeof sh.bal==='object')for(const k in sh.bal){const c=Math.max(0,Math.floor(+sh.bal[k]||0));if(BRAND[k]&&c)bal[k]=c}
-  const on=BRAND[sh.on]&&bal[sh.on]&&balAlive({exp},sh.on)?sh.on:null;
+  const on=!injOf(d)&&BRAND[sh.on]&&bal[sh.on]&&balAlive({exp},sh.on)?sh.on:null;
   const runs=d&&d.runs&&typeof d.runs==='object'?d.runs:{};for(const k in runs)rb+=runRb(runs[k]);
   let tk=0;{const mt=d&&d.mtk&&typeof d.mtk==='object'?d.mtk:{};for(const k in mt){const x=mt[k];if(x==null)tk++;else if(x===.5||x===1)rb+=x}}
   const evs=d&&d.evs&&typeof d.evs==='object'?d.evs:{};for(const k in evs){const c=evs[k]&&evs[k].c;if(c&&Array.isArray(c.tk))c.tk.forEach(x=>{if(x==null)tk++;else if(+x>=1&&+x<=5)rb+=Math.floor(+x)})}
   const today=fmt(new Date()),y=fmt(addD(new Date(),-1)),liveRun=prev===today||prev===y?run:0;
-  return {poo:Math.max(0,poo-ex*EXR),rb:Math.max(0,rb+ex-spent),tk,ex,gs,inf,infd,bal,exp,on,run:liveRun,doneToday:prev===today,todayRb:prev===today?rbFor(run):rbFor(prev===y?run+1:1)}}
+  return {poo:Math.max(0,poo-(ex+exh)*EXR),rb:Math.max(0,rb+ex+exh*.5-spent),tk,ex,exh,gs,inf,infd,bal,exp,on,run:liveRun,doneToday:prev===today,todayRb:prev===today?rbFor(run):rbFor(prev===y?run+1:1)}}
 // 달리기 인증: 시간·고도 달성률 중 낮은 쪽. 50~100% 1 · 100~110% 2 · 110% 초과 3
 function runPct(r){if(!r||typeof r!=='object'||r.am==null||!(+r.tm>0))return null;const pt=+r.am/+r.tm,pe=r.noEl?Infinity:+r.el>0?(+r.ae||0)/+r.el:0;return Math.min(pt,pe)}
 // 실제/목표 를 분수로
@@ -1090,38 +1166,46 @@ function doneFor(m){const e=myDays()[st.date],L=pgGet(),d=new Set(e&&e.m===m?e.d
   return {d,extra}}
 function loadExisting(){const e=myDays()[st.date],L=pgGet();if(!st.menu)st.menu=e?e.m:L&&L.m||null;const r=doneFor(st.menu);st.done=r.d;st.feel=e?.feel||0;st.lv=e?lvOk(e.lv):0;
   $('#memo').value=L&&L.memo&&L.memo!==(e?.memo||'')?L.memo:e?.memo||'';st.dirty=r.extra||!!(L&&L.memo&&L.memo!==(e?.memo||''))}
-function renderHead(){const p=petState(myDays());$('#whoBtn').innerHTML=`${dino(me.dino,p.stage,p.mood,38)}<span>${esc(me.nick||'손님')}</span>`}
+function renderHead(){document.body.classList.toggle('inj',!!myInj());const p=petState(myDays());$('#whoBtn').innerHTML=`${dino(me.dino,p.stage,p.mood,38)}<span>${esc(me.nick||'손님')}</span>`}
 function renderMission(){
   renderHead();
   const wRaw=weekOf(st.date),wk=wkC(wRaw),lv=me.level||1,rec=recMenu(st.date),lvSet=lvChosen();
-  const pid=planId(st.date);
+  const inj=myInj(),pid=inj?null:planId(st.date);
+  if(inj&&st.menu!=='inj'){st.menu='inj';const r=doneFor('inj');st.done=r.d;if(r.extra)st.dirty=true}
+  if(!inj&&st.menu==='inj'){st.menu=null;st.done=new Set()}
   if(pid&&st.menu!==pid){st.menu=pid;const r=doneFor(pid);st.done=r.d;if(r.extra)st.dirty=true}
   if(!st.menu||(!pid&&!menuOf(st.menu)))st.menu=myDays()[st.date]?.m||rec;
+  if(!inj&&st.menu==='inj'){st.menu=rec;st.done=doneFor(rec).d}
   const M=menuOf(st.menu)||MENU[0],ids=menuEx(M,st.date),dn=ids.filter(i=>st.done.has(i)).length,ok=dn===ids.length;
   $('#wkName').textContent=wRaw===0?'시작 전 · 미리 해 보기':wRaw>4?'4주 완주 · 4주차 유지':`${wk}주차 ${PH[wk]}`;
   $('#weeks').innerHTML=[1,2,3,4].map(i=>`<div class="${i<wk||wRaw>4?'done':i===wk&&wRaw>0?'now':''}"></div>`).join('');
   const d=parse(st.date),saved=myDays()[st.date],savedOk=isOk(saved)&&saved.m===M.id;
   const wt=ids.some(i=>exOf(i).w&&(i!=='standlunge'||rx(exOf(i),lv,wk).includes('무게')));
-  $('#hero').innerHTML=`<div class="k">${d.getMonth()+1}월 ${d.getDate()}일 ${DOW[d.getDay()]}요일 ${pid?'· 내 스케줄':M.id===rec?'미션':'· 바꾼 미션'}</div><h1>${M.n}</h1><div class="why">${M.why}</div>
-   <div class="hrow">${lvSet?`<span class="lvTag l${lv}">${LV[lv]}</span>`:''}<div class="tags"><span>${ids.length}종목</span><span>약 ${mins(ids,lv,M.mode)}분</span><span>${wt?'케틀벨·아령':'맨몸 · 매트'}</span></div><b class="hcnt">${dn}/${ids.length}</b></div>
+  $('#hero').innerHTML=`<div class="k">${d.getMonth()+1}월 ${d.getDate()}일 ${DOW[d.getDay()]}요일 ${inj?'· 회복 미션':pid?'· 내 스케줄':M.id===rec?'미션':'· 바꾼 미션'}</div><h1>${M.n}</h1><div class="why">${M.why}</div>
+   <div class="hrow">${lvSet?`<span class="lvTag l${lv}">${LV[lv]}</span>`:''}<div class="tags"><span>${ids.length}종목</span><span>약 ${inj?Math.max(1,Math.round(ids.reduce((a,id)=>a+brSec(exOf(id),rx(exOf(id),lv,wk)),0)/60)):mins(ids,lv,M.mode)}분</span><span>${inj?'앉거나 누워서':wt?'케틀벨·아령':'맨몸 · 매트'}</span></div><b class="hcnt">${dn}/${ids.length}</b></div>
    ${lvSet?'':`<div class="sm" style="opacity:.8">난이도를 한 번 골라 주세요. 바꾸려면 내 정보에서.</div><div class="lvsel" id="lvSel">${[1,2,3].map(l=>`<button data-l="${l}" class="${l===lv?'on':''}" aria-pressed="${l===lv}">${LV[l]}</button>`).join('')}</div>`}
    <div class="bar"><b style="width:${ids.length?dn/ids.length*100:0}%"></b></div><p class="hmsg${ok?' good':''}">${ok?(savedOk?'미션 성공! 인증 완료':'다 했어요. 아래에서 인증하세요'):'번호를 눌러 운동을 시작하세요.'}</p>${savedOk?'<div class="stamp">미션<br>클리어!</div>':''}`;
   $('#hero').classList.toggle('stamped',savedOk);
   ['hl1','hl2','hl3'].forEach((c,i)=>$('#hero').classList.toggle(c,lvSet&&lv===i+1));
   if(!lvSet)$('#lvSel').querySelectorAll('button').forEach(b=>b.onclick=()=>setLevel(+b.dataset.l));
-  let note=M.mode?`<div class="note">${MODE[M.mode]}</div>`:'';
-  $('#modeNote').innerHTML=note;
+  let note=inj?`<div class="injb">🩹 <b>회복 모드 D+${injDay(inj)}</b> · ${esc(inj.part||'')}<br>오늘 미션은 호흡 운동으로 바뀌었어요. 다 하면 미션 성공! 종목 옆 <b>바꾸기</b>로 다른 호흡법을 고를 수 있어요. 회복 중에는 연속 성공과 똥 교환으로 받는 무지개똥이 절반이에요. 복권은 그대로예요.</div>`:M.mode?`<div class="note">${MODE[M.mode]}</div>`:'';
+  $('#modeNote').innerHTML=note;$('#modeNote').classList.toggle('injk',!!inj);
+  {const mn=$('#modeNote');if(inj){if(mn.parentNode.firstElementChild!==mn)mn.parentNode.prepend(mn)}else if(mn.previousElementSibling!==$('#hero'))$('#hero').after(mn)}
+  ['#hero','#exList','#memoH','#memo','#saveBtn','#saveMsg'].forEach(q=>$(q).classList.toggle('injo',!!inj));
   const openSet=new Set([...document.querySelectorAll('#exList .ex.open')].map(x=>x.dataset.id));
   $('#exList').innerHTML=ids.map((id,k)=>{const e=exOf(id);return `<div class="ex${st.done.has(id)?' ok':''}${openSet.has(id)?' open':''}" data-id="${id}">
     <div class="exh"><button class="ck" aria-label="${e.n} 운동 화면 열기${st.done.has(id)?' (완료)':''}"><span>${k+1}</span>${check}</button>
     <button class="exgo" data-rx="${esc(rx(e,lv,wk))}" data-light="${isOne(M)?1:0}"><div class="exn">${e.n}</div><div class="rx">${esc(rx(e,lv,wk))}${isOne(M)?'<small>오늘은 1세트만</small>':''}</div></button>
-    <button class="more" aria-expanded="${openSet.has(id)}">방법</button></div>
+    ${inj?'<button class="more swp" data-swp>바꾸기</button>':''}<button class="more" aria-expanded="${openSet.has(id)}">방법</button></div>
     <div class="exb"><div class="sm mut">${e.a}</div><ol class="steps">${e.how.map(([t,n])=>`<li>${n&&IMG[id+'-'+n]?`<img src="${IMG[id+'-'+n]}" alt="${e.n} ${t}">`:''}<p>${t}</p></li>`).join('')}</ol>
-    <div class="sm">${e.tip}</div><a class="vid" href="${VID}?t=${e.t}">영상 ${e.ts}부터 보기 ↗</a></div></div>`}).join('');
+    <div class="sm">${e.tip}</div>${e.br?'':`<a class="vid" href="${VID}?t=${e.t}">영상 ${e.ts}부터 보기 ↗</a>`}</div></div>`}).join('');
   $('#exList').querySelectorAll('.ex').forEach(el=>{const id=el.dataset.id;
-    const open=()=>{const b=el.querySelector('.exgo');openWo(id,b.dataset.rx,b.dataset.light==='1')};
+    const open=()=>{const b=el.querySelector('.exgo');exOf(id).br?openTbl(id,b.dataset.rx):openWo(id,b.dataset.rx,b.dataset.light==='1')};
     el.querySelector('.ck').onclick=open;el.querySelector('.exgo').onclick=open;
-    el.querySelector('.more').onclick=e=>{el.classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',el.classList.contains('open'))}});
+    const sw=el.querySelector('[data-swp]');if(sw)sw.onclick=()=>{const L=[...ids],i=L.indexOf(id),k0=BREX.findIndex(b=>b.id===id);let nx=null;
+      const hasT=L.some((x,q)=>q!==i&&exOf(x).tbl);for(let j=1;j<=BREX.length;j++){const c=BREX[(k0+j)%BREX.length];if(!L.includes(c.id)&&!(hasT&&c.tbl)){nx=c.id;break}}if(!nx)return;L[i]=nx;
+      try{localStorage.setItem(injKey(),JSON.stringify(L))}catch(_){}st.done.delete(id);st.dirty=true;pgSave();renderMission()};
+    el.querySelector('.more:not(.swp)').onclick=e=>{el.classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',el.classList.contains('open'))}});
   const btn=$('#saveBtn');btn.textContent=ok?(savedOk?'인증 고치기':'미션 성공 인증하기 · 밥 주기'):dn?`${dn}/${ids.length} 일부 완료로 기록하기`:'미션 인증하기';
   btn.classList.toggle('alt',!ok);btn.classList.toggle('win',ok&&!savedOk);btn.disabled=!db||!uid||!canWrite||!me.nick;
   if(!db&&loaded)$('#saveMsg').textContent='저장하려면 먼저 알을 받거나 내 공룡으로 들어와 주세요.';
@@ -1135,7 +1219,7 @@ $('#saveBtn').onclick=async()=>{
   const M=menuOf(st.menu)||MENU[0],ids=menuEx(M,st.date),done=ids.filter(i=>st.done.has(i)),lv=me.level||1;
   if(!done.length){$('#saveMsg').textContent='한 종목 이상 체크해 주세요.';return}
   const prev=myDays()[st.date],before=petState(myDays()).stage;
-  const entry={m:M.id,ex:ids,done,lv,wk:wkC(weekOf(st.date)),feel:st.feel||0,memo:$('#memo').value.trim().slice(0,200),ts:prev?.ts||Date.now(),edited:prev?Date.now():0};
+  const entry={m:M.id,...(M.id==='inj'?{inj:1}:{}),ex:ids,done,lv,wk:wkC(weekOf(st.date)),feel:st.feel||0,memo:$('#memo').value.trim().slice(0,200),ts:prev?.ts||Date.now(),edited:prev?Date.now():0};
   $('#saveBtn').disabled=true;$('#saveMsg').textContent='저장 중…';
   try{await db.doc('logs/'+uid).set({level:lv,days:{[st.date]:entry}},{merge:true});
     st.dirty=false;const after=petState({...myDays(),[st.date]:entry}).stage;
@@ -1288,7 +1372,7 @@ function gmSheet(){if(GMSHEET)return GMSHEET;const W=36,H=55,c=document.createEl
   return GMSHEET=c.toDataURL()}
 const GTXT=['기본 뽑기','조금 더 귀한 풍선 기회','귀한 풍선이 더 잘 나와요','아주 귀한 풍선도 노려 봐요','최고로 귀한 풍선 기회!'],GBAR=['#f2c230','#36b25a','#3b7be2','#e23b3b','#ffffff'],
   GWOW={S:'대박!! 최고로 귀한 풍선',A:'와! 아주 귀한 풍선',B:'귀한 풍선이에요',C:'좋은 풍선이에요',D:'풍선 획득!'};
-function renderGacha(e){const n=Math.max(1,Math.min(GMAX,gN)),can=e.rb>=n&&canWrite&&!gSpin,vb={...e.bal};
+function renderGacha(e){const n=Math.max(1,Math.min(GMAX,gN)),can=e.rb>=n&&canWrite&&!gSpin&&!myInj(),vb={...e.bal};
   if(gSpin&&gPend&&vb[gPend]){if(--vb[gPend]<=0)delete vb[gPend]}   // 결과가 나오기 전엔 내 풍선에 안 보이게
   const own=Object.keys(vb).length;
   const sel=vb[gSel]?gSel:vb[e.on]?e.on:(BR.find(b=>vb[b[0]])||[])[0];let pan='';
@@ -1308,26 +1392,50 @@ function renderGacha(e){const n=Math.max(1,Math.min(GMAX,gN)),can=e.rb>=n&&canWr
   $('#shelf').innerHTML=`<div class="gacha${qk?' quake':''}"><div class="gm${gSpin?' spin':''}" role="img" aria-label="가챠 기계" style="background-image:url(${gmSheet()})">${gSpin?'<b class="doki">두근두근…</b>':''}</div>
     <div class="gsel"><button id="gMi" aria-label="하나 덜 넣기" ${n<=1||gSpin?'disabled':''}>−</button><span class="n">${itemImg('rpoo',26)}${n}</span><button id="gPl" aria-label="하나 더 넣기" ${n>=GMAX||gSpin?'disabled':''}>+</button></div>
     <div class="gmeter" aria-label="무지개똥 ${n}개: ${GTXT[n-1]}"><div class="bar">${GBAR.map((c,i)=>`<i style="${i<n?`background:${c}`:''}"></i>`).join('')}</div><div class="lv">${GTXT[n-1]}</div><p>무지개똥을 더 넣을수록 더 귀한 풍선이 나와요.</p></div>
-    <button class="gGo" id="gGo" ${can?'':'disabled'}>${gSpin?'돌아가는 중…':e.rb>=n?`무지개똥 ${n}개 넣고 돌리기`:`무지개똥이 ${n-e.rb}개 모자라요`}</button>${res}</div>
+    <button class="gGo" id="gGo" ${can?'':'disabled'}>${myInj()?'🩹 회복 중에는 가챠를 돌릴 수 없어요':gSpin?'돌아가는 중…':e.rb>=n?`무지개똥 ${n}개 넣고 돌리기`:`무지개똥이 ${n-e.rb}개 모자라요`}</button>${res}</div>
     <h2>내 풍선 <span class="sm mut">${own}/${BR.length}${own?' · 풍선을 눌러 골라요':''}</span></h2>${own?'<p class="gnote">풍선은 3일 뒤 바람이 빠져 화석이 돼요. 무지개똥 1개로 바람을 넣으면 3일 더 가요(풍선마다 하루 한 번). 화석은 무지개똥 10개로 되살릴 수 있어요.</p>':''}
     <div class="gcol">${own?TIERS.filter(t=>BR.some(b=>b[1]===t&&vb[b[0]])).map(t=>`<div class="row"><b class="t${t}">${t}</b><div class="chips">${BR.filter(b=>b[1]===t&&vb[b[0]]).map(b=>{const c=vb[b[0]];
       const al=balAlive(e,b[0])||gPend===b[0],sv=al?balSVG(b[0],1):fosSVG(b[0]);
       return `<button class="chip2${e.on===b[0]?' on':''}${al?'':' fz'}${sel===b[0]?' sel':''}" data-sel="${b[0]}" aria-pressed="${sel===b[0]}" aria-label="${esc(b[2])}${al?'':' 화석'}"><span class="bb">${c>2?`<span class="bk bk2">${sv}</span>`:''}${c>1?`<span class="bk bk1">${sv}</span>`:''}${sv}</span>${esc(b[2])}${al?'':'<small class="lf fz">화석</small>'}${c>1?`<i>×${c}</i>`:''}</button>`}).join('')}</div></div>`).join(''):'<p class="sm mut">아직 풍선이 없어요. 가챠를 돌려 보세요!</p>'}</div>${pan}`;
   $('#gMi').onclick=()=>{gN=Math.max(1,n-1);gRes=null;renderShop()};
   $('#gPl').onclick=()=>{gN=Math.min(GMAX,n+1);gRes=null;renderShop()};
-  $('#gGo').onclick=async()=>{const cur=poopOf(docs[uid]);if(gSpin||cur.rb<n||!canWrite)return;
+  $('#gGo').onclick=async()=>{const cur=poopOf(docs[uid]);if(myInj())return;if(gSpin||cur.rb<n||!canWrite)return;
     const id=gachaPick(n);gSpin=true;gPend=id;gRes=null;renderShop();
     const t0=Date.now();
-    const ok=await shopSave({gs:cur.gs+n,bal:{...cur.bal,[id]:(cur.bal[id]||0)+1},exp:{...cur.exp,[id]:Math.max(Date.now(),cur.bal[id]?balExp(cur,id):0)+BLIFE},...(cur.on?{}:{on:id})},'');
+    const ok=await shopSave({gs:cur.gs+n,bal:{...cur.bal,[id]:(cur.bal[id]||0)+1},exp:{...cur.exp,[id]:Math.max(Date.now(),cur.bal[id]?balExp(cur,id):0)+BLIFE},...(cur.on||myInj()?{}:{on:id})},'');
     setTimeout(()=>{gSpin=false;gPend=null;if(ok)gSel=id;gRes=ok?{id,n,fx:1}:null;if(!ok)shopMsg='저장하지 못했어요. 무지개똥은 그대로예요.';renderShop()},Math.max(0,2200-(Date.now()-t0)))};
   $('#shelf').querySelectorAll('[data-sel]').forEach(b=>b.onclick=()=>{gSel=b.dataset.sel;gInf=null;shopMsg='';renderShop()});
   if($('#gpInf'))$('#gpInf').onclick=()=>{const id=sel,cur=poopOf(docs[uid]),was=balAlive(cur,id),cost=was?1:BREV,td=fmt(new Date());if(!cur.bal[id]||!canWrite||cur.rb<cost||cur.infd[id]===td)return;
     if(gInf!==id){gInf=id;return renderShop()}gInf=null;
-    shopSave({inf:cur.inf+cost,infd:{...cur.infd,[id]:td},exp:{...cur.exp,[id]:Math.max(Date.now(),balExp(cur,id))+BLIFE},...(!was&&!cur.on?{on:id}:{})},was?`${BRAND[id].n}에 바람을 넣었어요! 3일 더 떠 있어요.`:`화석이 된 ${BRAND[id].n} 풍선을 되살렸어요! 3일 동안 떠 있어요.`)};
-  if($('#gpOn'))$('#gpOn').onclick=()=>{const id=sel,cur=poopOf(docs[uid]);if(!cur.bal[id]||!canWrite||!balAlive(cur,id))return;gInf=null;const off=cur.on===id;
+    shopSave({inf:cur.inf+cost,infd:{...cur.infd,[id]:td},exp:{...cur.exp,[id]:Math.max(Date.now(),balExp(cur,id))+BLIFE},...(!was&&!cur.on&&!myInj()?{on:id}:{})},was?`${BRAND[id].n}에 바람을 넣었어요! 3일 더 떠 있어요.`:`화석이 된 ${BRAND[id].n} 풍선을 되살렸어요! 3일 동안 떠 있어요.`)};
+  if($('#gpOn'))$('#gpOn').onclick=()=>{if(myInj()){shopMsg='회복 중에는 풍선을 달 수 없어요. 다 나으면 달아 주세요!';return renderShop()}const id=sel,cur=poopOf(docs[uid]);if(!cur.bal[id]||!canWrite||!balAlive(cur,id))return;gInf=null;const off=cur.on===id;
     shopSave({on:off?null:id},off?'풍선을 뗐어요.':`${josa(BRAND[id].n,'을','를')} 꼬리에 달았어요!`)};
-  $('#shelf').querySelectorAll('.gres [data-on]').forEach(b=>b.onclick=()=>{const id=b.dataset.on,cur=poopOf(docs[uid]);if(!cur.bal[id]||!canWrite||!balAlive(cur,id))return;gSel=id;
+  $('#shelf').querySelectorAll('.gres [data-on]').forEach(b=>b.onclick=()=>{if(myInj()){shopMsg='회복 중에는 풍선을 달 수 없어요. 다 나으면 달아 주세요!';return renderShop()}const id=b.dataset.on,cur=poopOf(docs[uid]);if(!cur.bal[id]||!canWrite||!balAlive(cur,id))return;gSel=id;
     shopSave({on:id},`${josa(BRAND[id].n,'을','를')} 꼬리에 달았어요!`)})}
+
+/* ---------- 부상 · 회복 모드 ---------- */
+const INJ_PARTS=['발목','무릎','정강이','종아리','햄스트링','허리','발바닥','기타'],INJ_WKS=['1주','2주','3주 이상','모르겠어요'];
+const injDay=o=>Math.max(0,Math.floor((Date.now()-(+o.from||Date.now()))/864e5));
+const injRc=o=>Object.entries(myDays()).filter(([k,e])=>e&&e.inj&&isOk(e)&&parse(k)>=parse(fmt(new Date(+o.from||0)))).length;
+function renderInj(){const W=$('#injWrap');if(!W)return;if(!INJ_OK||!uid||!docs[uid]){W.innerHTML='';return}const o=myInj();
+  W.innerHTML=`<button class="injc${o?' on':''}" id="injC"><span class="ic"><span class="xc"></span></span><span class="tx">${o?`<b>회복 중 D+${injDay(o)} · ${esc(o.part||'')}</b><span>눌러서 고치기 · 다 나았으면 복귀하기</span>`:'<b>부상 중이에요</b><span>켜면 미션이 호흡 운동으로 바뀌고 앱이 회복 모드가 돼요</span>'}</span><span class="sw"></span></button>`;
+  $('#injC').onclick=()=>openInj()}
+function openInj(){const o=myInj()||{},cur={part:o.part||'',wk:o.wk||''};let msg='';
+  const draw=()=>{rbCur={t:'inj'};rbmShow(rbHead('🩹',o.on?'회복 상태':'부상 중으로 바꾸기')+`<div class="injf">
+    <div class="fl">어디가 아파요?<div class="chips">${INJ_PARTS.map(p=>`<button data-p="${p}" class="${cur.part===p?'on':''}" aria-pressed="${cur.part===p}">${p}</button>`).join('')}</div></div>
+    <div class="fl">얼마나 쉴 것 같아요?<div class="chips">${INJ_WKS.map(w=>`<button data-w="${w}" class="${cur.wk===w?'on':''}" aria-pressed="${cur.wk===w}">${w}</button>`).join('')}</div></div>
+    <div class="injb">회복 모드에서는<br>· 앱이 흑백으로 바뀌어요<br>· 오늘 미션이 <b>호흡 운동</b>으로 바뀌고, 다 하면 미션 성공<br>· 연속 성공·똥 교환 무지개똥은 <b>절반</b>, 복권은 그대로<br>· 듣는다는 그대로, 달리다·만난다는 쉬어요<br>· 가챠를 돌리거나 풍선을 달 수 없어요<br>· 게시판과 내 정보의 공룡에 적십자 표시</div>
+    ${o.on?`<div class="injr"><div>쉰 날<b>${injDay(o)}일</b></div><div>호흡 미션<b>${injRc(o)}번</b></div><div>예상<b>${esc(o.wk||'-')}</b></div></div>`:''}
+    <p class="rmsg bad">${esc(msg)}</p>
+    <button class="rbtn" id="injGo">${o.on?'고친 내용 저장':'부상 중으로 바꾸기'}</button>
+    ${o.on?'<button class="rbtn" id="injOff" style="background:var(--grn);margin-top:8px">다 나았어요! 복귀하기</button>':''}</div>`);
+    const B=$('#rbmBody');
+    B.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{cur.part=b.dataset.p;draw()});
+    B.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{cur.wk=b.dataset.w;draw()});
+    $('#injGo').onclick=()=>{if(!cur.part){msg='아픈 곳을 골라 주세요.';return draw()}injSave({on:1,part:cur.part,wk:cur.wk,from:o.on?+o.from:Date.now()})};
+    if($('#injOff'))$('#injOff').onclick=()=>injSave({on:0,part:o.part||'',wk:o.wk||'',from:+o.from||0,to:Date.now()},'복귀를 환영해요! 처음 일주일은 난이도를 낮춰서 천천히 시작해요.')};
+  async function injSave(v,done){if(!canWrite)return;try{await db.doc('logs/'+uid).update({inj:v});docs[uid]={...docs[uid],inj:v};if(done)shopMsg=done;rbmClose();st.menu=null;st.done=new Set();renderAll()}catch(e){msg='저장하지 못했어요. 잠시 후 다시 해 주세요.';draw()}}
+  draw()}
 /* ---------- 달리기 인증 ---------- */
 let runSt={};
 const rClamp=(v,a,b)=>{v=Math.round(+v);return isFinite(v)?Math.max(a,Math.min(b,v)):null};
@@ -1462,12 +1570,12 @@ function openRunLog(){const R=myRuns(),rs=Object.fromEntries(R),td=fmt(new Date(
   const wr=$('#wkWrap');$('#diX').onclick=closeDino;
   wr.querySelectorAll('.wk-nav').forEach(x=>x.onclick=()=>{const i=[...wr.children].indexOf(x.closest('.wk'))+ +x.dataset.d;wr.scrollLeft=i*wr.clientWidth});
   $('#dinfo').classList.add('on');pageLock(1);b.scrollTop=0;requestAnimationFrame(()=>{wr.scrollLeft=wr.scrollWidth})}
-function renderMe(){
+function renderMe(){renderInj();
   const p=petState(myDays()),hearts=n=>'♥'.repeat(n)+`<i>${'♥'.repeat(4-n)}</i>`;
   const moodTxt={happy:'신나요',ok:'괜찮아요',sad:'시무룩',sleep:'쿨쿨 잠듦'}[p.mood];
   const eco=uid&&docs[uid]?poopOf(docs[uid]):{rb:0,poo:0,bal:{},on:null};
   $('#pet').innerHTML=meRunHTML()+`<div class="stage">${STAGE[p.stage]}</div><h1>${esc(me.nick||'손님')}</h1>
-    <button class="art${eco.rb>0?' hp':''}" id="petArt" aria-label="쓰다듬기">${dino(me.dino,p.stage,p.mood,240)}${balOn(eco.on,me.dino,p.stage,240,eco.on&&eco.bal[eco.on])}${pile(eco.rb,66,me.dino,p.stage)}</button>
+    <button class="art${eco.rb>0?' hp':''}" id="petArt" aria-label="쓰다듬기">${myInj()?'<span class="xc" aria-label="부상 회복 중"></span>':''}${dino(me.dino,p.stage,p.mood,240)}${balOn(eco.on,me.dino,p.stage,240,eco.on&&eco.bal[eco.on])}${pile(eco.rb,66,me.dino,p.stage)}</button>
     <div class="say">${petSay(p)}</div>
     <div class="meters"><div>배부름<b>${hearts(p.food)}</b></div><div>기분<b style="letter-spacing:0;font-size:18px;color:var(--ink)">${moodTxt}</b></div></div>
     <div class="grow">${p.next?`다음 단계 <b style="color:var(--ink)">${STAGE[p.stage+1]}</b>까지 밥 ${Math.ceil((p.next-p.pts)*2)/2}그릇`:'다 자랐어요! 이제 어른 공룡으로 계속 함께 달려요.'}<div class="gb"><b style="width:${p.next?Math.min(100,(p.pts-TH[p.stage])/(p.next-TH[p.stage])*100):100}%"></b></div></div>
@@ -1499,7 +1607,7 @@ function renderTown(){
   const hsh=t=>{let h=0;for(const ch of String(t))h=(h*31+ch.charCodeAt(0))>>>0;return h};
   const mon=x=>{const off=zoneOf(x)==='sky'?(hsh(x.u)%5)*8-12:zoneOf(x)==='sea'?(hsh(x.u)%3)*6:0;
     const mm=lastMemo(x.d.days);
-    return `<button class="mon${x.u===uid?' me':''}" data-u="${esc(x.u)}" style="margin-top:${off}px" aria-label="${esc(x.d.nick)} 정보 보기">${mm?`<span class="say">${esc(mm.memo.length>40?mm.memo.slice(0,40)+'…':mm.memo)}</span>`:''}<span class="dz">${dino(dIdx(x.d),x.p.stage,x.p.mood,SZ[x.p.stage],1)}${balOn(x.e.on,dIdx(x.d),x.p.stage,SZ[x.p.stage],x.e.on&&x.e.bal[x.e.on],1.5)}</span><div class="lbl" title="${STAGE[x.p.stage]}${x.p.mood==='sleep'?' · 쿨쿨':''}"><span class="nk">${esc(x.d.nick)}</span></div></button>`};
+    return `<button class="mon${x.u===uid?' me':''}" data-u="${esc(x.u)}" style="margin-top:${off}px" aria-label="${esc(x.d.nick)} 정보 보기">${mm?`<span class="say">${esc(mm.memo.length>40?mm.memo.slice(0,40)+'…':mm.memo)}</span>`:''}<span class="dz">${injOf(x.d)?'<span class="xc" aria-label="부상 회복 중"></span>':''}${dino(dIdx(x.d),x.p.stage,x.p.mood,SZ[x.p.stage],1)}${balOn(x.e.on,dIdx(x.d),x.p.stage,SZ[x.p.stage],x.e.on&&x.e.bal[x.e.on],1.5)}</span><div class="lbl" title="${STAGE[x.p.stage]}${x.p.mood==='sleep'?' · 쿨쿨':''}"><span class="nk">${esc(x.d.nick)}</span></div></button>`};
   const Z=[['sky','하늘'],['land','육지'],['sea','바다']];
   const deco={sky:'<div class="cloud" style="left:24px;top:62px;width:26px"></div><div class="cloud" style="left:58%;top:40px;width:34px"></div><div class="cloud" style="left:30%;top:150px;width:22px"></div>',
     land:'<div class="hill2" style="left:-10px"></div><div class="hill2" style="left:120px;transform:scaleX(1.4)"></div><div class="hill2" style="right:-20px"></div>',sea:''};
@@ -1611,10 +1719,10 @@ function evCard(v){const s=evState(v),dy=evDay(v),n=evAtt(v.id).length,by=docs[v
     <div class="i"><b>${evTitle(v)}</b><span>${evWhen(v)}</span>${v.k==='m'&&by&&by.nick?`<span>${esc(by.nick)}</span>`:''}${v.n?`<span class="nt">${esc(v.n)}</span>`:''}${evEdit(v)?`<button class="lnk" data-edit="${v.id}">고치기</button>`:''}</div>
     <div class="a">${act}</div>${dzRow(v.id)}</div>`}
 const rbHead=(e,t)=>`<div class="rbh"><span class="e" aria-hidden="true">${e}</span><h2 id="rbmT">${t}</h2><button class="di-x" id="rbmX" aria-label="닫기">✕</button></div>`;
-function rbmShow(h,run){const S=$('#rbmS'),same=$('#rbm').classList.contains('on')&&S.dataset.t===rbCur.t,top=S.scrollTop,fl=same&&$('#fosR')?$('#fosR').scrollLeft:0;
+function rbmShow(h,run){{const I=!!myInj(),c=rbCur||{},off=c.t==='run'||(['board','cert','form'].includes(c.t)&&c.k==='m');$('#rbm').classList.toggle('injk',I&&!off);$('#rbm').classList.toggle('injo',I&&!off)}const S=$('#rbmS'),same=$('#rbm').classList.contains('on')&&S.dataset.t===rbCur.t,top=S.scrollTop,fl=same&&$('#fosR')?$('#fosR').scrollLeft:0;
   $('#rbmBody').innerHTML=h;$('#rbmRun').hidden=!run;S.dataset.t=rbCur.t;$('#rbm').classList.add('on');S.scrollTop=same?top:0;if($('#fosR'))$('#fosR').scrollLeft=fl;
   $('#rbmX').onclick=rbmClose;const bk=$('#rbmBody .back');if(bk)bk.onclick=()=>openBoard(rbCur.k)}
-function rbmClose(){$('#rbm').classList.remove('on');rbCur=null;clsMsg='';lotShown=null;const h=document.querySelector('body>.hop');if(h)h.remove();renderAll()}
+function rbmClose(){$('#rbm').classList.remove('on','injk','injo');rbCur=null;clsMsg='';lotShown=null;const h=document.querySelector('body>.hop');if(h)h.remove();renderAll()}
 function rbmRefresh(){if(!rbCur||!$('#rbm').classList.contains('on'))return;const t=rbCur.t;
   if(t==='board')openBoard(rbCur.k);else if(t==='mine')openMine();else if(t==='rev')openRev();else if(t==='lot')openLot();
   else if(t==='run'){const a=document.activeElement;if(!(a&&a.tagName==='INPUT'&&$('#runBox').contains(a)))renderRun()}}
@@ -1654,14 +1762,14 @@ function openBoard(k){rbCur={t:'board',k};const td=fmt(new Date()),L=Object.valu
   bindEv()}
 async function evsSave(id,val){const prev=docs[uid].evs,evs={...myEvs(),[id]:val};docs[uid]={...docs[uid],evs};renderAll();
   try{await db.doc('logs/'+uid).update({evs});return true}catch(e){docs[uid]={...docs[uid],evs:prev};clsMsg='저장하지 못했어요. 다시 해 주세요.';renderAll();return false}}
-async function evAttend(id,on){const v=EV[id];if(!v||!canWrite||Date.now()>=evStart(v))return;
+async function evAttend(id,on){const v=EV[id];if(!v||!canWrite||Date.now()>=evStart(v))return;if(myInj()&&v.k==='m'){clsMsg='회복 중에는 번개 모임을 쉬어요. 다 나으면 다시 만나요!';return rbmRefresh()}
   if(!on)return evsSave(id,{a:0});
   if(!await evsSave(id,{a:1,at:Date.now()}))return;
   const md=docs[uid]||{},h=document.createElement('div');h.className='hop';h.setAttribute('role','status');
   h.innerHTML=`<span class="big">${dino(dIdx(md),petState(md.days||{}).stage,'happy',112,true)}</span><b>참석할게요!</b><small>${esc(josa(String(md.nick||'내 공룡'),'이','가'))}<br>${esc(v.t)}에 참석해요</small>`;
   document.body.appendChild(h);setTimeout(()=>h.remove(),1500);h.onclick=()=>h.remove()}
 // 수업 · 번개 만들기와 고치기
-function openEvForm(k,id){const v=id?EV[id]:null;if(v?!evEdit(v):!(canWrite&&(k==='m'||isOwner)))return;rbCur={t:'form',k,id};const K=EVK[k],td=fmt(new Date());let sure=0;
+function openEvForm(k,id){const v=id?EV[id]:null;if(myInj()&&k==='m'&&!id){clsMsg='회복 중에는 번개를 만들 수 없어요.';return rbmRefresh()}if(v?!evEdit(v):!(canWrite&&(k==='m'||isOwner)))return;rbCur={t:'form',k,id};const K=EVK[k],td=fmt(new Date());let sure=0;
   rbmShow(rbHead(K.e,v?`${K.w} 고치기`:k==='m'?'번개 만들기':'수업 올리기')+`<form class="evf" id="evF" novalidate>
     <label>${K.w} 이름<input id="fT" maxlength="30" value="${esc(v?v.t:'')}" placeholder="${k==='m'?'예) 새벽 한강 10km':'예) 코어 집중 수업'}"></label>
     ${k==='c'?`<div class="fl">반<div class="grp">${Object.entries(GRP).map(([g,G])=>`<label class="g-${g}"><input type="radio" name="fG" value="${g}" ${(v?v.g:'t')===g?'checked':''}>${G.n}</label>`).join('')}</div></div>`:''}
@@ -1691,7 +1799,7 @@ function openEvForm(k,id){const v=id?EV[id]:null;if(v?!evEdit(v):!(canWrite&&(k=
 async function shrinkImg(f){const url=URL.createObjectURL(f);try{const im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url});
   const sc=Math.min(1,480/im.naturalWidth,720/im.naturalHeight),w=Math.max(1,Math.round(im.naturalWidth*sc)),h=Math.max(1,Math.round(im.naturalHeight*sc)),c=document.createElement('canvas');c.width=w;c.height=h;
   const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,w,h);g.drawImage(im,0,0,w,h);let d=c.toDataURL('image/jpeg',.6);if(d.length>140000)d=c.toDataURL('image/jpeg',.4);return d}finally{URL.revokeObjectURL(url)}}
-function openCert(id){const v=EV[id];if(!v||!evState(v).cert)return;certSt={id,rv:'',ph:null,busy:0,msg:''};drawCert()}
+function openCert(id){const v=EV[id];if(!v||!evState(v).cert)return;if(myInj()&&v.k==='m'){clsMsg='회복 중에는 번개 인증을 쉬어요.';return rbmRefresh()}certSt={id,rv:'',ph:null,busy:0,msg:''};drawCert()}
 function drawCert(){const v=EV[certSt.id];if(!v)return;rbCur={t:'cert',k:v.k,id:v.id};const K=EVK[v.k],dy=evDay(v),n=certSt.ph?2:1;
   rbmShow(rbHead(K.e,'참석 인증')+`<div class="info"><b>${evTitle(v)}</b><br>${dy.l} ${evWhen(v)}</div>
     <label class="fl">참석 후기<textarea id="cRv" maxlength="300" rows="4" placeholder="배운 것, 힘들었던 것, 다음 목표">${esc(certSt.rv)}</textarea></label>
@@ -1746,6 +1854,7 @@ function renderBdEv(){const B=$('#bdEv');if(!B)return;const td=fmt(new Date());
   const st=v=>{const s=evState(v),n=evAtt(v.id).length;return s.cert?'<span class="bst bgo">인증하기</span>':s.done?'<span class="bst bok">인증 ✓</span>':`<span class="bst">${n}명${s.a?'<br>참석 ✓':''}</span>`};
   B.innerHTML=`<div class="bdev">${['c','m'].map(k=>{const A=L.filter(v=>v.k===k),v=A.find(x=>evState(x).cert)||A[0],K=EVK[k];
     return `<button class="r${v&&evState(v).cert?' hot':''}" data-k="${k}" aria-label="${K.w} 전체 일정 보기"><span class="e" aria-hidden="true">${K.e}</span>${v?`<span class="t"><b>${evTitle(v)}</b><small>${dl(v)} ${esc(hm12(v.h))}${v.p?` · ${esc(v.p)}`:''}${A.length>1?` <i>외 ${A.length-1}개</i>`:''}</small></span>${st(v)}`:`<span class="t"><b class="no">다가오는 ${K.w} 없음</b><small>${k==='m'?'눌러서 번개를 만들어 보세요':'지난 수업 보기'}</small></span>`}<span class="ar" aria-hidden="true">▶</span></button>`}).join('')}</div>`;
+  {const I=!!myInj();B.classList.toggle('injk',I);B.querySelectorAll('[data-k]').forEach(b=>{b.classList.toggle('injo',I&&b.dataset.k==='c');b.classList.toggle('injoff',I&&b.dataset.k==='m')})}
   B.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>openBoard(b.dataset.k))}
 function renderRb(){const d=uid&&docs[uid];
   if(!db||!d){$('#rbWal').innerHTML='<div class="card sm">로그인하면 무지개똥을 받고 쓸 수 있어요.</div>';$('#rbMenu').innerHTML='';return}
@@ -1755,15 +1864,17 @@ function renderRb(){const d=uid&&docs[uid];
   const st=k=>{if(L.some(v=>v.k===k&&evState(v).cert))return '<span class="hot">인증할<br>모임 있음</span>';const t=L.filter(v=>v.k===k&&v.d===td).length,u=L.filter(v=>v.k===k&&v.d>td).length;
     return t?`오늘 ${EVK[k].w}<br>${t}개`:u?`다가오는<br>${EVK[k].w} ${u}개`:''};
   $('#rbWal').innerHTML=`<div class="rbw"><div class="n"><div class="rbn"><small>무지개똥</small><b>${itemImg('rpoo',22)}${e.rb}</b></div><div><small>똥</small><b>${itemImg('poo',22)}${e.poo}</b></div><button id="rbTk" class="${e.tk?'hot':''}"><small>복권</small><b>🎟${e.tk}</b></button></div>
-    <div class="xchg"><span>${itemImg('poo',18)} 똥 ${EXR}개 → ${itemImg('rpoo',18)} 무지개똥 1개</span><button id="xBtn" ${e.poo>=EXR&&canWrite?'':'disabled'}>바꾸기</button></div>
+    <div class="xchg"><span>${itemImg('poo',18)} 똥 ${EXR}개 → ${itemImg('rpoo',18)} 무지개똥 ${myInj()?'0.5':'1'}개</span><button id="xBtn" ${e.poo>=EXR&&canWrite?'':'disabled'}>바꾸기</button></div>
     <p class="shopmsg" id="rbMsg" role="status">${esc(shopMsg)}</p>
     <div class="myr"><button data-my="mine"><b>${nUp}</b>참석 예정</button><button data-my="mine" class="${nCert?'hot':''}"><b>${nCert}</b>인증할 모임</button><button data-my="rev"><b>${nRv}</b>내 후기</button></div></div>`;
   $('#rbMenu').innerHTML=[['run','🏃','달리다','달리기 기록 캡처로 인증',runDone?'<span class="ok">오늘 인증<br>완료 ✓</span>':run&&run.tm?'목표 저장됨<br>캡처 올리기':'오늘 목표<br>정하기'],
     ['c','🏫','듣는다','수업 참석 인증',st('c')],['m','⚡','만난다','번개 모임 참석 인증',st('m')]].map(([k,ic,n,sb,stt])=>`<button class="mn" data-mn="${k}"><span class="ic" aria-hidden="true">${ic}</span><span class="tx"><b>${n}</b><span>${sb}</span></span><span class="st">${stt}</span></button>`).join('');
-  $('#xBtn').onclick=()=>{const c=poopOf(docs[uid]);if(c.poo<EXR||!canWrite)return;shopSave({ex:c.ex+1},`똥 ${EXR}개를 무지개똥 1개로 바꿨어요!`)};
+  $('#xBtn').onclick=()=>{const c=poopOf(docs[uid]);if(c.poo<EXR||!canWrite)return;if(myInj())shopSave({exh:c.exh+1},`똥 ${EXR}개를 무지개똥 0.5개로 바꿨어요! (회복 중 절반)`);else shopSave({ex:c.ex+1},`똥 ${EXR}개를 무지개똥 1개로 바꿨어요!`)};
   $('#rbTk').onclick=()=>openLot();
   $('#rbWal').querySelectorAll('[data-my]').forEach(b=>b.onclick=()=>b.dataset.my==='rev'?openRev():openMine());
-  $('#rbMenu').querySelectorAll('[data-mn]').forEach(b=>b.onclick=()=>b.dataset.mn==='run'?openRun():openBoard(b.dataset.mn))}
+  {const I=!!myInj();$('#rbWal').classList.toggle('injo',I);$('#rbWal .rbw')&&$('#rbWal .rbw').classList.toggle('injo',I);$('#rbMenu').classList.toggle('injk',I);
+   $('#rbMenu').querySelectorAll('[data-mn]').forEach(b=>{const off=I&&b.dataset.mn!=='c';b.classList.toggle('injoff',off);b.classList.toggle('injo',I&&!off);if(off)b.querySelector('.st').innerHTML='회복 중엔<br>쉬어요'})}
+  $('#rbMenu').querySelectorAll('[data-mn]').forEach(b=>b.onclick=()=>myInj()&&b.dataset.mn!=='c'?0:b.dataset.mn==='run'?openRun():openBoard(b.dataset.mn))}
 $('#rbm').addEventListener('click',e=>{if(e.target.id==='rbm')rbmClose()});
 setInterval(()=>{if($('#v-rb').classList.contains('on'))renderRb();if(rbCur&&rbCur.t!=='form'&&rbCur.t!=='cert')rbmRefresh()},60000);
 // 모든 팝업: 떠 있는 동안 뒤 화면 스크롤과 이동 막기
@@ -1898,7 +2009,7 @@ function woBeep(kind){if(!woVol())return;try{woAC=woAC||new (window.AudioContext
   const seq=kind==='tick'?[[880,.06]]:kind==='rep'?[[1046,.16],[1318,.22]]:kind==='set'?[[784,.18],[1046,.18],[1318,.3]]:[[1046,.15],[1318,.15],[1568,.15],[2093,.45]];
   let t=ac.currentTime;seq.forEach(([f,d])=>{const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(Math.max(.001,(kind==='tick'?.3:.75)*woVol()),t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d);t+=d+.03})}catch(_){}
   try{navigator.vibrate&&navigator.vibrate(kind==='tick'?20:kind==='rep'?[150]:[200,80,200])}catch(_){}}
-function openWo(id,rxT,light){const e=exOf(id),P=woParse(rxT,light),k=woKey(id);
+function openWo(id,rxT,light){{const I=!!myInj();$('#wo').classList.toggle('injk',I);$('#wo').classList.toggle('injo',I)}const e=exOf(id),P=woParse(rxT,light),k=woKey(id);
   const dur=(P.sec||3)*1000,perRep=P.rep>0,goal=perRep?P.rep:P.side?2:1;
   const S=WO[k]||(WO[k]={sets:Array(P.set).fill(false),reps:0,left:dur,run:false,t0:0,lastSec:-1});
   if(S.sets.length!==P.set)S.sets=Array(P.set).fill(false);
@@ -1954,6 +2065,67 @@ function openWo(id,rxT,light){const e=exOf(id),P=woParse(rxT,light),k=woKey(id);
     tick()}
   S.pre=0;S.preP=0;draw();woY=scrollY;document.documentElement.classList.add('wo-open');$('#wo').classList.add('on');clearInterval(woT);woT=setInterval(tick,40);
   if(!S.run&&!S.sets.every(Boolean)&&S.left>=dur)startPre();   // 열면 5초 준비 후 바로 시작
+  closeWo.S=S}
+
+/* ---------- 호흡 타이머: 테이블(CO2 · O2)과 호흡 패턴(스퀘어 · 4-7-8 · 한숨 · 복식) ---------- */
+// CO2: 참기 고정, 쉬기 1:30에서 15초씩 줄임 · O2: 쉬기 2분 고정, 참기를 회차마다 늘림
+const rxSec=t=>{const m=+(t.match(/(\d+)\s*분/)||[])[1]||0,s=+(t.match(/(\d+)\s*초/)||[])[1]||0;return m*60+s};
+function tblPlan(kind,rxT){const n=+(rxT.match(/[×x]\s*(\d+)/)||[])[1]||4,R=[];
+  if(kind==='o2'){const m=rxT.match(/(\d+)\s*→\s*(\d+)\s*초/),a=m?+m[1]:20,b=m?+m[2]:a;
+    for(let i=0;i<n;i++)R.push({rest:60,hold:Math.round((a+(b-a)*(n>1?i/(n-1):0))/5)*5})}
+  else{const h=rxSec(rxT)||20;for(let i=0;i<n;i++)R.push({rest:Math.max(15,60-10*i),hold:h})}
+  return R}
+const PAT={box:[['들이쉬기',4,'in'],['멈추기',4,'hold'],['내쉬기',4,'out'],['멈추기',4,'hold']],
+  b478:[['들이쉬기',4,'in'],['참기',7,'hold'],['“후” 내쉬기',8,'out']],
+  sigh:[['들이쉬기',2,'in'],['한 번 더',1,'in'],['길게 내쉬기',6,'out']],
+  belly:[['배로 들이쉬기',4,'in'],['내쉬기',6,'out']]};
+const TBL={};
+const mmss=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function openTbl(id,rxT){{const I=!!myInj();$('#wo').classList.toggle('injk',I);$('#wo').classList.toggle('injo',I)}$('#woBody').classList.remove('f-rep','f-set','f-all');
+  const e=exOf(id),pat=PAT[id],PH=[];let R=[],N=0;
+  if(pat){const cyc=pat.reduce((a,x)=>a+x[1],0),tot=(rxSec(rxT)||60)*(+(rxT.match(/[×x]\s*(\d+)/)||[])[1]||1);N=Math.max(1,Math.round(tot/cyc));
+    let lv=0;for(let i=0;i<N;i++)pat.forEach(([l,d,k],j)=>{const nx=pat[j+1],a=lv;lv=k==='in'?(nx&&nx[2]==='in'?.7:1):k==='out'?0:lv;PH.push({k,l,d:d*1000,i,j,a,b:lv})})}
+  else{R=tblPlan(e.tbl,rxT);N=R.length;R.forEach((r,i)=>{PH.push({k:'rest',l:'편한 호흡',d:r.rest*1000,i});PH.push({k:'hold',l:'숨 참기',d:r.hold*1000,i})})}
+  const key=st.date+':'+id+':'+rxT,S=TBL[key]&&TBL[key].n===PH.length?TBL[key]:(TBL[key]={n:PH.length,p:0,left:PH[0].d,run:false,t0:0,pre:0,preP:0,lastSec:-1,end:false});
+  const el=$('#woBody'),PRE=5000;
+  const lock=async on=>{try{if(on&&navigator.wakeLock&&!woLock)woLock=await navigator.wakeLock.request('screen');if(!on&&woLock){woLock.release();woLock=null}}catch(_){}};
+  const rem=()=>Math.max(0,S.left-(S.run?Date.now()-S.t0:0)),cur=()=>PH[Math.min(S.p,PH.length-1)];
+  const restAll=()=>(S.end?0:rem()+PH.slice(S.p+1).reduce((a,x)=>a+x.d,0))/1000;
+  const flash=c=>{el.classList.remove('f-rep','f-set','f-all');void el.offsetWidth;el.classList.add('f-'+c)};
+  const big=ms=>ms>=60000?mmss(ms/1000):String(Math.ceil(ms/1000));
+  function next(){const was=cur();S.p++;S.lastSec=-1;
+    if(S.p>=PH.length){S.p=PH.length-1;S.left=0;S.run=false;S.end=true;lock(false);woBeep('all');return draw()}
+    S.left=cur().d;S.t0=Date.now();
+    woBeep(pat?'tick':was.k==='hold'?'set':'rep');draw()}
+  function tick(){const cd=el.querySelector('.wo-cd');if(!cd)return;const fg=el.querySelector('.eg-fg');
+    if(S.pre||S.preP){const left=S.preP||Math.max(0,S.pre-Date.now());if(S.pre&&left<=0){S.pre=0;S.run=true;S.t0=Date.now();woBeep('rep');return draw()}
+      cd.textContent=Math.ceil(left/1000);cd.classList.remove('long');fg.setAttribute('stroke-dasharray',((1-(left%1000)/1000)*100).toFixed(2)+' 100');
+      const sc=Math.ceil(left/1000);if(S.pre&&sc!==S.lastSec){S.lastSec=sc;woBeep('tick')}return}
+    const ms=rem(),d=cur().d;if(S.run&&ms<=0)return next();
+    const t=S.end?'끝':big(ms);cd.textContent=t;cd.classList.toggle('long',t.length>2);{const c=cur(),q=1-ms/d,hf=pat&&!S.end&&c.k==='hold';let f=S.end?100:pat?(c.a+(c.b-c.a)*q)*100:100-ms/d*100,op=1;if(hf){if(c.a>=.99)op=1-.85*q;else if(c.a<=.01){f=100;op=.15+.85*q}}fg.setAttribute('stroke-dasharray',f>=99.6?'none':f.toFixed(2)+' 100');fg.style.opacity=op.toFixed(3)}
+    const lt=el.querySelector('#tbLeft');if(lt)lt.textContent=mmss(restAll());
+    const sec=Math.ceil(ms/1000);if(!pat&&S.run&&sec<=3&&sec>0&&sec!==S.lastSec){S.lastSec=sec;woBeep('tick')}}
+  function draw(){const c=cur(),going=S.run||S.pre;
+    const box=pat?`<div class="wo-box"><div class="wo-lab"><span>한 바퀴</span><span>남은 시간 <b id="tbLeft">${mmss(restAll())}</b></span></div><div class="tb-pat">${pat.map(([l,d,k],j)=>`<div class="${k}${!S.end&&!S.pre&&!S.preP&&j===c.j?' now':''}">${esc(l)}<b>${d}초</b></div>`).join('')}</div></div>`
+      :`<div class="wo-box"><div class="wo-lab"><span>회차</span><span>쉬기 · 참기</span></div><div class="tb-list">${R.map((r,i)=>`<div class="${i<c.i||S.end?'ok':i===c.i?'now':''}"><b>${i+1}</b><span>${mmss(r.rest)}</span><span>${mmss(r.hold)}</span></div>`).join('')}</div></div>`;
+    el.innerHTML=`<div class="wo-top"><div style="flex:1"><h2 id="woT">${e.n}</h2><div class="rx">${esc(rxT)}${pat?'':e.tbl==='o2'?' · 쉬기 1분 고정':' · 쉬기 1:00에서 10초씩 줄여요'}</div></div><button class="wo-x" id="woX" aria-label="닫기">✕</button></div>
+    <div class="wo-main tbm ${S.end?'end':S.pre||S.preP?'':c.k}${pat&&!(S.pre||S.preP)?' pat':''}"><div class="wo-egg"><svg viewBox="0 0 200 240" aria-hidden="true"><path class="eg-bg" d="M100 14C148 14 184 92 184 148C184 198 148 226 100 226C52 226 16 198 16 148C16 92 52 14 100 14Z"/><path class="eg-fg${S.pre||S.preP?' pre':''}" pathLength="100" stroke-dasharray="0 100" d="M100 14C148 14 184 92 184 148C184 198 148 226 100 226C52 226 16 198 16 148C16 92 52 14 100 14Z"/></svg><div class="wo-cd${S.run?' run':''}" aria-live="off"></div><div class="tb-ph">${S.end?'완료!':S.pre||S.preP?'준비':esc(c.l)}</div></div>
+      <div class="wo-rep"><b>${c.i+1}</b> / ${N}${pat?'바퀴':'회차'}</div>
+      <div class="wo-row"><button class="wo-btn" id="woGo"${S.end?' disabled':''}>${S.pre?'일시정지':S.preP?'다시 시작':S.run?'일시정지':S.p||S.left<c.d?'계속':'시작'}</button><button class="wo-btn alt" id="woRs">처음부터</button></div>
+      ${!pat&&going&&!S.end?`<button class="tb-skip" id="tbSk">${c.k==='hold'?'힘들면 지금 숨 쉬고 넘어가기':'쉬기 건너뛰기'}</button>`:''}</div>
+    ${box}
+    ${st.done.has(id)?`<button class="go alt wo-done" id="woUndo">완료 취소하기</button>`:`<button class="go wo-done" id="woOk">${S.end?'완료하고 닫기':'이 종목 완료하기'}</button>`}`;
+    el.querySelector('#woX').onclick=closeWo;
+    el.querySelector('#woGo').onclick=()=>{woBeep('tick');if(S.pre){S.preP=Math.max(1,S.pre-Date.now());S.pre=0;lock(false);return draw()}if(S.preP){S.pre=Date.now()+S.preP;S.preP=0;lock(true);return draw()}
+      if(S.run){S.left=rem();S.run=false;lock(false);return draw()}if(!S.p&&S.left>=c.d){S.pre=Date.now()+PRE;S.lastSec=-1;lock(true);return draw()}S.run=true;S.t0=Date.now();lock(true);draw()};
+    el.querySelector('#woRs').onclick=()=>{Object.assign(S,{p:0,left:PH[0].d,run:false,pre:0,preP:0,lastSec:-1,end:false});lock(false);el.classList.remove('f-rep','f-set','f-all');draw()};
+    const sk=el.querySelector('#tbSk');if(sk)sk.onclick=()=>{if(S.pre||S.preP){S.pre=0;S.preP=0;S.run=true}next()};
+    const ok=el.querySelector('#woOk'),un=el.querySelector('#woUndo');
+    if(ok)ok.onclick=()=>{st.done.add(id);st.dirty=true;pgSave();closeWo();renderMission()};
+    if(un)un.onclick=()=>{st.done.delete(id);st.dirty=true;pgSave();draw();renderMission()};
+    tick()}
+  draw();woY=scrollY;document.documentElement.classList.add('wo-open');$('#wo').classList.add('on');clearInterval(woT);woT=setInterval(tick,40);
+  if(!S.run&&!S.end&&!S.p&&S.left>=PH[0].d){S.pre=Date.now()+PRE;S.lastSec=-1;lock(true);draw()}
   closeWo.S=S}
 function closeWo(){clearInterval(woT);if(closeWo.S){closeWo.S.pre=0;closeWo.S.preP=0}if(closeWo.S&&closeWo.S.run){closeWo.S.left=Math.max(0,closeWo.S.left-(Date.now()-closeWo.S.t0));closeWo.S.run=false}try{woLock&&woLock.release()}catch(_){}woLock=null;$('#wo').classList.remove('on');document.documentElement.classList.remove('wo-open');scrollTo(0,woY||0)}
 let woY=0;
