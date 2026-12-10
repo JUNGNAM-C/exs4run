@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>보강기 파크</title>
 <meta http-equiv="Cache-Control" content="no-cache">
-<script>window.BUILD='20261210091149';
+<script>window.BUILD='20261210091807';
 (function(){var P=location.pathname;
 function chk(){fetch(P+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/window[.]BUILD='([0-9]+)'/);if(!m||m[1]===window.BUILD)return;
@@ -240,10 +240,10 @@ nav.tabs button{font-size:13.5px;padding:0 2px}
 .rcard.in{animation:rcIn .22s steps(4)}@keyframes rcIn{from{transform:translateY(-8px);opacity:.4}to{transform:none;opacity:1}}
 .rdots{display:flex;gap:6px;justify-content:center;margin:0 0 6px}.rdots b{width:9px;height:9px;background:#555a6e;border:2px solid var(--k)}.rdots b.has{background:#2f8fb8}.rdots b.on{background:var(--sky)}.di-run img.big{width:100%;cursor:zoom-out}.di-run.bigrow{flex-direction:column}.di-run small{display:block;color:var(--mut)}.di-run i{color:var(--org);font-style:normal}
 /* 풍선 가챠 */
-.bln{position:absolute;z-index:4;pointer-events:none;line-height:0;transform:translateX(-78%);transform-origin:78% 100%;animation:blnSw 3.2s ease-in-out infinite}
+.bln{position:absolute;z-index:4;pointer-events:none;line-height:0;transform:translateX(-78%) rotate(var(--br,0deg)) scale(var(--bs,1));transform-origin:78% 100%;animation:blnSw 3.2s ease-in-out infinite}
 .bal{position:relative;display:block;line-height:0;width:100%}.bal>.px{width:100%;height:auto;display:block}
 .bal .blg{position:absolute;display:block;object-fit:contain;image-rendering:pixelated;pointer-events:none}
-@keyframes blnSw{0%,100%{transform:translateX(-78%) rotate(-4deg)}50%{transform:translateX(-78%) rotate(4deg)}}
+@keyframes blnSw{0%,100%{transform:translateX(-78%) rotate(calc(var(--br,0deg) - 4deg)) scale(var(--bs,1))}50%{transform:translateX(-78%) rotate(calc(var(--br,0deg) + 4deg)) scale(var(--bs,1))}}
 @media (prefers-reduced-motion:reduce){.bln{animation:none}}
 .gacha{background:var(--pan);border:4px solid var(--k);box-shadow:0 4px 0 var(--k);padding:12px 10px;margin:6px 0 12px;text-align:center}
 .gm{width:144px;height:220px;margin:6px auto 10px;background-repeat:no-repeat;background-size:576px 220px;image-rendering:pixelated;position:relative}
@@ -534,7 +534,7 @@ nav.tabs{grid-template-columns:1fr 1fr 58px 1fr 1fr}
 </head>
 <body>
 <header class="top">
-  <div class="brand">보강기 파크<small>EXS 4 RUN · v2.5</small></div>
+  <div class="brand">보강기 파크<small>EXS 4 RUN · v2.6</small></div>
   <button class="who" id="whoBtn" aria-label="내 정보로 가기"></button>
 </header>
 
@@ -1029,9 +1029,11 @@ function fitTown(T){if(!T||!T.offsetParent)return;const tr=T.getBoundingClientRe
     if(s){const w=s.offsetWidth,h=s.offsetHeight,l=mr.left+m.clientWidth/2-w/2,t=mr.top+6-h;let dx=0,dy=0;
       if(l<tr.left+P)dx=tr.left+P-l;else if(l+w>tr.right-P)dx=tr.right-P-(l+w);if(t<tr.top+P+4)dy=tr.top+P+4-t;
       s.style.translate=dx||dy?`${Math.round(dx)}px ${Math.round(dy)}px`:'';const ax=Math.max(-(w/2-10),Math.min(w/2-10,dx));s.style.setProperty('--ax',Math.round(ax)+'px')}
-    if(b){b.style.translate='';const r=b.getBoundingClientRect();let dx=0,dy=0;
+    if(b){b.style.translate='';b.style.removeProperty('--br');b.style.removeProperty('--bs');const r=b.getBoundingClientRect();let dx=0,dy=0;
       if(r.left<tr.left+P)dx=tr.left+P-r.left;else if(r.right>tr.right-P)dx=tr.right-P-r.right;if(r.top<tr.top+P)dy=tr.top+P-r.top;
-      if(dx||dy)b.style.translate=`${Math.round(dx)}px ${Math.round(dy)}px`}})}
+      // 줄 끝(꼬리)은 그대로 두고 풍선만 안쪽으로 기울이거나 줄이기
+      if(dx)b.style.setProperty('--br',Math.max(-40,Math.min(40,Math.atan2(dx,r.height*.8)*180/Math.PI*1.15)).toFixed(1)+'deg');
+      if(dy)b.style.setProperty('--bs',Math.max(.6,(r.height-dy)/r.height).toFixed(2))}})}
 const fitTowns=()=>{fitTown(document.querySelector('#town'));fitTown(document.querySelector('.gtown'))};
 document.fonts&&document.fonts.ready.then(()=>fitTowns());
 addEventListener('resize',()=>{fitNames(document.querySelector('#town'));fitNames(document.querySelector('.gtown'));fitTowns()});
@@ -1497,7 +1499,7 @@ function renderTown(){
   const hsh=t=>{let h=0;for(const ch of String(t))h=(h*31+ch.charCodeAt(0))>>>0;return h};
   const mon=x=>{const off=zoneOf(x)==='sky'?(hsh(x.u)%5)*8-12:zoneOf(x)==='sea'?(hsh(x.u)%3)*6:0;
     const mm=lastMemo(x.d.days);
-    return `<button class="mon${x.u===uid?' me':''}" data-u="${esc(x.u)}" style="margin-top:${off}px" aria-label="${esc(x.d.nick)} 정보 보기">${mm?`<span class="say">${esc(mm.memo.length>40?mm.memo.slice(0,40)+'…':mm.memo)}</span>`:''}<span class="dz">${dino(dIdx(x.d),x.p.stage,x.p.mood,SZ[x.p.stage],1)}${balOn(x.e.on,dIdx(x.d),x.p.stage,SZ[x.p.stage],x.e.on&&x.e.bal[x.e.on],2)}</span><div class="lbl" title="${STAGE[x.p.stage]}${x.p.mood==='sleep'?' · 쿨쿨':''}"><span class="nk">${esc(x.d.nick)}</span></div></button>`};
+    return `<button class="mon${x.u===uid?' me':''}" data-u="${esc(x.u)}" style="margin-top:${off}px" aria-label="${esc(x.d.nick)} 정보 보기">${mm?`<span class="say">${esc(mm.memo.length>40?mm.memo.slice(0,40)+'…':mm.memo)}</span>`:''}<span class="dz">${dino(dIdx(x.d),x.p.stage,x.p.mood,SZ[x.p.stage],1)}${balOn(x.e.on,dIdx(x.d),x.p.stage,SZ[x.p.stage],x.e.on&&x.e.bal[x.e.on],1.5)}</span><div class="lbl" title="${STAGE[x.p.stage]}${x.p.mood==='sleep'?' · 쿨쿨':''}"><span class="nk">${esc(x.d.nick)}</span></div></button>`};
   const Z=[['sky','하늘'],['land','육지'],['sea','바다']];
   const deco={sky:'<div class="cloud" style="left:24px;top:62px;width:26px"></div><div class="cloud" style="left:58%;top:40px;width:34px"></div><div class="cloud" style="left:30%;top:150px;width:22px"></div>',
     land:'<div class="hill2" style="left:-10px"></div><div class="hill2" style="left:120px;transform:scaleX(1.4)"></div><div class="hill2" style="right:-20px"></div>',sea:''};
