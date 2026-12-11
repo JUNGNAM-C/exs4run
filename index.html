@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>보강기 파크</title>
 <meta http-equiv="Cache-Control" content="no-cache">
-<script>window.BUILD='20261210113611';
+<script>window.BUILD='20261211113143';
 (function(){var P=location.pathname;
 function chk(){fetch(P+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/window[.]BUILD='([0-9]+)'/);if(!m||m[1]===window.BUILD)return;
@@ -527,6 +527,18 @@ nav.tabs{grid-template-columns:1fr 1fr 58px 1fr 1fr}
 .injc .ic{flex:none;position:relative;width:30px;height:30px}.injc .tx{flex:1}.injc .tx b{display:block;font-weight:400;font-size:15px;color:#fff}.injc .tx span{font-size:11.5px;color:var(--mut)}
 .injc .sw{flex:none;width:46px;height:26px;border:3px solid var(--k);background:var(--bg);position:relative}.injc .sw:after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;background:var(--mut)}
 .injc.on{border-color:var(--org)}.injc.on .tx b{color:var(--org)}.injc.on .sw{background:var(--org)}.injc.on .sw:after{left:22px;background:#fff}
+#v-mission.fold #exList,#v-mission.fold #memoH,#v-mission.fold #memo,#v-mission.fold #saveBtn{display:none}
+.exfold{display:block;width:100%;margin:14px 0 4px;padding:12px 10px;min-height:46px;border:3px solid var(--k);background:#ffffff10;color:var(--ink);font-size:14.5px;box-shadow:inset -3px -3px 0 #0004}
+#v-mission:not(.fold) .exfold{margin-bottom:10px}.exfold[hidden]{display:none}
+#v-mission:not(.back) #brx{display:none}#v-mission.back .wrap>*:not(.prog):not(.weeks):not(#brx){display:none}
+button.stamp{cursor:pointer;font-family:inherit;z-index:2}button.stamp small{display:block;margin-top:3px;padding-top:3px;border-top:2px solid var(--k);font-size:11.5px}
+button.stamp:active{transform:rotate(-8deg) translate(2px,2px);box-shadow:2px 2px 0 var(--k)}
+.brxback{display:flex;align-items:center;gap:12px;width:100%;margin:12px 0 2px;padding:10px 12px;min-height:56px;border:4px solid var(--k);background:var(--pan,#1d2550);color:var(--ink);text-align:left;box-shadow:0 4px 0 var(--k)}
+.brxback>span:first-child{font-size:18px;color:var(--yel)}.brxback small{display:block;font-size:12px;color:var(--grn)}.brxback b{font-weight:400;font-size:17px}
+@keyframes slL{from{transform:translateX(40px);opacity:0}}@keyframes slR{from{transform:translateX(-40px);opacity:0}}
+.wrap.sl>*{animation:slL .25s ease-out}.wrap.sr>*{animation:slR .25s ease-out}
+@media (prefers-reduced-motion:reduce){.wrap.sl>*,.wrap.sr>*{animation:none}}
+#brx{margin:6px 0 4px}#brx .brxh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:16px 0 4px;font-size:16px}#brx .brxh span{font-size:12.5px;color:var(--mut)}#brx>p{margin:2px 0 8px}#brx .brxok{color:var(--sky)}
 .injb{background:#3a2412;border:3px solid var(--org);padding:9px 11px;margin:0 0 12px;font-size:12.5px;line-height:1.6;color:var(--ink)}.injb b{color:var(--org);font-weight:400}
 .injf .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.injf .chips button{min-height:40px;padding:0 12px;background:var(--bg);border:3px solid var(--k);color:var(--ink);font:inherit;font-size:13px}
 .injf .chips button.on{background:var(--org);color:var(--k)}.injf .fl{margin:0 0 12px}
@@ -579,7 +591,7 @@ body.inj #pet>:not(.art),body.inj #pet .art>:not(.xc){filter:grayscale(1)}body.i
 </head>
 <body>
 <header class="top">
-  <div class="brand">보강기 파크<small>EXS 4 RUN · v2.7</small></div>
+  <div class="brand">보강기 파크<small>EXS 4 RUN · v2.8</small></div>
   <button class="who" id="whoBtn" aria-label="내 정보로 가기"></button>
 </header>
 
@@ -588,11 +600,13 @@ body.inj #pet>:not(.art),body.inj #pet .art>:not(.xc){filter:grayscale(1)}body.i
   <div class="weeks" id="weeks"></div>
   <div class="hero" id="hero"></div>
   <div id="modeNote"></div>
+  <button class="exfold" id="exFold" aria-expanded="false" hidden></button>
   <div id="exList"></div>
   <h2 id="memoH">한 줄 메모 <span class="mut sm">(남기면 🎟 무지개똥 복권 1장)</span></h2>
   <textarea id="memo" rows="2" maxlength="200" placeholder="예) 수트케이스 캐리 오른쪽이 더 힘듣는다"></textarea>
   <button class="go" id="saveBtn">미션 인증하기</button>
   <p class="sm mut" id="saveMsg" role="status"></p>
+  <div id="brx"></div>
   <p class="warn">인증은 그날 하루만 할 수 있어요. 자정이 지나면 지난 미션은 고칠 수 없어요.<br>통증이 느껴지면 바로 멈추세요. 참으면서 하지 않습니다. 허리 질환이 있으면 먼저 전문가와 상의하세요.</p>
 </div></section>
 
@@ -1043,6 +1057,7 @@ function tailPos(idx,stage){const t=TAIL[idx+'-'+stage];if(t)return t;return sta
 function balOn(id,idx,stage,px,cnt,mul){if(!BRAND[id])return '';const nb=Math.min(3,cnt||1),bk=(nb>2?`<span class="bk bk2">${balSVG(id)}</span>`:'')+(nb>1?`<span class="bk bk1">${balSVG(id)}</span>`:'');const t=tailPos(idx,stage),w=px*BW/40*(mul||1);
   return `<span class="bln" style="left:${t.l.toFixed(1)}%;bottom:${t.b.toFixed(1)}%;width:${w.toFixed(1)}px;height:${(w*BH/BW).toFixed(1)}px" aria-label="${esc(BRAND[id].n)} 풍선">${bk}${balSVG(id)}</span>`}
 const zoneOfIdx=i=>{const g=GROUP(i);return g==='하늘'?'sky':g==='바다'?'sea':'land'};
+const BRXRB=.5; // 추가 호흡 미션 보상(무지개똥)
 const rbFor=run=>run>=2?Math.min(RBCAP,2**(run-2)):0;
 // 미션 성공한 날마다 똥 1, 연속 2일째부터 무지개똥 1·2·4·8(상한). 남은 개수 = 번 것 + 교환 - 가챠
 function poopOf(d){const days=(d&&d.days)||{},ks=Object.keys(days).filter(k=>isOk(days[k])).sort();
@@ -1056,6 +1071,7 @@ function poopOf(d){const days=(d&&d.days)||{},ks=Object.keys(days).filter(k=>isO
   const on=!injOf(d)&&BRAND[sh.on]&&bal[sh.on]&&balAlive({exp},sh.on)?sh.on:null;
   const runs=d&&d.runs&&typeof d.runs==='object'?d.runs:{};for(const k in runs)rb+=runRb(runs[k]);
   let tk=0;{const mt=d&&d.mtk&&typeof d.mtk==='object'?d.mtk:{};for(const k in mt){const x=mt[k];if(x==null)tk++;else if(x===.5||x===1)rb+=x}}
+  {const bx=d&&d.brx&&typeof d.brx==='object'?d.brx:{};for(const k in bx)if(bx[k]&&days[k]&&isOk(days[k])&&!days[k].inj)rb+=BRXRB}
   const evs=d&&d.evs&&typeof d.evs==='object'?d.evs:{};for(const k in evs){const c=evs[k]&&evs[k].c;if(c&&Array.isArray(c.tk))c.tk.forEach(x=>{if(x==null)tk++;else if(+x>=1&&+x<=5)rb+=Math.floor(+x)})}
   const today=fmt(new Date()),y=fmt(addD(new Date(),-1)),liveRun=prev===today||prev===y?run:0;
   return {poo:Math.max(0,poo-(ex+exh)*EXR),rb:Math.max(0,rb+ex+exh*.5-spent),tk,ex,exh,gs,inf,infd,bal,exp,on,run:liveRun,doneToday:prev===today,todayRb:prev===today?rbFor(run):rbFor(prev===y?run+1:1)}}
@@ -1167,6 +1183,10 @@ function doneFor(m){const e=myDays()[st.date],L=pgGet(),d=new Set(e&&e.m===m?e.d
 function loadExisting(){const e=myDays()[st.date],L=pgGet();if(!st.menu)st.menu=e?e.m:L&&L.m||null;const r=doneFor(st.menu);st.done=r.d;st.feel=e?.feel||0;st.lv=e?lvOk(e.lv):0;
   $('#memo').value=L&&L.memo&&L.memo!==(e?.memo||'')?L.memo:e?.memo||'';st.dirty=r.extra||!!(L&&L.memo&&L.memo!==(e?.memo||''))}
 function renderHead(){document.body.classList.toggle('inj',!!myInj());const p=petState(myDays());$('#whoBtn').innerHTML=`${dino(me.dino,p.stage,p.mood,38)}<span>${esc(me.nick||'손님')}</span>`}
+let exOpen=false,mBack=false;
+// 오늘 미션 앞 화면(미션) ↔ 뒤 화면(추가 호흡 미션)
+function mGo(b){mBack=b;const w=$('#v-mission .wrap');renderMission();scrollTo({top:0});
+  w.classList.remove('sl','sr');void w.offsetWidth;w.classList.add(b?'sl':'sr');setTimeout(()=>w.classList.remove('sl','sr'),400)}
 function renderMission(){
   renderHead();
   const wRaw=weekOf(st.date),wk=wkC(wRaw),lv=me.level||1,rec=recMenu(st.date),lvSet=lvChosen();
@@ -1184,7 +1204,7 @@ function renderMission(){
   $('#hero').innerHTML=`<div class="k">${d.getMonth()+1}월 ${d.getDate()}일 ${DOW[d.getDay()]}요일 ${inj?'· 회복 미션':pid?'· 내 스케줄':M.id===rec?'미션':'· 바꾼 미션'}</div><h1>${M.n}</h1><div class="why">${M.why}</div>
    <div class="hrow">${lvSet?`<span class="lvTag l${lv}">${LV[lv]}</span>`:''}<div class="tags"><span>${ids.length}종목</span><span>약 ${inj?Math.max(1,Math.round(ids.reduce((a,id)=>a+brSec(exOf(id),rx(exOf(id),lv,wk)),0)/60)):mins(ids,lv,M.mode)}분</span><span>${inj?'앉거나 누워서':wt?'케틀벨·아령':'맨몸 · 매트'}</span></div><b class="hcnt">${dn}/${ids.length}</b></div>
    ${lvSet?'':`<div class="sm" style="opacity:.8">난이도를 한 번 골라 주세요. 바꾸려면 내 정보에서.</div><div class="lvsel" id="lvSel">${[1,2,3].map(l=>`<button data-l="${l}" class="${l===lv?'on':''}" aria-pressed="${l===lv}">${LV[l]}</button>`).join('')}</div>`}
-   <div class="bar"><b style="width:${ids.length?dn/ids.length*100:0}%"></b></div><p class="hmsg${ok?' good':''}">${ok?(savedOk?'미션 성공! 인증 완료':'다 했어요. 아래에서 인증하세요'):'번호를 눌러 운동을 시작하세요.'}</p>${savedOk?'<div class="stamp">미션<br>클리어!</div>':''}`;
+   <div class="bar"><b style="width:${ids.length?dn/ids.length*100:0}%"></b></div><p class="hmsg${ok?' good':''}">${ok?(savedOk?(inj?'미션 성공! 인증 완료':'미션 성공! 도장을 누르면 추가 호흡 미션으로 넘어가요.'):'다 했어요. 아래에서 인증하세요'):'번호를 눌러 운동을 시작하세요.'}</p>${savedOk?(inj?'<div class="stamp">미션<br>클리어!</div>':'<button class="stamp" id="toBack" aria-label="미션 클리어! 추가 호흡 미션 화면으로 넘어가기">미션<br>클리어!<small>다음 ▶</small></button>'):''}`;
   $('#hero').classList.toggle('stamped',savedOk);
   ['hl1','hl2','hl3'].forEach((c,i)=>$('#hero').classList.toggle(c,lvSet&&lv===i+1));
   if(!lvSet)$('#lvSel').querySelectorAll('button').forEach(b=>b.onclick=()=>setLevel(+b.dataset.l));
@@ -1208,11 +1228,38 @@ function renderMission(){
     el.querySelector('.more:not(.swp)').onclick=e=>{el.classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',el.classList.contains('open'))}});
   const btn=$('#saveBtn');btn.textContent=ok?(savedOk?'인증 고치기':'미션 성공 인증하기 · 밥 주기'):dn?`${dn}/${ids.length} 일부 완료로 기록하기`:'미션 인증하기';
   btn.classList.toggle('alt',!ok);btn.classList.toggle('win',ok&&!savedOk);btn.disabled=!db||!uid||!canWrite||!me.nick;
+  renderBrx(!inj&&savedOk,lv,wk,M);
+  {const back=mBack&&!inj&&savedOk;if(!back)mBack=false;$('#v-mission').classList.toggle('back',back);
+    const tb=$('#toBack');if(tb)tb.onclick=()=>mGo(true)}
+  {const f=$('#exFold'),fold=savedOk&&!exOpen;$('#v-mission').classList.toggle('fold',fold);f.hidden=!savedOk;f.setAttribute('aria-expanded',!fold);
+    f.textContent=fold?`오늘 한 종목 ${dn}개 보기 · 인증 고치기 ▾`:'종목 접기 ▴';f.onclick=()=>{exOpen=!exOpen;renderMission()}}
   if(!db&&loaded)$('#saveMsg').textContent='저장하려면 먼저 알을 받거나 내 공룡으로 들어와 주세요.';
   else if(db&&!canWrite)$('#saveMsg').textContent='기록할 권한이 없어요. 운영자에게 알려 주세요.';
 }
+/* ---------- 추가 호흡 미션 (부상 아닐 때, 오늘 미션 성공 후 · 선택, 무지개똥 0.5개, 연속 성공과 무관) ---------- */
+const brxKey=()=>'brx_'+(uid||'x')+'_'+st.date;
+function brxDone(){const m=(docs[uid]||{}).brx;return !!(m&&typeof m==='object'&&m[st.date])}
+async function brxSet(id){const D=docs[uid]||{},m={...(D.brx&&typeof D.brx==='object'?D.brx:{})};m[st.date]=id||null;
+  docs[uid]={...D,brx:m};try{if(db&&uid)await db.doc('logs/'+uid).update({brx:m})}catch(x){}renderMission()}
+function renderBrx(show,lv,wk,M){const box=$('#brx');if(!show){box.innerHTML='';return}
+  let id='box';try{const v=localStorage.getItem(brxKey());if(v&&BREX.some(b=>b.id===v))id=v}catch(_){}
+  const m=(docs[uid]||{}).brx,did=m&&typeof m==='object'?m[st.date]:null;if(did&&BREX.some(b=>b.id===did))id=did;
+  const e=exOf(id),r=rx(e,lv,wk),dn=!!did,sec=brSec(e,r);
+  box.innerHTML=`<button class="brxback" id="toFront" aria-label="오늘 미션 화면으로 돌아가기"><span>◀</span><span><small>오늘 미션 · 클리어!</small><b>${esc(M?M.n:'')}</b></span></button>
+   <div class="brxh"><b>+ 추가 호흡 미션</b><span>선택 · 약 ${Math.max(1,Math.round(sec/60))}분</span></div>
+   <p class="sm">오늘 미션을 마친 분께. 숨을 고르며 마무리해요. 끝내면 무지개똥 0.5개! 연속 성공에는 들어가지 않아요.</p>
+   <div class="ex${dn?' ok':''}" data-id="${id}"><div class="exh"><button class="ck" aria-label="${e.n} 호흡 화면 열기${dn?' (완료)':''}"><span>+</span>${check}</button>
+   <button class="exgo"><div class="exn">${e.n}</div><div class="rx">${esc(r)}</div></button>
+   ${dn?'':'<button class="more swp" data-swp>바꾸기</button>'}<button class="more" aria-expanded="false">방법</button></div>
+   <div class="exb"><div class="sm mut">${e.a}</div><ol class="steps">${e.how.map(([t])=>`<li><p>${t}</p></li>`).join('')}</ol><div class="sm">${e.tip}</div></div></div>
+   ${dn?'<p class="sm brxok">추가 호흡까지 끝! 무지개똥 0.5개를 받았어요.</p>':''}`;
+  box.querySelector('#toFront').onclick=()=>mGo(false);
+  const el=box.querySelector('.ex'),open=()=>openTbl(id,r,{has:brxDone,ok:()=>brxSet(id),un:()=>brxSet(null)});
+  el.querySelector('.ck').onclick=open;el.querySelector('.exgo').onclick=open;
+  const sw=el.querySelector('[data-swp]');if(sw)sw.onclick=()=>{const k0=BREX.findIndex(b=>b.id===id),nx=BREX[(k0+1)%BREX.length].id;try{localStorage.setItem(brxKey(),nx)}catch(_){}renderMission()};
+  el.querySelector('.more:not(.swp)').onclick=ev=>{el.classList.toggle('open');ev.currentTarget.setAttribute('aria-expanded',el.classList.contains('open'))}}
 $('#memo').oninput=()=>{st.dirty=true;pgSave()};
-function rollDay(){const t=fmt(new Date());if(st.date!==t){st.date=t;st.menu=null;loadExisting();renderAll();return true}return false}
+function rollDay(){const t=fmt(new Date());if(st.date!==t){st.date=t;st.menu=null;exOpen=false;mBack=false;loadExisting();renderAll();return true}return false}
 setInterval(rollDay,60000);addEventListener('visibilitychange',()=>{if(!document.hidden)rollDay()});
 $('#saveBtn').onclick=async()=>{
   if(rollDay()){$('#saveMsg').textContent='날짜가 바뀌었어요. 오늘 미션으로 새로 시작합니다.';return}
@@ -1222,11 +1269,12 @@ $('#saveBtn').onclick=async()=>{
   const entry={m:M.id,...(M.id==='inj'?{inj:1}:{}),ex:ids,done,lv,wk:wkC(weekOf(st.date)),feel:st.feel||0,memo:$('#memo').value.trim().slice(0,200),ts:prev?.ts||Date.now(),edited:prev?Date.now():0};
   $('#saveBtn').disabled=true;$('#saveMsg').textContent='저장 중…';
   try{await db.doc('logs/'+uid).set({level:lv,days:{[st.date]:entry}},{merge:true});
+    {const D=docs[uid]||{};docs[uid]={...D,level:lv,days:{...(D.days||{}),[st.date]:entry}}}
     st.dirty=false;const after=petState({...myDays(),[st.date]:entry}).stage;
     let gotTk=false;{const D=docs[uid]||{},mt=D.mtk&&typeof D.mtk==='object'?D.mtk:{};if(entry.memo&&!(st.date in mt)){try{await db.doc('logs/'+uid).update({mtk:{...mt,[st.date]:null}});docs[uid]={...docs[uid],mtk:{...mt,[st.date]:null}};gotTk=true}catch(x){}}}
     $('#saveMsg').textContent=done.length===ids.length?(after>before?`미션 성공! ${me.nick}이(가) ${STAGE[after]}(으)로 자랐어요!`:'미션 성공! 공룡이 밥을 먹었어요. 게시판에도 올라갔어요.'):`${done.length}/${ids.length} 기록했어요. 반 그릇 먹었어요. 남은 종목을 하고 다시 인증하면 성공으로 바뀝니다.`;
     if(gotTk)$('#saveMsg').textContent+=' 📝 메모 복권 1장을 받았어요! 무지개똥 탭에서 긁어 보세요.';
-    scrollTo({top:0,behavior:'smooth'})}
+    exOpen=false;mBack=false;scrollTo({top:0,behavior:'smooth'})}
   catch(err){if(err?.code==='invalid_argument')canWrite=false;$('#saveMsg').textContent=err?.code==='quota_exceeded'?'저장 공간이 가득 찼어요. 운영자에게 알려 주세요.':'저장하지 못했어요. 잠시 후 다시 시도해 주세요.'}
   renderMission()};
 
@@ -2081,12 +2129,12 @@ const PAT={box:[['들이쉬기',4,'in'],['멈추기',4,'hold'],['내쉬기',4,'o
   belly:[['배로 들이쉬기',4,'in'],['내쉬기',6,'out']]};
 const TBL={};
 const mmss=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
-function openTbl(id,rxT){{const I=!!myInj();$('#wo').classList.toggle('injk',I);$('#wo').classList.toggle('injo',I)}$('#woBody').classList.remove('f-rep','f-set','f-all');
+function openTbl(id,rxT,o){{const I=!!myInj();$('#wo').classList.toggle('injk',I);$('#wo').classList.toggle('injo',I)}$('#woBody').classList.remove('f-rep','f-set','f-all');
   const e=exOf(id),pat=PAT[id],PH=[];let R=[],N=0;
   if(pat){const cyc=pat.reduce((a,x)=>a+x[1],0),tot=(rxSec(rxT)||60)*(+(rxT.match(/[×x]\s*(\d+)/)||[])[1]||1);N=Math.max(1,Math.round(tot/cyc));
     let lv=0;for(let i=0;i<N;i++)pat.forEach(([l,d,k],j)=>{const nx=pat[j+1],a=lv;lv=k==='in'?(nx&&nx[2]==='in'?.7:1):k==='out'?0:lv;PH.push({k,l,d:d*1000,i,j,a,b:lv})})}
   else{R=tblPlan(e.tbl,rxT);N=R.length;R.forEach((r,i)=>{PH.push({k:'rest',l:'편한 호흡',d:r.rest*1000,i});PH.push({k:'hold',l:'숨 참기',d:r.hold*1000,i})})}
-  const key=st.date+':'+id+':'+rxT,S=TBL[key]&&TBL[key].n===PH.length?TBL[key]:(TBL[key]={n:PH.length,p:0,left:PH[0].d,run:false,t0:0,pre:0,preP:0,lastSec:-1,end:false});
+  const key=(o?'x:':'')+st.date+':'+id+':'+rxT,S=TBL[key]&&TBL[key].n===PH.length?TBL[key]:(TBL[key]={n:PH.length,p:0,left:PH[0].d,run:false,t0:0,pre:0,preP:0,lastSec:-1,end:false});
   const el=$('#woBody'),PRE=5000;
   const lock=async on=>{try{if(on&&navigator.wakeLock&&!woLock)woLock=await navigator.wakeLock.request('screen');if(!on&&woLock){woLock.release();woLock=null}}catch(_){}};
   const rem=()=>Math.max(0,S.left-(S.run?Date.now()-S.t0:0)),cur=()=>PH[Math.min(S.p,PH.length-1)];
@@ -2114,15 +2162,15 @@ function openTbl(id,rxT){{const I=!!myInj();$('#wo').classList.toggle('injk',I);
       <div class="wo-row"><button class="wo-btn" id="woGo"${S.end?' disabled':''}>${S.pre?'일시정지':S.preP?'다시 시작':S.run?'일시정지':S.p||S.left<c.d?'계속':'시작'}</button><button class="wo-btn alt" id="woRs">처음부터</button></div>
       ${!pat&&going&&!S.end?`<button class="tb-skip" id="tbSk">${c.k==='hold'?'힘들면 지금 숨 쉬고 넘어가기':'쉬기 건너뛰기'}</button>`:''}</div>
     ${box}
-    ${st.done.has(id)?`<button class="go alt wo-done" id="woUndo">완료 취소하기</button>`:`<button class="go wo-done" id="woOk">${S.end?'완료하고 닫기':'이 종목 완료하기'}</button>`}`;
+    ${(o?o.has():st.done.has(id))?`<button class="go alt wo-done" id="woUndo">완료 취소하기</button>`:`<button class="go wo-done" id="woOk">${S.end?'완료하고 닫기':'이 종목 완료하기'}</button>`}`;
     el.querySelector('#woX').onclick=closeWo;
     el.querySelector('#woGo').onclick=()=>{woBeep('tick');if(S.pre){S.preP=Math.max(1,S.pre-Date.now());S.pre=0;lock(false);return draw()}if(S.preP){S.pre=Date.now()+S.preP;S.preP=0;lock(true);return draw()}
       if(S.run){S.left=rem();S.run=false;lock(false);return draw()}if(!S.p&&S.left>=c.d){S.pre=Date.now()+PRE;S.lastSec=-1;lock(true);return draw()}S.run=true;S.t0=Date.now();lock(true);draw()};
     el.querySelector('#woRs').onclick=()=>{Object.assign(S,{p:0,left:PH[0].d,run:false,pre:0,preP:0,lastSec:-1,end:false});lock(false);el.classList.remove('f-rep','f-set','f-all');draw()};
     const sk=el.querySelector('#tbSk');if(sk)sk.onclick=()=>{if(S.pre||S.preP){S.pre=0;S.preP=0;S.run=true}next()};
     const ok=el.querySelector('#woOk'),un=el.querySelector('#woUndo');
-    if(ok)ok.onclick=()=>{st.done.add(id);st.dirty=true;pgSave();closeWo();renderMission()};
-    if(un)un.onclick=()=>{st.done.delete(id);st.dirty=true;pgSave();draw();renderMission()};
+    if(ok)ok.onclick=()=>{if(o){o.ok();closeWo();return}st.done.add(id);st.dirty=true;pgSave();closeWo();renderMission()};
+    if(un)un.onclick=()=>{if(o){o.un();draw();return}st.done.delete(id);st.dirty=true;pgSave();draw();renderMission()};
     tick()}
   draw();woY=scrollY;document.documentElement.classList.add('wo-open');$('#wo').classList.add('on');clearInterval(woT);woT=setInterval(tick,40);
   if(!S.run&&!S.end&&!S.p&&S.left>=PH[0].d){S.pre=Date.now()+PRE;S.lastSec=-1;lock(true);draw()}
